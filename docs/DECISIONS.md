@@ -8,7 +8,7 @@ and session made it, because behaviour differs between model versions and
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
 Phase A to D memory notes; the earlier sessions did not record which model
 reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D12**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D15**.
 
 ---
 
@@ -113,3 +113,12 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D12**.
 - **Why:** Dependabot's pillow 13.0.0 (#2) failed the smoke build with "Requires-Python >=3.11"; the image ran 3.10. 3.12 is a stable release that torch 2.5.1 supports and pillow 13 accepts.
 - **Guard:** the local `venv` is still 3.10.11, so local pytest does not exercise 3.12; CI is the 3.12 evidence.
 - **By:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), session bade2381, 2026-11-18.
+
+### D15 - SigLIP base (int8) is the in-browser zero-shot model, pending a phone test
+- **Decision:** build the browser product on `google/siglip-base-patch16-224`, quantised ONNX, onnxruntime-web on WASM. Conditional: no phone has run it yet. Nothing in this repo ships it so far.
+- **Why:** roadmap Phase 1 gate, at least 61 of 68 labelled field photos in a real browser. Chrome 160: **65 of 68**, same 72 answers on a second run, 70 of 72 equal to Python. The served ResNet-50 got 54 in the November audit.
+- **Rejected:** LAION CLIP B/32: 64 of 68 at FP32 but 56 at int8 (dev set of 536 MIT train images: 83.8% to 74.6%; SigLIP 83.8% to 82.1%). OpenAI CLIP B/32 was a control only (63 of 68, equal to the audit), because its model card puts deployed use out of scope.
+- **Guard:** prompts and models were compared on the dev set, never on the field photos (CONSTRAINTS #5). Score quantised files one image at a time: dynamic quantisation takes its scales from the whole batch.
+- **Cost:** 213 MB of model files plus the 14.8 MB CPU-only runtime, 0.3 to 0.5 s per photo and 0.4 to 0.9 s per label (2 threads, no GPU, loaded laptop), peak Chrome memory 943 MB (870 to 884 MB with only the image model loaded, so skipping the text model barely lowers it). Use `ort.wasm.min.mjs`: the full build (29.5 MB) gave the same answers and peaked at 1,225 MB. `disable_prepacking` did not help. Preset label vectors can be precomputed, so a preset-only first visit downloads about 114 MB instead of 228 MB, runtime included.
+- **Would change this:** a phone that crashes or is too slow, or poor accuracy on labels other than the 67 room types, which was not measured.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.

@@ -28,3 +28,5 @@ Anything not fixed, and why.
 |---|---|---|
 | [2026-09-24-csp-blanked-frontend](2026-09-24-csp-blanked-frontend.md) | bug | done |
 | [2026-09-29-field-eval-review-routing-scoped-model](2026-09-29-field-eval-review-routing-scoped-model.md) | feature (Phase B) | open |
+| [2026-11-18-gradcam-csp-browser-test](2026-11-18-gradcam-csp-browser-test.md) | bug | done |
+| [2026-12-23-browser-model-spike](2026-12-23-browser-model-spike.md) | feature (Phase 1) | open |

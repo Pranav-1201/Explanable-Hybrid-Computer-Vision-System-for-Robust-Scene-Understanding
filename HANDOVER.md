@@ -4,7 +4,17 @@ Read this first, then trust none of it until you have run `git fetch`, `git stat
 and the test suite (see [docs/TEST_CHECKLIST.md](docs/TEST_CHECKLIST.md)). It records
 where things stood at the end of the last session, not what is true now.
 
-**Last updated:** 2026-11-18, session 62c83a86, Claude Sonnet 5.5 (`claude-sonnet-5-5`). See "Roadmap 2026-11, Phase 0" below; the older sections date from 2026-09-29.
+**Last updated:** 2026-12-23, session 1d1271a8, Claude Opus 5.6 (`claude-opus-5-6`). Older sections below keep their own dates.
+
+## Roadmap Phase 1, browser spike (2026-12-23)
+
+- **Result: conditional go with SigLIP base int8 (D15).** Real Chrome labelled 65 of 68 field photos; the gate is 61. LAION CLIP failed after quantisation (56).
+- The spike is in `D:\EHCV-spike` (outside the repo; `PROTOCOL.md` has the rules and run log). Report: `Roadmap 2026-11\Phase_1_Go_No-Go_2026-12-23.docx` next to the field photos. Trace: `docs/traces/2026-12-23-browser-model-spike.md`.
+- **Left in Phase 1:** the phone run (steps in the report, needs Pranav), then Pranav's review. Phase 2 does not start before that.
+- Branch `phase-1/browser-model-spike` has documentation edits only, uncommitted at the time of writing. No product code changed and `pytest` was not run this session.
+- PR #13 (Python 3.12, D14) merged 2026-11-18; `ci` and `docker-smoke` green on `main` at `3551751`.
+- Dependabot: 9 open. #15 (Python 3.13) fails because `torchvision==0.20.1+cpu` has no 3.13 build. #2, #9, #11 are red only because their last runs (2026-11-18) used Python 3.10 and the new versions need 3.11 or later; `main` is on 3.12 now, so they need a rebase and a fresh run. #6, #8, #10, #14 are green. #5 (torch) is green but needs `evaluation/field_eval.py --check` first.
+- **Watch for:** low RAM. Alienware Command Center processes swung by about 5 GB every 25 s, and `claude-flow hooks statusline` processes had piled up to about 100 (Pranav turned the status bar off). The NVIDIA driver reset at 09:51. Run one heavy job at a time, with the GPU off, until Pranav says the screen is stable.
 
 ## After the merge (2026-11-18, later session "EHCV 2")
 
