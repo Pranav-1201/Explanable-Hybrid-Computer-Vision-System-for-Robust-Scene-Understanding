@@ -40,7 +40,7 @@ class _LatencySeries:
 
 
 class Metrics:
-    """Thread-safe. One process-wide instance, held by app.py."""
+    """Thread-safe. One per application, see serving/web.py:create_app."""
 
     def __init__(self):
         self._lock = threading.Lock()

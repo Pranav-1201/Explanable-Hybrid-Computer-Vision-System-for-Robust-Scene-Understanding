@@ -31,7 +31,7 @@ data/        label vectors, made by site-tools/build_presets.mjs
 ```
 RESEARCH (offline, not served)              SERVING (what the container runs)
 ------------------------------              ---------------------------------
-data/            dataset loaders, splits    app.py            Flask app, endpoints
+data/            dataset loaders, splits    app.py            builds the server app
 preprocessing/   HOG / CNN feature extract  serve.py          waitress entry point
 classical_features/  HOG, edges, corners..  serving/          config, uploads, routing,
 training/        train_phase2 (served),                         scope, metrics, artifacts
@@ -47,7 +47,9 @@ experiments/, demo/, scripts/               tests/            pytest suite
 
 | Module | Responsibility | Depends on |
 |---|---|---|
-| `app.py` | Endpoints `/`, `/health`, `/classes`, `/metrics`, `/predict`, `/predict_batch`; security headers; rate limiting; the model lock | everything below |
+| `app.py` | Builds the predictor and the application; `serve.py` runs it | the two files below |
+| `serving/web.py` | `create_app`: endpoints `/`, `/health`, `/classes`, `/metrics`, `/predict`, `/predict_batch`; security headers; rate limiting; JSON errors | `serving/predictor.py` and the other `serving/` modules |
+| `serving/predictor.py` | The model, its classes, calibration and threshold; the model lock; `classify`; Grad-CAM | `models/`, `inference/`, `serving/routing.py` |
 | `serve.py` | Runs `app` under waitress (`PORT`, `THREADS`) | `app` |
 | `serving/artifacts.py` | Loads `classes.json`; downloads and sha256-verifies weights named in `models/serving_manifest.json` | stdlib |
 | `serving/uploads.py` | Decodes every upload to prove it is an allowed image; size and pixel limits; HEIC/AVIF opener | Pillow, pillow-heif |
