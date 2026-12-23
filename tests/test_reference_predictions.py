@@ -27,7 +27,7 @@ def predictions():
     device, p.device = p.device, torch.device("cpu")   # the recorded values are from the CPU
     p.model.to(p.device)
     try:
-        probs = p.probabilities_batch(images)
+        probs = p.probabilities_batch(images, tta=True)   # recorded with averaged views
     finally:
         p.device = device
         p.model.to(device)
