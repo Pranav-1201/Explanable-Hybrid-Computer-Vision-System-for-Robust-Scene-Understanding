@@ -66,3 +66,7 @@ package-lock.json
 
 # Serving artifacts built by scripts/export_serving_artifacts.py
 dist/
+# Static site (site/): libraries are copied in by site-tools/vendor.mjs and checked by hash
+site/vendor/
+node_modules/
+!site-tools/package-lock.json

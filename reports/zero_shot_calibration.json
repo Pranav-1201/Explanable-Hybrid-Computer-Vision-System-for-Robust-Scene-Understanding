@@ -1,0 +1,67 @@
+{
+  "scale": 111.0,
+  "threshold": 0.82,
+  "fitted_on": "dev (536 MIT training images)",
+  "splits": {
+    "dev": {
+      "photos": 536,
+      "right": 442,
+      "top1": 0.8246,
+      "top1_ci95": [
+        0.79,
+        0.854
+      ],
+      "ece": 0.0278,
+      "mean_confidence": 0.8356,
+      "sorted": 359,
+      "sorted_right": 345,
+      "sorted_precision": 0.961,
+      "sorted_precision_ci95": [
+        0.936,
+        0.977
+      ],
+      "review": 177,
+      "review_would_be_wrong": 80
+    },
+    "test": {
+      "photos": 1340,
+      "right": 1129,
+      "top1": 0.8425,
+      "top1_ci95": [
+        0.822,
+        0.861
+      ],
+      "ece": 0.0213,
+      "mean_confidence": 0.8376,
+      "sorted": 902,
+      "sorted_right": 867,
+      "sorted_precision": 0.9612,
+      "sorted_precision_ci95": [
+        0.947,
+        0.972
+      ],
+      "review": 438,
+      "review_would_be_wrong": 176
+    },
+    "field": {
+      "photos": 68,
+      "right": 64,
+      "top1": 0.9412,
+      "top1_ci95": [
+        0.858,
+        0.977
+      ],
+      "ece": 0.0459,
+      "mean_confidence": 0.9296,
+      "sorted": 62,
+      "sorted_right": 59,
+      "sorted_precision": 0.9516,
+      "sorted_precision_ci95": [
+        0.867,
+        0.983
+      ],
+      "review": 6,
+      "review_would_be_wrong": 1
+    }
+  }
+}

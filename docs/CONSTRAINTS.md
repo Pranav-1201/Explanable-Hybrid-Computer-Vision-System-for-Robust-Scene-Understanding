@@ -24,7 +24,7 @@ can be found and removed rather than argued with.
 | 9 | Change which rooms count as "home" in `serving/scope.py` only. The frontend reads it from `GET /classes`; never copy the list. | `app.py` comment (F2), this repo |
 | 10 | Pin torch as `+cpu` builds and install with `--extra-index-url`, not `--index-url`. | DECISIONS D2 |
 | 11 | Check `requirements-*.txt` before importing a new package in shipped code, and diff the resolved package set after changing dependencies. | Pranav's constitution, R3 |
-| 12 | Keep the frontend one file with no build step and no external scripts, styles, fonts or images (the CSP allows none). | `app.py` CSP comment, README |
+| 12 | Self-host app (`frontend/index.html`): one file, no build step, no external scripts, styles, fonts or images (the CSP allows none). Static site (`site/`): many files are fine, still no build step and nothing loaded from another host except the hash-checked model files. | `app.py` CSP comment, README; DECISIONS D16 |
 | 13 | Read the count, not just the exit code: a green run that collected zero tests proved nothing. | Constitution, R3 |
 | 14 | Run `git status --short` after every commit and delete stray zero-byte files before staging (explicit paths only). | Constitution, section 5 |
 

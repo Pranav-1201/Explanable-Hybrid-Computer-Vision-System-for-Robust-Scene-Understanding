@@ -22,3 +22,7 @@ data/test/
 outputs/
 logs/
 results/
+
+# Static site: not part of the self-host image
+site/
+site-tools/

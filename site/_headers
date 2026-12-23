@@ -1,0 +1,13 @@
+# Read by Cloudflare Pages, and by site-tools/serve.mjs so tests run under the same rules.
+# connect-src: model files redirect from huggingface.co to a regional *.hf.co host.
+# Opener and embedder policies switch on cross-origin isolation, which WASM threads need.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.hf.co; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=15552000
+/sw.js
+  Cache-Control: no-cache
