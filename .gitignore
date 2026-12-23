@@ -72,3 +72,4 @@ site/vendor/
 .models/
 node_modules/
 !site-tools/package-lock.json
+!site-tools/deploy/package-lock.json
