@@ -3,8 +3,7 @@
 The shape of the system, not its implementation. For request-by-request detail
 see [FLOW.md](FLOW.md); for the HTTP contract see [API.md](API.md).
 
-Verified against the tree on 2026-09-29 (commit `dff2c9b` plus the uncommitted
-Phase B work listed in [../HANDOVER.md](../HANDOVER.md)).
+Verified against the tree on 2026-09-29 (commit `dff2c9b` plus the Phase B work).
 
 ## What this is
 

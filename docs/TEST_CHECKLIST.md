@@ -9,7 +9,7 @@ Python lacks the dependencies and fails at collection.
 
 | # | Command | Expect |
 |---|---|---|
-| 1 | `venv\Scripts\python.exe -m pytest tests/ -q -p no:cacheprovider` | `N passed`, no failures, no errors. **Read N**: it must not fall from the last recorded count (see HANDOVER). 0 collected means the run proved nothing. |
+| 1 | `venv\Scripts\python.exe -m pytest tests/ -q -p no:cacheprovider` | `N passed`, no failures, no errors. **Read N**: it must not fall from the last recorded count (143 on 2026-12-24). 0 collected means the run proved nothing. |
 | 2 | `venv\Scripts\python.exe -m ruff check .` | `All checks passed!` (CI's exact lint step; rules in `ruff.toml`) |
 | 3 | `git status --short` | only the files you meant to change; delete stray zero-byte files (names taken from `->` in text) |
 

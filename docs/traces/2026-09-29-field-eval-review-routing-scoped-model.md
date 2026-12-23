@@ -3,7 +3,7 @@
 - Model/session: Claude Sonnet 5.5 (`claude-sonnet-5-5`), session 59024edd
 
 ## Found / scoped
-Phase B acceptance (`FAANG_AUDIT_ROADMAP.md`): field-set home-class top-1 >= 90% with M3; the
+Phase B acceptance (September audit): field-set home-class top-1 >= 90% with M3; the
 cloister and nursery cases route to review; review precision reported; a before/after table committed
 to `reports/`. The field photos were thought lost with the `E:\` drive; they were found in
 `D:\Projects and Research papers\...` (62 + 10 = 72 files, 4 AVIF, matching the Phase A plan).
@@ -35,7 +35,7 @@ to `reports/`. The field photos were thought lost with the `E:\` drive; they wer
 - Planted-bug runs: `serving/routing.py` 8 of 8 killed by `tests/test_routing.py`;
   `evaluation/field_metrics.py` 8 of 9 killed, the survivor is an equivalent mutant (an OOD label of -1
   never equals a prediction).
-- Full suite and CI: see HANDOVER.md for the final counts.
+- Full suite and CI: see the CI run of the merge.
 
 ## Left open
 - Field home-class top-1 is 0.846 on 26 photos (interval roughly 0.66 to 0.94); the >= 90% criterion can
