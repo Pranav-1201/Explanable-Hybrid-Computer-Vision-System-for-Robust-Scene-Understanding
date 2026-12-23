@@ -4,7 +4,7 @@ import warnings
 warnings.filterwarnings("ignore", category=UserWarning)
 warnings.filterwarnings("ignore", category=FutureWarning)
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import torch
 import cv2
@@ -15,7 +15,7 @@ from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from pytorch_grad_cam.utils.image import show_cam_on_image
 
 from models.hybrid_cnn import HybridCNN
-from classical_features.feature_stack import stack_features
+from research.classical_features.feature_stack import stack_features
 
 # Device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

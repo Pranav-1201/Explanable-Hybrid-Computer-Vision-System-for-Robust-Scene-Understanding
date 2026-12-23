@@ -1,4 +1,4 @@
-# training/train_fusion.py
+# research/training/train_fusion.py
 """
 Architecture B — true feature fusion, two-stage training:
   Stage A: freeze the whole CNN, train the HybridFusion head on pre-extracted
@@ -22,7 +22,7 @@ from contextlib import nullcontext
 from torch.optim.lr_scheduler import CosineAnnealingLR
 from torch.utils.data import Subset, DataLoader
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from data.dataset_loader import MITIndoorDataset, get_transforms
 from models.cnn_baseline import CNNBaseline

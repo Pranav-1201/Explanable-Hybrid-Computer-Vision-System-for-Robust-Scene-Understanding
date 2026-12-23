@@ -19,7 +19,7 @@ def evaluate_hybrid_svm():
     model_path = "models/hybrid_svm.pkl"
     if not os.path.exists(model_path):
         print(f"[ERROR] Model not found: {model_path}")
-        print("  Run: python training/train_hybrid_svm.py")
+        print("  Run: python research/training/train_hybrid_svm.py")
         return
 
     # Load class names from dataset so report is readable

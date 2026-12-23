@@ -32,7 +32,7 @@ from inference.tta import tta_predict  # noqa: E402
 from models.cnn_baseline import CNNBaseline  # noqa: E402
 from serving.routing import RoutingPolicy  # noqa: E402
 from serving.scope import HOME_CLASS_LABELS, OTHER_CLASS  # noqa: E402
-from training.train_scoped import label_map, scoped_classes  # noqa: E402
+from research.training.train_scoped import label_map, scoped_classes  # noqa: E402
 from utils.checkpoint import load_checkpoint  # noqa: E402
 
 REPORTS = os.path.join(ROOT, "reports")

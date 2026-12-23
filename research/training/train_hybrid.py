@@ -1,4 +1,4 @@
-# training/train_hybrid.py
+# research/training/train_hybrid.py
 # ============================================================
 # IMPROVED: Hybrid Model Training
 # ------------------------------------------------------------
@@ -18,7 +18,7 @@ import warnings
 import time
 
 warnings.filterwarnings("ignore")
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import torch
 import torch.nn as nn

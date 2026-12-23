@@ -1,5 +1,5 @@
 import cv2
-from classical_features.feature_stack import stack_features
+from research.classical_features.feature_stack import stack_features
 
 
 # Load sample image

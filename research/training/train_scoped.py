@@ -6,7 +6,7 @@ head is trained on the decision the product actually makes: "which home room is
 this, or is it something else?". The 67-class model can only route a non-home
 photo to review AFTER it has picked one of 67 rooms; this head can say "other".
 
-    venv\\Scripts\\python.exe training/train_scoped.py [--epochs 15] [--out models/scoped_best.pth]
+    venv\\Scripts\\python.exe research/training/train_scoped.py [--epochs 15] [--out models/scoped_best.pth]
 
 Uses the same seed-42 10% validation split as phase 2 and calibration, so the
 held-out MIT test set stays untouched for the comparison.
@@ -25,13 +25,13 @@ from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 from torch.utils.data import DataLoader, Dataset, Subset
 from torchvision.transforms.v2 import CutMix, MixUp
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from data.dataset_loader import MITIndoorDataset, get_transforms  # noqa: E402
 from models.cnn_baseline import CNNBaseline  # noqa: E402
 from serving.scope import HOME_CLASS_LABELS, OTHER_CLASS  # noqa: E402
 from utils.checkpoint import load_checkpoint  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TRAIN_DIR = os.path.join(ROOT, "data", "MIT_Indoor", "train")
 SEED, VAL_SPLIT, BATCH_SIZE, LABEL_SMOOTH = 42, 0.1, 64, 0.1
 

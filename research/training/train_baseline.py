@@ -1,4 +1,4 @@
-# training/train_baseline.py
+# research/training/train_baseline.py
 # ============================================================
 # Baseline CNN Training — ResNet-18 Fine-Tuning (OPTIMIZED)
 # ------------------------------------------------------------
@@ -25,7 +25,7 @@ import torch.optim as optim
 from torch.utils.data   import DataLoader
 from torchvision        import models
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from data.dataset_loader import MITIndoorDataset, get_transforms
 

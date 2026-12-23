@@ -70,7 +70,7 @@ def evaluate_baseline():
     # --------------------------------------------------------
     # baseline.pth is the ResNet-18 from train_baseline.build_model, not the
     # ResNet-50 CNNBaseline (audit N3). Build the matching architecture.
-    from training.train_baseline import build_model
+    from research.training.train_baseline import build_model
     from utils.checkpoint import load_checkpoint
     model = build_model(num_classes).to(device)
     model = load_checkpoint("models/baseline.pth", model, device=device)
@@ -318,8 +318,8 @@ def evaluate_fusion():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    # Needs training/train_fusion.py to be importable for FusionDataset
-    from training.train_fusion import FusionDataset
+    # Needs research/training/train_fusion.py to be importable for FusionDataset
+    from research.training.train_fusion import FusionDataset
     from models.hybrid_fusion import HybridFusion
     from sklearn.metrics import f1_score
     

@@ -1,4 +1,4 @@
-# training/train_hybrid_svm.py
+# research/training/train_hybrid_svm.py
 # ============================================================
 # Hybrid Model Training — SVM Pipeline (Replaces MLP)
 # ------------------------------------------------------------
@@ -36,7 +36,7 @@ if svm_time > 0 and svm_time < npz_time:
     print("[WARNING] hybrid_svm.pkl was trained on HOG features that predate the LBP fix.")
     print("          Re-run train_hybrid_svm.py to retrain on corrected features.")
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from sklearn.preprocessing  import StandardScaler
 from sklearn.decomposition  import PCA
@@ -76,7 +76,7 @@ SVC_MAX_ITER = 5000
 def load_features():
     """
     Load pre-extracted HOG feature arrays from .npz files.
-    These were produced by preprocessing/extract_hog_features.py
+    These were produced by research/preprocessing/extract_hog_features.py
     Shape: (N_samples, 15236)
     """
 
@@ -84,12 +84,12 @@ def load_features():
 
     if not os.path.exists(TRAIN_FEATURES):
         print(f"[ERROR] Train features not found: {TRAIN_FEATURES}")
-        print("  Run: python preprocessing/extract_hog_features.py")
+        print("  Run: python research/preprocessing/extract_hog_features.py")
         sys.exit(1)
 
     if not os.path.exists(TEST_FEATURES):
         print(f"[ERROR] Test features not found: {TEST_FEATURES}")
-        print("  Run: python preprocessing/extract_hog_features.py")
+        print("  Run: python research/preprocessing/extract_hog_features.py")
         sys.exit(1)
 
     train_data = np.load(TRAIN_FEATURES)

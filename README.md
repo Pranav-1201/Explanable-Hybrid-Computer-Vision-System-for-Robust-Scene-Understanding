@@ -83,7 +83,7 @@ The container is built, unit-tested and smoke-tested on every push by
 | `site/`, `site-tools/` | the browser app, and its tests and tools |
 | `app.py`, `serving/`, `inference/`, `frontend/` | the self-host server |
 | `evaluation/`, `reports/` | measurements and their results |
-| `training/`, `preprocessing/`, `classical_features/`, `calibration/`, `experiments/` | the research code |
+| `research/`, `calibration/`, `models/`, `data/` | training and experiments, confidence calibration, model definitions, dataset loading |
 | `docs/` | architecture, decisions, constraints, checklists |
 
 ## Licence

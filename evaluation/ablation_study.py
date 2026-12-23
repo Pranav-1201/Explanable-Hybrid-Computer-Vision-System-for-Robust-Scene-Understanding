@@ -96,7 +96,7 @@ def eval_cnn_tta(model) -> tuple:
 @torch.no_grad()
 def eval_fusion(cnn, fusion, ablate_hog: bool) -> tuple:
     """Fusion head over live images; optionally zero the HOG branch."""
-    from training.train_fusion import ImageHogDataset
+    from research.training.train_fusion import ImageHogDataset
 
     ds = ImageHogDataset("test", get_transforms(train=False))
     loader = DataLoader(ds, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
@@ -137,7 +137,7 @@ def build_fusion():
 
 
 def build_resnet18():
-    from training.train_baseline import build_model
+    from research.training.train_baseline import build_model
     model = build_model(NUM_CLASSES)
     load_checkpoint(os.path.join(MODELS_DIR, "baseline.pth"), model, device=DEVICE)
     return model

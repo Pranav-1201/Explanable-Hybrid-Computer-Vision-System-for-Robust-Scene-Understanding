@@ -1,4 +1,4 @@
-# preprocessing/build_hog_pca.py
+# research/preprocessing/build_hog_pca.py
 """
 Fit PCA(256) on training HOG features and save compressed train/test sets.
 Must be re-run if hog_features_train.npz is regenerated.

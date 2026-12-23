@@ -1,4 +1,4 @@
-# preprocessing/extract_hog_features.py
+# research/preprocessing/extract_hog_features.py
 # ============================================================
 # IMPROVED: Rich Multi-Feature Extraction
 # ------------------------------------------------------------
@@ -22,7 +22,7 @@ import sys
 import numpy as np
 from tqdm import tqdm
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import cv2
 from skimage.feature import hog, local_binary_pattern

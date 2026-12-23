@@ -32,15 +32,15 @@ data/        label vectors, made by site-tools/build_presets.mjs
 RESEARCH (offline, not served)              SERVING (what the container runs)
 ------------------------------              ---------------------------------
 data/            dataset loaders, splits    app.py            builds the server app
-preprocessing/   HOG / CNN feature extract  serve.py          waitress entry point
-classical_features/  HOG, edges, corners..  serving/          config, uploads, routing,
-training/        train_phase2 (served),                         scope, metrics, artifacts
-                 fusion, svm, scoped (M3)   inference/tta.py  test-time augmentation
+research/        training, features, demo   serve.py          waitress entry point
+  training/      train_phase2 (served),     serving/          config, uploads, routing,
+                 fusion, svm, scoped (M3)                       scope, metrics, artifacts
+  preprocessing/, classical_features/       inference/tta.py  test-time augmentation
 calibration/     temperature scaling, ECE   models/           architectures + small JSON
 evaluation/      ablation, field eval,                          artifacts (weights excluded)
                  robustness                 frontend/         single-file UI, no build step
-explainability/  Grad-CAM (also used live)  utils/            checkpoint loading
-experiments/, demo/, scripts/               tests/            pytest suite
+  explainability/, experiments/, demo/      utils/            checkpoint loading
+scripts/         checks and exports         tests/            pytest suite
 ```
 
 ## Serving modules

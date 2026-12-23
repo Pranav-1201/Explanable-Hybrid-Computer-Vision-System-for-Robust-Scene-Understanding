@@ -6,12 +6,12 @@ PYTHON = sys.executable
 
 STEPS = [
     ("Dataset sanity check",        [PYTHON, "data/test_loader.py"]),
-    ("HOG feature extraction",      [PYTHON, "preprocessing/extract_hog_features.py"]),
-    ("Train baseline CNN",          [PYTHON, "training/train_baseline.py"]),
-    ("Train hybrid SVM",            [PYTHON, "training/train_hybrid_svm.py"]),
+    ("HOG feature extraction",      [PYTHON, "research/preprocessing/extract_hog_features.py"]),
+    ("Train baseline CNN",          [PYTHON, "research/training/train_baseline.py"]),
+    ("Train hybrid SVM",            [PYTHON, "research/training/train_hybrid_svm.py"]),
     ("Evaluate models",             [PYTHON, "evaluation/evaluate_models.py"]),
     ("Robustness testing",          [PYTHON, "evaluation/robustness_test.py"]),
-    ("Grad-CAM explainability",     [PYTHON, "explainability/gradcam_explain.py"]),
+    ("Grad-CAM explainability",     [PYTHON, "research/explainability/gradcam_explain.py"]),
     ("Evaluate hybrid SVM (detail)",[PYTHON, "evaluation/evaluate_hybrid_svm.py"]),
 ]
 

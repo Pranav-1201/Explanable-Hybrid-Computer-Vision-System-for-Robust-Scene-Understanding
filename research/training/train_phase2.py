@@ -9,7 +9,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Subset
 from torch.optim.lr_scheduler import CosineAnnealingLR, LinearLR, SequentialLR
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from data.dataset_loader import MITIndoorDataset, get_transforms
 from models.cnn_baseline import CNNBaseline
 from torchvision.transforms.v2 import MixUp, CutMix

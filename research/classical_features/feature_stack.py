@@ -2,8 +2,8 @@ import cv2
 import numpy as np
 import torch
 
-from classical_features.edges import canny_edges
-from classical_features.texture import hog_features, gabor_features
+from research.classical_features.edges import canny_edges
+from research.classical_features.texture import hog_features, gabor_features
 
 
 

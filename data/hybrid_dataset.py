@@ -34,7 +34,7 @@ class HybridDataset(Dataset):
         if not os.path.exists(npz_path):
             raise FileNotFoundError(
                 f"Feature file not found: {npz_path}\n"
-                "Run: python preprocessing/extract_hog_features.py"
+                "Run: python research/preprocessing/extract_hog_features.py"
             )
 
         data     = np.load(npz_path)
