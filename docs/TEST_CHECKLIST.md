@@ -36,7 +36,7 @@ Run from `site-tools/`. First time: `npm ci --ignore-scripts`, `npm run vendor`,
 | # | Command | Expect |
 |---|---|---|
 | 8 | `npm test` | all pass; read the count. Set `PYTHON` if `python3` is not on the path |
-| 9 | `MODEL_DIR=<folder> node e2e.mjs` | `16 of 16 steps passed` |
+| 9 | `MODEL_DIR=<folder> node e2e.mjs` | `19 of 19 steps passed` |
 | 9b | `node a11y.mjs` | `PASS 11 pages` |
 | 10 | `MODEL_DIR=<folder> node batch200.mjs` | `PASS`, 200 photos sorted, corrected and restored |
 | 11 | `FIELD_ROOT="<photo root>" MODEL_DIR=<folder> node field_gate.mjs` | `PASS (gate 61)`; 65 of 68 on 2026-12-23. Local only: the photos are private |

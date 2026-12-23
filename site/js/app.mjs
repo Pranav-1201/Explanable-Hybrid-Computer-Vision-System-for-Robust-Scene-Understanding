@@ -2,7 +2,7 @@ import { DIM } from "./core/config.mjs";
 import { SCALE, THRESHOLD } from "./core/calibration.mjs";
 import { Batch } from "./core/batch.mjs";
 import { NONE, parseLabels } from "./core/labels.mjs";
-import { planPaths, powershellScript, shellScript, toCsv, zip } from "./core/export.mjs";
+import { dropCommonFolder, planPaths, powershellScript, shellScript, toCsv, zip } from "./core/export.mjs";
 import { sample, summarise } from "./core/stats.mjs";
 import { Engine } from "./engine.mjs";
 import { store } from "./store.mjs";
@@ -195,6 +195,21 @@ function fillOptions(select, p) {
   const top = p.top.map((t) => t.name), rest = batch.labels.map((l) => l.name).filter((n) => !top.includes(n)).sort((a, b) => a.localeCompare(b));
   select.replaceChildren(...[...top, ...rest, NONE].map((n) => new Option(labelName(n), n, false, n === now)));
 }
+/**
+ * A closed list changes with every letter typed in it, so the page's own keys cannot
+ * work while it has focus. Enter or Escape leaves the list; one visit is one undo step.
+ */
+function bindSelect(select, id, after) {
+  let changedHere = false;
+  select.addEventListener("blur", () => { changedHere = false; });
+  select.addEventListener("change", () => { change(id(), select.value, changedHere); changedHere = true; });
+  select.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== "Escape") return;
+    e.preventDefault();
+    e.stopPropagation();
+    after().focus();
+  });
+}
 function newCard(p) {
   const li = document.createElement("li");
   li.className = "card";
@@ -206,7 +221,7 @@ function newCard(p) {
   select.setAttribute("aria-label", `Label for ${p.name}`);
   // Filled when first used: hundreds of cards times 67 options is slow to build.
   select.onfocus = select.onpointerdown = () => { if (select.options.length < 2) fillOptions(select, p); };
-  select.onchange = () => change(p.id, select.value);
+  bindSelect(select, () => p.id, () => li.querySelector(".open"));
   li.querySelector(".open").onclick = () => openDetail(p.id);
   cards.set(p.id, li);
   return li;
@@ -264,7 +279,7 @@ $("by-label").onchange = () => { view.label = $("by-label").value || null; $("by
 
 // ---- corrections ----
 function changed(ids) { ids.forEach(renderCard); renderCounts(); save(ids); if (view.open) drawDetail(); }
-function change(id, label) { batch.correct(id, label); changed([id]); say(`${batch.photos.get(id).name}: ${labelName(label)}.`); }
+function change(id, label, merge) { batch.correct(id, label, { merge }); changed([id]); say(`${batch.photos.get(id).name}: ${labelName(label)}.`); }
 function accept(ids) {
   const open = ids.filter((id) => { const p = batch.photos.get(id); return p.status === "done" && !p.reviewed; });
   if (!open.length) return;
@@ -307,7 +322,7 @@ const step = (by) => { const id = view.shown[view.shown.indexOf(view.open) + by]
 $("d-prev").onclick = () => step(-1);
 $("d-next").onclick = () => step(1);
 $("d-accept").onclick = () => { accept([view.open]); step(1); };
-$("d-label").onchange = () => change(view.open, $("d-label").value);
+bindSelect($("d-label"), () => view.open, () => ($("d-next").disabled ? $("d-close") : $("d-next")));
 $("d-close").onclick = () => $("detail").close();
 $("detail").onclose = () => { cards.get(view.open)?.querySelector(".open").focus(); view.open = null; };
 
@@ -380,14 +395,15 @@ $("folder-out").onclick = () => exporting($("folder-out"), async (progress) => {
     // Never replace a file that was there before.
     const exists = await dir.getFileHandle(name).then(() => true, (e) => { if (e.name === "NotFoundError") return false; throw e; });
     if (exists) { kept++; continue; }
+    const blob = await original(id);              // read first: a failed read must not leave an empty file
     const out = await (await dir.getFileHandle(name, { create: true })).createWritable();
-    await out.write(await original(id));
+    await out.write(blob);
     await out.close();
     progress(++written, todo.length);
   }
   return `${plural(written, "photo")} copied.${kept ? ` ${plural(kept, "file was", "files were")} already there and left alone.` : ""}`;
 });
-const moves = () => plan().map(({ from, path }) => ({ from, to: path }));
+const moves = () => { const p = plan(), from = dropCommonFolder(p.map((x) => x.from)); return p.map((x, i) => ({ from: from[i], to: x.path })); };
 $("ps1").onclick = () => download(new Blob([powershellScript(moves())]), "move-photos.ps1");
 $("sh").onclick = () => download(new Blob([shellScript(moves())]), "move-photos.sh");
 $("sheet").onclick = async () => {

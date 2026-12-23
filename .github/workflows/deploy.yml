@@ -4,7 +4,8 @@ name: deploy
 #   secrets   CLOUDFLARE_API_TOKEN (Pages edit only), CLOUDFLARE_ACCOUNT_ID
 #   variables PAGES_PROJECT, SITE_URL
 # `production`: deployment branches limited to main, Pranav as required reviewer.
-# `preview`: its own Pages project. Any branch can reach these secrets.
+# `preview`: its own Pages project, and Pranav as required reviewer here too: a Pages
+# token covers the whole Cloudflare account, so a preview token can also change the live site.
 # Do not add the secrets at repository level: every branch could then read them.
 on:
   workflow_dispatch:

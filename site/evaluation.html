@@ -24,7 +24,7 @@
 <tr><th scope="row">68 real photos, in Chrome</th><td>65 (95.6%)</td><td>87.8% to 98.5%</td><td>62</td><td>59 (95.2%)</td></tr>
 <tr><th scope="row">1,340 MIT Indoor test photos, in Python</th><td>1,129 (84.3%)</td><td>82.2% to 86.1%</td><td>902</td><td>867 (96.1%)</td></tr>
 </tbody></table></div>
-<p>The 68 photos come from outside the MIT collection and were kept out of every choice. The MIT photos are public, so the model may have seen some of them in training, which would flatter that row. The confidence scale and the 82% cut-off were fitted on 536 other photos. On the test photos, confidence and accuracy differ by 2.1 points on average.</p>
+<p>The 68 photos come from outside the MIT collection. They were not used to write the label descriptions or to set the confidence scale or the cut-off, but they were the pass or fail test for picking this model, so expect the true figure to be a little lower. The MIT photos are public, so the model may have seen some of them in training, which would flatter that row. The confidence scale and the 82% cut-off were fitted on 536 other photos. On the test photos, confidence and accuracy differ by 2.1 points on average.</p>
 <h2>What it still gets wrong</h2>
 <p>A cloister was labelled a bathroom, a nursery a greenhouse, and a subway station the inside of a subway car. It was confident all three times, so none was set aside for review. That is why the page lets you change any label and offers a random check.</p>
 <h2>What did not work</h2>

@@ -31,7 +31,8 @@ try {
   await page.keyboard.press("c");
   const select = page.locator(".card").nth(120).locator("select");
   const old = await select.inputValue(), next = old === "Landscape" ? "Stripes" : "Landscape";
-  await select.selectOption(next);
+  await page.keyboard.type(next.toLowerCase(), { delay: 30 });
+  await page.keyboard.press("Enter");
   await page.waitForTimeout(300);
   assert.deepEqual(await place(), before);
   assert.equal(await select.inputValue(), next);

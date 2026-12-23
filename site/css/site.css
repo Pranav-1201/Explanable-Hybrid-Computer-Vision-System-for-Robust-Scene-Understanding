@@ -53,6 +53,7 @@ select { max-width: 100%; }
 .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .tabs { display: flex; } .tabs button { border-radius: 0; } .tabs button:first-child { border-radius: 6px 0 0 6px; } .tabs button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
 .tabs [aria-pressed="true"] { background: var(--act); color: var(--act-ink); border-color: var(--act); }
+code { font: .88em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
 kbd { font: .85em ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 4px; padding: .05em .4em; }
 .grid { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; content-visibility: auto; contain-intrinsic-size: auto 18rem; }

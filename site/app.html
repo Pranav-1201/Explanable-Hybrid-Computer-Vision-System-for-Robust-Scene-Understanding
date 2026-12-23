@@ -33,7 +33,7 @@
       <label for="custom-text">Your labels, one per line</label>
       <textarea id="custom-text" rows="7" spellcheck="false" placeholder="Receipts&#10;Holiday: a photo of a beach or mountains&#10;Pets"></textarea>
       <p class="hint">Add a description after a colon when a label is short or unclear. The first use downloads a further 111 MB.</p>
-      <ul id="custom-problems" class="problems" role="alert"></ul>
+      <div role="alert"><ul id="custom-problems" class="problems"></ul></div>
       <button type="submit" id="use-custom">Use these labels</button>
     </form>
   </section>
@@ -73,7 +73,7 @@
       <button id="export" type="button" class="primary">Export</button>
       <button id="clear" type="button" class="quiet">Start over</button>
     </div>
-    <p class="hint keys">Keys: <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>a</kbd> accept, <kbd>c</kbd> change label, <kbd>u</kbd> undo, <kbd>Enter</kbd> open.</p>
+    <p class="hint keys">Keys: <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>a</kbd> accept, <kbd>c</kbd> change label (type its name, then <kbd>Enter</kbd>), <kbd>u</kbd> undo, <kbd>Enter</kbd> open.</p>
     <p id="estimate" class="hint" hidden></p>
     <ul id="grid" class="grid"></ul>
     <p id="none" class="hint" hidden>No photos here.</p>
@@ -134,7 +134,9 @@
   <ul class="choices">
     <li><button id="zip" type="button" class="primary">Download a ZIP</button> One folder per label, with copies of your photos.</li>
     <li id="e-folder"><button id="folder-out" type="button">Copy into a folder</button> Writes the same folders straight to a place you choose.</li>
-    <li><button id="ps1" type="button">Move script for Windows</button> <button id="sh" type="button">Move script for Mac and Linux</button> Moves your originals. Run it in the folder that holds them.</li>
+    <li><button id="ps1" type="button">Move script for Windows</button> <button id="sh" type="button">Move script for Mac and Linux</button> Moves your originals. Put the script in the folder that holds them, open a terminal there and run:
+      <br>Windows: <code>powershell -ExecutionPolicy Bypass -File move-photos.ps1</code>
+      <br>Mac and Linux: <code>sh move-photos.sh</code></li>
     <li><button id="csv" type="button">Download a CSV</button> A list of files, labels and confidence.</li>
     <li><button id="sheet" type="button">Print a contact sheet</button> Small pictures grouped by label. You can save it as a PDF.</li>
   </ul>

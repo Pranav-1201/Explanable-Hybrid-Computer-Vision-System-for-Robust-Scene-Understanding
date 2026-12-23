@@ -9,7 +9,7 @@ means the step needs his account or his decision.
 | 2 | Confirm the licence of the ONNX model files. The `Xenova/siglip-base-patch16-224` repo states none; Google's original is Apache 2.0. Otherwise convert our own copy | Pranav, session | open |
 | 3 | Confirm the product name and that nobody else uses it for a similar tool | Pranav | open |
 | 4 | Create two Cloudflare Pages projects (live and preview, direct upload) and an API token limited to Pages | Pranav | open |
-| 5 | Create the GitHub environments `production` (main only, with a required reviewer) and `preview`, and put the secrets and variables there, as `.github/workflows/deploy.yml` describes | Pranav | open |
+| 5 | Create the GitHub environments `production` (main only) and `preview`, both with a required reviewer, and put the secrets and variables there, as `.github/workflows/deploy.yml` describes | Pranav | open |
 | 6 | Run `deploy` on a branch and open the preview | session | open |
 | 7 | `curl -sI <url>` shows the CSP, HSTS, COOP and COEP headers | session | open |
 | 8 | `SITE_URL=<url> FIELD_ROOT=<photos> node site-tools/field_gate.mjs` gives the same 65 of 68, with the model from Hugging Face | session | open |

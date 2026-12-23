@@ -30,6 +30,15 @@ export function planPaths(items) {
 }
 
 /**
+ * A chosen folder puts its own name in front of every path. The move scripts run
+ * inside that folder, so a first part shared by every path is dropped.
+ */
+export function dropCommonFolder(paths) {
+  const top = paths[0]?.split("/")[0] + "/";
+  return paths.length && paths.every((p) => p.startsWith(top)) ? paths.map((p) => p.slice(top.length)) : paths;
+}
+
+/**
  * Scripts that move the original files into the planned folders. They never
  * overwrite: a name that is already taken is reported and left alone.
  * `moves` is [{ from, to }], relative to the folder the script is run in.
