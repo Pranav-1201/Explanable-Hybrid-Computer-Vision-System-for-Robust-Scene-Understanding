@@ -29,6 +29,34 @@ export function planPaths(items) {
   });
 }
 
+/**
+ * Scripts that move the original files into the planned folders. They never
+ * overwrite: a name that is already taken is reported and left alone.
+ * `moves` is [{ from, to }], relative to the folder the script is run in.
+ */
+export function powershellScript(moves) {
+  // PowerShell also ends a quoted string at the curly single quotes.
+  const q = (s) => "'" + s.replaceAll("/", "\\").replace(/['\u2018\u2019\u201a\u201b]/g, "$&$&") + "'";
+  const lines = moves.map(({ from, to }) => `Move-Photo ${q(from)} ${q(to)}`);
+  // The byte order mark makes Windows PowerShell 5.1 read the names as UTF-8.
+  return "\ufeff" + [`function Move-Photo($From, $To) {
+  if (-not (Test-Path -LiteralPath $From)) { Write-Host "Not found: $From"; return }
+  if (Test-Path -LiteralPath $To) { Write-Host "Already there, left alone: $To"; return }
+  [void][IO.Directory]::CreateDirectory([IO.Path]::Combine($PWD.ProviderPath, [IO.Path]::GetDirectoryName($To)))
+  Move-Item -LiteralPath $From -Destination $To
+}`, ...lines].join("\r\n") + "\r\n";
+}
+
+export function shellScript(moves) {
+  const q = (s) => "'" + s.replaceAll("'", "'\\''") + "'";
+  return [`#!/bin/sh
+move_photo() {
+  if [ ! -e "$1" ]; then echo "Not found: $1"; return; fi
+  if [ -e "$2" ]; then echo "Already there, left alone: $2"; return; fi
+  mkdir -p -- "$(dirname -- "$2")" && mv -- "$1" "$2"
+}`, ...moves.map(({ from, to }) => `move_photo ${q("./" + from)} ${q("./" + to)}`)].join("\n") + "\n";
+}
+
 const CRC = Uint32Array.from({ length: 256 }, (_, n) => {
   for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
   return n >>> 0;

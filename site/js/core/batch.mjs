@@ -1,6 +1,6 @@
 // The state of one batch of photos. No DOM and no storage, so every rule about
 // corrections, undo and review order can be tested directly.
-import { probabilities, topK } from "./score.mjs";
+import { dot, probabilities, topK } from "./score.mjs";
 import { NONE } from "./labels.mjs";
 
 export class Batch {
@@ -73,6 +73,34 @@ export class Batch {
       out = out.filter((p) => this.needsReview(p)).sort((a, b) => this.confidenceOf(a) - this.confidenceOf(b));
     }
     return out;
+  }
+
+  /**
+   * Groups of photos that look almost the same, as arrays of ids, biggest first.
+   * Compares every pair, so callers run it on request and not on every change.
+   */
+  lookalikes(threshold) {
+    const all = [...this.photos.values()].filter((p) => p.vector), parent = all.map((_, i) => i);
+    const root = (i) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++)
+      if (root(i) !== root(j) && dot(all[i].vector, all[j].vector) >= threshold) parent[root(j)] = root(i);
+    const groups = new Map();
+    all.forEach((p, i) => { const r = root(i); groups.set(r, [...(groups.get(r) ?? []), p.id]); });
+    return [...groups.values()].filter((g) => g.length > 1).sort((a, b) => b.length - a.length);
+  }
+
+  /** One entry per photo, whatever its state, so an export never loses a file. */
+  exportPlan({ rename = false, separateReview = true } = {}) {
+    const next = new Map();
+    return [...this.photos.values()].map((p) => {
+      const label = this.labelOf(p);
+      const folder = p.status === "waiting" ? "Not sorted yet" : p.status === "error" ? "Could not be opened"
+        : separateReview && this.needsReview(p) ? "Needs a second look" : label === NONE ? "None of these" : label;
+      if (!rename || p.status !== "done") return { id: p.id, path: p.path, folder, name: p.name };
+      const n = (next.get(folder) ?? 0) + 1, dot = p.name.lastIndexOf(".");
+      next.set(folder, n);
+      return { id: p.id, path: p.path, folder, name: `${folder} ${String(n).padStart(3, "0")}${dot > 0 ? p.name.slice(dot) : ""}` };
+    });
   }
 
   counts() {

@@ -8,7 +8,7 @@ and session made it, because behaviour differs between model versions and
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
 Phase A to D memory notes; the earlier sessions did not record which model
 reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D17**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D19**.
 
 ---
 
@@ -136,4 +136,17 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D17**.
 - **Why:** fitted on 536 MIT training images: the scale by lowest log loss, the threshold as the lowest that keeps 95% precision from there upwards. Reported once on the 1,340 test images: calibration error 0.021, 902 sorted without review at 96.1% precision (95% interval 94.7 to 97.2). Field photos: 62 of 68 sorted, 59 right.
 - **Limit:** fitted on the 67 room labels. For any other label set the percentage is only a guide, and the page says so.
 - **Not fixed:** cloister, nursery2 and subway2 are still sorted with high confidence and wrong.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D18 - "Show what mattered" covers tiles; look-alikes use similarity 0.95 (ML8, PR9)
+- **Decision (ML8):** cover one of 36 tiles at a time and measure how far the chosen label's lead over the runner-up falls. The roadmap named a patch similarity map; SigLIP pools patches through an attention head, so patch similarity would not show what the answer used. Takes about 9 s on a laptop, on request only.
+- **Evidence:** six pairs of different rooms joined side by side, asked about each side: 9 of 12 maps favoured the correct half. Useful, not reliable, so the page calls it a rough guide.
+- **Decision (PR9):** two photos are look-alikes at cosine similarity 0.95. On 143,380 pairs of different dev images none reached it (highest 0.943). Copies of 34 images: 5th percentile 0.943 for a 10% crop, 0.965 for +25% brightness, 0.952 for an 8% shift; a half-size, low-quality copy has median 0.918, so many of those are missed.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D19 - The trained ResNet-50 is not shipped as a second opinion yet (ML5)
+- **Decision:** the Rooms set uses SigLIP confidence alone. The agreement rule is measured, not built into the page.
+- **Why:** `evaluation/rooms_agreement.py`, 1,340 MIT test images, one crop, nothing tuned there. All rooms: confident alone 902 sorted, 35 wrong (96.1%); confident and both agree 813 sorted, 13 wrong (98.4%). Home rooms: confident alone 343 sorted, 14 wrong; both agree 379 sorted, 14 wrong (96.3%, the roadmap's 0.96 target).
+- **Cost:** a second model download for every visitor who wants it, hosted on an account that does not exist yet (CONSTRAINTS #3), and unchecked licences for the Places365 weights and MIT Indoor 67 (ML10).
+- **Would change this:** a hosting account, cleared licences, and Pranav preferring precision. It would then be an optional download.
 - **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.

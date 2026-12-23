@@ -65,6 +65,19 @@ kbd { font: .85em ui-monospace, Consolas, monospace; border: 1px solid var(--lin
 dialog { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 1.25rem; width: min(60rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); overflow: auto; }
 #confirm { width: min(28rem, calc(100vw - 1.5rem)); } dialog::backdrop { background: rgb(0 0 0 / .6); }
 .d-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; } .d-head h2 { overflow-wrap: anywhere; margin: 0; }
-.d-body { display: grid; gap: 1.25rem; grid-template-columns: 3fr 2fr; margin-top: .75rem; } .d-body img { width: 100%; max-height: 70dvh; object-fit: contain; background: var(--bg); }
+.d-body { display: grid; gap: 1.25rem; grid-template-columns: 3fr 2fr; margin-top: .75rem; } .d-body img, .d-body canvas { display: block; width: 100%; max-height: 70dvh; object-fit: contain; background: var(--bg); margin-bottom: .6rem; }
 .d-body select { width: 100%; margin: .3rem 0 1rem; } #d-top { padding: 0; list-style: none; } #d-top li { margin-bottom: .5rem; } meter { display: block; width: 100%; }
-@media (max-width: 44rem) { .d-body { grid-template-columns: 1fr; } .d-body img { max-height: 45dvh; } .bar { position: static; } .keys { display: none; } }
+@media (max-width: 44rem) { .d-body { grid-template-columns: 1fr; } .d-body img, .d-body canvas { max-height: 45dvh; } .bar { position: static; } .keys { display: none; } }
+.big { font-size: 1.4rem; font-weight: 600; margin: 0 0 .75rem; } .big:focus { outline: none; } #k-fix { margin-top: 1rem; }
+table { border-collapse: collapse; margin: 1rem 0; } caption { text-align: left; font-weight: 600; margin-bottom: .3rem; } th, td { text-align: left; padding: .4rem 1.25rem .4rem 0; border-bottom: 1px solid var(--line); }
+.tick { display: flex; gap: .6rem; align-items: center; min-height: 2.75rem; } .tick input { width: 1.25rem; height: 1.25rem; accent-color: var(--act); flex: none; }
+.choices { list-style: none; padding: 0; margin: 1rem 0; } .choices li { padding: .6rem 0; border-top: 1px solid var(--line); } .choices button { margin-right: .5rem; }
+#exporter { width: min(42rem, calc(100vw - 1.5rem)); }
+
+#print { display: none; }
+@media print {
+  body.app > :not(#print) { display: none !important; }
+  #print { display: block; color: #000; } #print h2 { break-after: avoid; margin-top: 1rem; }
+  #print figure { display: inline-block; width: 31%; margin: 0 1% .6rem 0; break-inside: avoid; vertical-align: top; }
+  #print img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; } #print figcaption { font-size: 8pt; overflow-wrap: anywhere; }
+}
