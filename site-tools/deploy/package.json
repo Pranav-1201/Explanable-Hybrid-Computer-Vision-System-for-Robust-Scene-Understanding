@@ -1,0 +1,8 @@
+{
+  "name": "site-deploy",
+  "private": true,
+  "description": "Upload tool, kept apart so the tests never install it. Locked, because it runs with a deploy token.",
+  "dependencies": {
+    "wrangler": "4.177.0"
+  }
+}

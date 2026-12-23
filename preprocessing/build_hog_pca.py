@@ -7,7 +7,7 @@ Saves:
   data/hog_pca_train.npz        — (5360, 256) compressed train features
   data/hog_pca_test.npz         — (1340, 256) compressed test features
 """
-import numpy as np, joblib, os, time
+import numpy as np, joblib, time
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 
@@ -42,6 +42,6 @@ if __name__ == '__main__':
     joblib.dump(bundle, 'data/hog_pca_model.pkl')
     np.savez('data/hog_pca_train.npz', features=X_train_pca, labels=y_train)
     np.savez('data/hog_pca_test.npz',  features=X_test_pca,  labels=y_test)
-    print(f"\n[SAVED] PCA model   → data/hog_pca_model.pkl")
+    print("\n[SAVED] PCA model   → data/hog_pca_model.pkl")
     print(f"[SAVED] Train PCA   → data/hog_pca_train.npz  {X_train_pca.shape}")
     print(f"[SAVED] Test PCA    → data/hog_pca_test.npz   {X_test_pca.shape}")

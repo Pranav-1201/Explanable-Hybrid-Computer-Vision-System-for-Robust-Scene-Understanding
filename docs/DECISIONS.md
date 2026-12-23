@@ -8,7 +8,7 @@ and session made it, because behaviour differs between model versions and
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
 Phase A to D memory notes; the earlier sessions did not record which model
 reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D19**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D20**.
 
 ---
 
@@ -149,4 +149,10 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D19**.
 - **Why:** `evaluation/rooms_agreement.py`, 1,340 MIT test images, one crop, nothing tuned there. All rooms: confident alone 902 sorted, 35 wrong (96.1%); confident and both agree 813 sorted, 13 wrong (98.4%). Home rooms: confident alone 343 sorted, 14 wrong; both agree 379 sorted, 14 wrong (96.3%, the roadmap's 0.96 target).
 - **Cost:** a second model download for every visitor who wants it, hosted on an account that does not exist yet (CONSTRAINTS #3), and unchecked licences for the Places365 weights and MIT Indoor 67 (ML10).
 - **Would change this:** a hosting account, cleared licences, and Pranav preferring precision. It would then be an optional download.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D20 - Site pages are plain repeated HTML; the public address is added at deploy time
+- **Decision:** each page carries its own copy of the header and footer, and `test/pages.test.mjs` fails if they differ. `stamp.mjs` writes canonical links, sharing tags, sitemap and robots into a copy, so `site/` holds no guessed address. The name "Second Look" is the roadmap's recommendation; Pranav has not confirmed it.
+- **Deploy:** manual workflow only. Cloudflare secrets live in GitHub environments (`production` limited to `main`), and the upload tool is installed from a lockfile, because it runs with a deploy token. The workflow has never run.
+- **Rejected:** a page generator (a build step, against D16); MIT Indoor images as samples (licence not checked), so six CC0 photos from Wikimedia Commons are used.
 - **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.

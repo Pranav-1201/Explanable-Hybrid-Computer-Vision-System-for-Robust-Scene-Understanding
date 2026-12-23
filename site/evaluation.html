@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation | Second Look</title>
+<meta name="description" content="The measurements behind Second Look, with sample sizes and ranges, including the approaches that did not work.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Second Look</a>
+  <nav aria-label="Main"><a href="/app">Sort photos</a> <a href="/how-it-works">How it works</a> <a href="/evaluation" aria-current="page">Evaluation</a> <a href="/about">About</a></nav>
+</div></header>
+<main id="main" class="wrap read">
+<h1>Evaluation</h1>
+<p class="lead">Every figure here comes from counting real photos. The main results say how many and give a 95% range. The labels tested are 67 types of room. Nothing here tells you how well your own labels will work.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Main results"><table>
+<caption>The model this page runs</caption>
+<thead><tr><th scope="col">Photos</th><th scope="col">Right</th><th scope="col">Likely range</th><th scope="col">Sorted without review</th><th scope="col">Of those, right</th></tr></thead>
+<tbody>
+<tr><th scope="row">68 real photos, in Chrome</th><td>65 (95.6%)</td><td>87.8% to 98.5%</td><td>62</td><td>59 (95.2%)</td></tr>
+<tr><th scope="row">1,340 MIT Indoor test photos, in Python</th><td>1,129 (84.3%)</td><td>82.2% to 86.1%</td><td>902</td><td>867 (96.1%)</td></tr>
+</tbody></table></div>
+<p>The 68 photos come from outside the MIT collection. They were not used to write the label descriptions or to set the confidence scale or the cut-off, but they were the pass or fail test for picking this model, so expect the true figure to be a little lower. The MIT photos are public, so the model may have seen some of them in training, which would flatter that row. The confidence scale and the 82% cut-off were fitted on 536 other photos. On the test photos, confidence and accuracy differ by 2.1 points on average.</p>
+<h2>What it still gets wrong</h2>
+<p>A cloister was labelled a bathroom, a nursery a greenhouse, and a subway station the inside of a subway car. It was confident all three times, so none was set aside for review. That is why the page lets you change any label and offers a random check.</p>
+<h2>What did not work</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Approaches that did not work"><table>
+<caption>Tried and measured</caption>
+<thead><tr><th scope="col">Idea</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Add hand-made image features to a trained network</th><td>82.0% against 83.2% without them, on 1,340 photos. <a href="/notes/hybrid">Read the note</a></td></tr>
+<tr><th scope="row">Retrain for 24 home rooms plus "other"</th><td>Precision rose from 89.8% to 91.3%, but it found fewer home rooms: 70.8% instead of 79.9%</td></tr>
+<tr><th scope="row">Send close calls to review by margin or entropy</th><td>About one point of precision for one point of recall, inside the noise</td></tr>
+<tr><th scope="row">A CLIP model trained on LAION, made smaller</th><td>64 of 68 real photos at full size, 56 after shrinking it for download</td></tr>
+</tbody></table></div>
+<h2>A second opinion that does work</h2>
+<p>Asking a second model, trained only on rooms, to agree would cut confident mistakes on the test photos from 35 to 13, and would sort 813 photos instead of 902. It is not in the page yet, because it would add another download.</p>
+<h2>Model card</h2>
+<dl>
+<dt>Model</dt><dd>SigLIP base, patch 16, 224 pixels, from Google, in 8-bit form. The files are fixed to one version and checked before use.</dd>
+<dt>Meant for</dt><dd>Sorting your own photos into labels you can see, with a person checking the result.</dd>
+<dt>Not meant for</dt><dd>Identifying people, medical, legal or safety decisions, or anything where nobody checks the labels.</dd>
+<dt>Not measured</dt><dd>Label sets other than rooms, languages other than English, phones, and differences between countries or cultures.</dd>
+</dl>
+<h2>Notes</h2>
+<ul>
+<li><a href="/notes/hybrid">The hybrid model that lost</a></li>
+<li><a href="/notes/calibration">What calibration bought</a></li>
+<li><a href="/notes/zero-shot">A general model against a trained one</a></li>
+</ul>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Second Look. Your photos stay on your device.</p>
+  <nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="https://github.com/Pranav-1201/Explanable-Hybrid-Computer-Vision-System-for-Robust-Scene-Understanding">Source code</a></nav>
+</div></footer>
+</body>
+</html>

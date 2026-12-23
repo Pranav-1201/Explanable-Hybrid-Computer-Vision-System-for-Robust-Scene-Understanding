@@ -33,7 +33,7 @@ for split in ['train', 'test']:
             print(f"    {cls}: {counts[ds.classes.index(cls)]} images")
         print("  Recommendation: Add WeightedRandomSampler to train dataloader.")
     else:
-        print(f"  All classes have >= 50 train images. No oversampling needed.")
+        print("  All classes have >= 50 train images. No oversampling needed.")
 
     # Plot
     fig, ax = plt.subplots(figsize=(20, 5))

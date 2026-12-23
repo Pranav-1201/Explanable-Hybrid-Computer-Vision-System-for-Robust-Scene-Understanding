@@ -8,7 +8,7 @@ import { unit } from "../../site/js/core/score.mjs";
 import { sample, summarise, wilson } from "../../site/js/core/stats.mjs";
 import { NONE } from "../../site/js/core/labels.mjs";
 import { Batch } from "../../site/js/core/batch.mjs";
-import { planPaths, powershellScript, shellScript } from "../../site/js/core/export.mjs";
+import { dropCommonFolder, planPaths, powershellScript, shellScript } from "../../site/js/core/export.mjs";
 
 const v = (...x) => unit(Float32Array.from(x));
 const batch = () => {
@@ -68,3 +68,19 @@ function runMove(script, command, args) {
 test("the shell script moves awkward names and never overwrites", () => runMove(shellScript, "sh", []));
 test("the PowerShell script moves awkward names and never overwrites", { skip: process.platform !== "win32" && "Windows only" },
   () => runMove(powershellScript, "powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File"]));
+test("a chosen folder's own name is dropped from the move paths, but only when shared", () => {
+  assert.deepEqual(dropCommonFolder(["Trip/a.jpg", "Trip/day 2/b.jpg"]), ["a.jpg", "day 2/b.jpg"]);
+  assert.deepEqual(dropCommonFolder(["Trip/a.jpg", "b.jpg"]), ["Trip/a.jpg", "b.jpg"]);
+  assert.deepEqual(dropCommonFolder(["a.jpg"]), ["a.jpg"]);
+  assert.deepEqual(dropCommonFolder(["Trip/a.jpg", "Tripod/b.jpg"]), ["Trip/a.jpg", "Tripod/b.jpg"]);
+  assert.deepEqual(dropCommonFolder([]), []);
+});
+test("one visit to the label list is one undo step", () => {
+  const b = batch();
+  b.correct("one", "B"); b.correct("one", "A", { merge: true }); b.correct("one", "B", { merge: true });
+  b.undo();
+  assert.deepEqual([b.photos.get("one").final, b.photos.get("one").reviewed], [null, false]);
+  b.correct("two", "B"); b.correct("one", "B", { merge: true });   // another photo never merges
+  b.undo();
+  assert.equal(b.photos.get("two").final, "B");
+});

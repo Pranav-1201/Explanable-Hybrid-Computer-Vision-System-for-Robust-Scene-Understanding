@@ -121,7 +121,6 @@ def main():
     # 6. TRAINING LOOP
     # ==========================================
 
-    import time
 
     epochs = 30
 

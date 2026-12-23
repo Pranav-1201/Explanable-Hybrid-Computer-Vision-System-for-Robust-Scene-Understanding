@@ -1,0 +1,44 @@
+name: deploy
+
+# Manual only. Needs two GitHub environments (Settings, Environments), each with
+#   secrets   CLOUDFLARE_API_TOKEN (Pages edit only), CLOUDFLARE_ACCOUNT_ID
+#   variables PAGES_PROJECT, SITE_URL
+# `production`: deployment branches limited to main, Pranav as required reviewer.
+# `preview`: its own Pages project, and Pranav as required reviewer here too: a Pages
+# token covers the whole Cloudflare account, so a preview token can also change the live site.
+# Do not add the secrets at repository level: every branch could then read them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+    defaults:
+      run:
+        working-directory: site-tools
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts && npm run vendor && npm test && npm ci --ignore-scripts --prefix deploy
+      - name: Prepare the upload
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          PREVIEW: ${{ github.ref != 'refs/heads/main' && '1' || '0' }}
+        run: node stamp.mjs ../.deploy
+      - name: Upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.PAGES_PROJECT }}
+          BRANCH: ${{ github.ref_name }}
+        working-directory: site-tools/deploy
+        run: npx --no-install wrangler pages deploy ../../.deploy --project-name "$PROJECT" --branch "$BRANCH" --commit-hash "$GITHUB_SHA"

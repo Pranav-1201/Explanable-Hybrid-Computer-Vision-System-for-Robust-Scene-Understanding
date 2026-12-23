@@ -25,7 +25,6 @@ from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from pytorch_grad_cam.utils.image import show_cam_on_image
 
 from data.dataset_loader import MITIndoorDataset, get_transforms
-from models.cnn_baseline import CNNBaseline
 
 
 # ------------------------------------------------------------

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { open, photos } from "./browser.mjs";
+import { audit, open, photos } from "./browser.mjs";
 
 const { page, context, errors, requests, url, close } = await open();
 const $ = (s) => page.locator(s);
@@ -69,6 +69,39 @@ try {
     assert.equal(await $(".card").nth(2).getAttribute("data-state"), "checked");
     assert.equal(await page.evaluate(() => [...document.querySelectorAll(".card")].indexOf(document.activeElement.closest(".card"))), 3);
   });
+  await step("keyboard only: correct three photos in a row, nothing else changes", async () => {
+    const values = () => $(".card select").evaluateAll((s) => s.map((x) => x.value));
+    const before = await values(), want = ["Garage", "Museum", "Casino"];
+    await $(".card .open").first().focus();
+    for (const w of want) {
+      await page.keyboard.press("c");
+      await page.keyboard.type(w.toLowerCase(), { delay: 30 });
+      await page.keyboard.press("Enter");
+      await page.waitForTimeout(1100);              // longer than the browser's type-ahead memory
+      await page.keyboard.press("j");
+    }
+    assert.deepEqual(await values(), [...want, ...before.slice(3)]);
+    for (let i = 0; i < 3; i++) await page.keyboard.press("u");
+    assert.deepEqual(await values(), before);
+    // The same in the detail view, where j must also move on and change nothing.
+    await $(".card .open").first().click();
+    await page.keyboard.press("c"); await page.keyboard.type("garage", { delay: 30 }); await page.keyboard.press("Enter");
+    await page.waitForTimeout(1100); await page.keyboard.press("j");
+    assert.equal(await text("#d-name"), "photo 2.png");
+    await page.keyboard.press("Escape"); await page.keyboard.press("u");
+    assert.deepEqual(await values(), before);
+  });
+  await step("accessibility and sizes with photos, custom labels and every dialog open", async () => {
+    const found = [], look = async (name) => found.push(...(await audit(page)).map((x) => `${name} ${x}`));
+    await look("results");
+    await $("#edit").click(); await $("#custom-text").fill("one\none"); await $("#use-custom").click(); await look("custom labels");
+    await $("#set").selectOption("rooms");
+    await $(".card .open").first().click(); await look("detail"); await $("#d-close").click();
+    await $("#export").click(); await look("export"); await $("#e-close").click();
+    await $("#clear").click(); await look("confirm"); await page.getByRole("button", { name: "Keep the batch" }).click();
+    await $("#check").click(); await $("#k-wrong").click(); await look("check"); await $("#k-close").click();
+    assert.deepEqual(found, []);
+  });
   await step("detail view: next, change label, close returns focus (X27)", async () => {
     await $(".card .open").first().click();
     await $("#d-next").click();
@@ -99,6 +132,26 @@ try {
     await page.evaluate(() => { window.print = () => { window.printed = document.querySelectorAll("#print figure img").length; }; });
     await $("#sheet").click();
     await page.waitForFunction(() => window.printed === 4);
+  });
+  await step("copy into a folder: right files, right sizes, nothing overwritten", async () => {
+    // The browser's private folder has the same interface as a real one and needs no picker.
+    await page.evaluate(() => { window.showDirectoryPicker = () => navigator.storage.getDirectory(); });
+    const list = () => page.evaluate(async () => {
+      const out = [];
+      for await (const [folder, d] of await navigator.storage.getDirectory()) for await (const [name, f] of d) out.push([`${folder}/${name}`, (await f.getFile()).size]);
+      return out.sort();
+    });
+    await $("#export").click();
+    assert.equal(await $("#e-folder").isVisible(), true);
+    await $("#folder-out").click();
+    await page.waitForFunction(() => /copied/.test(document.querySelector("#e-status").textContent));
+    const first = await list();
+    assert.equal(first.length, 5);
+    for (const [f, size] of first) assert.equal(size, fs.statSync(path.join(dir, f.split("/")[1])).size);
+    await $("#folder-out").click();
+    await page.waitForFunction(() => /^0 photos copied\. 5 files were already there/.test(document.querySelector("#e-status").textContent));
+    assert.deepEqual(await list(), first);
+    await $("#e-close").click();
   });
   await step("check my labels: sample, wrong answer, estimate, kept after reload", async () => {
     await $("#check").click();
@@ -172,6 +225,6 @@ try {
   });
 } catch { /* already printed */ } finally {
   await close();
-  console.log(`${passed} of 16 steps passed`);
-  if (passed !== 16) process.exitCode ||= 1;
+  console.log(`${passed} of 19 steps passed`);
+  if (passed !== 19) process.exitCode ||= 1;
 }

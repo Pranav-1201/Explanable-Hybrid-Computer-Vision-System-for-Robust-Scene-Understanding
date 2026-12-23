@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A general model against a trained one | Second Look</title>
+<meta name="description" content="A model trained on 67 room types against one that only read their names. The general one did better on real photos.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Second Look</a>
+  <nav aria-label="Main"><a href="/app">Sort photos</a> <a href="/how-it-works">How it works</a> <a href="/evaluation">Evaluation</a> <a href="/about">About</a></nav>
+</div></header>
+<main id="main" class="wrap read">
+<h1>A general model against a trained one</h1>
+<p>One model was trained on thousands of photos of 67 types of room. The other, SigLIP, was never trained for this task. It was only given the names of the rooms.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Comparison"><table>
+<caption>Right first time</caption>
+<thead><tr><th scope="col">Photos</th><th scope="col">Trained model</th><th scope="col">General model</th></tr></thead>
+<tbody>
+<tr><th scope="row">1,340 test photos, same source as the training photos</th><td>83.9%</td><td>84.3%</td></tr>
+<tr><th scope="row">68 real photos from elsewhere</th><td>54 of 68</td><td>65 of 68</td></tr>
+</tbody></table></div>
+<p>On photos like the ones it learned from, the trained model keeps up. On other photos it falls behind. The likely reason is that it learned the look of one collection along with the rooms. That was not tested directly.</p>
+<h2>Two cautions</h2>
+<p>The test photos have been public for years, so the general model may have seen some of them. And 68 photos is a small set: a difference of 11 is hard to explain by chance, but the exact gap is uncertain.</p>
+<h2>Making it small enough</h2>
+<p>To run in a browser, a model has to shrink. Storing its numbers in 8 bits cuts the download to about a quarter. Two models scored the same 64 of 68 at full size. After shrinking, one fell to 56 and SigLIP stayed at 64. In the browser it scored 65. Without testing the small version, the wrong model would have been picked.</p>
+<h2>What this buys you</h2>
+<p>A trained model knows its 67 rooms and nothing else. A general one accepts any label you can type. That is what made it possible to turn a room classifier into a tool for your own photos.</p>
+<p><a href="/evaluation">Back to all measurements</a></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Second Look. Your photos stay on your device.</p>
+  <nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="https://github.com/Pranav-1201/Explanable-Hybrid-Computer-Vision-System-for-Robust-Scene-Understanding">Source code</a></nav>
+</div></footer>
+</body>
+</html>

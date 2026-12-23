@@ -1,0 +1,7 @@
+# pyflakes rules over the whole tree (roadmap CI2).
+extend-exclude = ["site-tools/node_modules"]
+[lint]
+select = ["F"]
+[lint.per-file-ignores]
+# A smoke check of train_phase2 that star-imports it on purpose.
+"scripts/verify2.py" = ["F403", "F405"]

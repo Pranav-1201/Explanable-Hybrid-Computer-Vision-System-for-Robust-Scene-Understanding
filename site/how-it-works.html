@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Second Look</title>
+<meta name="description" content="How Second Look labels photos inside your browser, when it asks for a second look, and answers to common questions.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Second Look</a>
+  <nav aria-label="Main"><a href="/app">Sort photos</a> <a href="/how-it-works" aria-current="page">How it works</a> <a href="/evaluation">Evaluation</a> <a href="/about">About</a></nav>
+</div></header>
+<main id="main" class="wrap read">
+<h1>How it works</h1>
+<ol class="steps">
+  <li><h2>Your labels become numbers</h2><p>A model called SigLIP turns each label into a list of 768 numbers that stands for its meaning. The built-in label sets ship with these numbers ready. Your own labels need the text half of the model, a further 111 MB on first use.</p></li>
+  <li><h2>Each photo becomes numbers too</h2><p>The image half of the same model does this for every photo. Labels and photos that belong together end up close to each other.</p></li>
+  <li><h2>The closest label wins, with a confidence</h2><p>The distances become percentages. The conversion was fitted on 536 photos of rooms, so that 80% should mean right about 8 times in 10. For other kinds of labels the percentage is only a guide.</p></li>
+  <li><h2>Unsure photos are set aside</h2><p>Anything under 82% goes to "Needs a second look", least certain first. You can change any label, sure or not, and undo it.</p></li>
+  <li><h2>You check the result</h2><p>"Check my labels" shows 20 photos picked at random. From your answers it works out how many labels in the whole batch are likely right, and gives a range. Twenty photos give a wide range. Check more to narrow it.</p></li>
+</ol>
+<h2>Seeing what mattered</h2>
+<p>Open a photo and press "Show what mattered". The page covers one part of the photo at a time and measures how much the answer weakens. Parts that matter stay bright. In a test with pairs of different rooms joined side by side, 9 of 12 pictures favoured the correct half, so treat it as a rough guide.</p>
+<h2>Questions</h2>
+<h3>Are my photos sent anywhere?</h3>
+<p>No. They are read and labelled inside your browser. The only large download is the model itself, and it travels to you, not from you.</p>
+<h3>Which photos can it open?</h3>
+<p>Whatever your browser can: JPEG, PNG, WebP and AVIF almost everywhere. Most browsers cannot open HEIC photos from an iPhone, so export those as JPEG first. One photo can be up to 60 MB and 80 megapixels.</p>
+<h3>How long does it take?</h3>
+<p>On the laptop used for testing, 200 small photos took 37 seconds. Large photos and older devices take longer. It has not been tested on phones yet.</p>
+<h3>What makes a good label?</h3>
+<p>Something you can see. "Kitchen" works; "from last summer" does not. When a label is short or has two meanings, add a description after a colon, such as "Receipts: a photo of a paper shop receipt".</p>
+<h3>Can it recognise a person?</h3>
+<p>It is not built for that, and it should not be used to identify people or to make decisions about them.</p>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Second Look. Your photos stay on your device.</p>
+  <nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="https://github.com/Pranav-1201/Explanable-Hybrid-Computer-Vision-System-for-Robust-Scene-Understanding">Source code</a></nav>
+</div></footer>
+</body>
+</html>

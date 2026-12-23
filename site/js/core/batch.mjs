@@ -43,10 +43,15 @@ export class Batch {
     p.error = message;
   }
 
-  /** Set the label by hand. Any photo can be corrected, sure or not. */
-  correct(id, label) {
+  /**
+   * Set the label by hand. Any photo can be corrected, sure or not. `merge` folds this
+   * into the last change to the same photo, so typing "lib" is one undo step, not three.
+   */
+  correct(id, label, { merge = false } = {}) {
     if (label !== NONE && !this.labels.some((l) => l.name === label)) throw new Error(`unknown label: ${label}`);
+    const last = this.history.at(-1);
     this.#change([id], (p) => { p.final = label; p.reviewed = true; });
+    if (merge && last?.length === 1 && last[0].id === id) this.history.pop();
   }
 
   /** Accept the suggested label as it is. */

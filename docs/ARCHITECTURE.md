@@ -13,6 +13,20 @@ a photo is either auto-tagged with a room name or sent to a human review queue.
 The research code (hybrid CNN + handcrafted features) and the served product
 live in one repo; only the CNN path is served.
 
+## The browser app (added 2026-12-23, D16)
+
+`site/` is a third part, independent of the two below: no server and no Python.
+
+```
+app.html -> js/app.mjs (page, all DOM work)
+              |-- js/core/   pure logic, no DOM, unit-tested: batch, score, labels, stats, export
+              |-- js/store.mjs   IndexedDB: photos, corrections, label set, check
+              `-- js/engine.mjs -> js/worker.mjs   one job at a time; model files hash-checked, then cached
+sw.js        offline copy of the page
+_headers     CSP and isolation headers, also used by the test server
+data/        label vectors, made by site-tools/build_presets.mjs
+```
+
 ## Two halves
 
 ```

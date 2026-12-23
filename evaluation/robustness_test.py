@@ -22,7 +22,6 @@ from torch.utils.data import DataLoader
 
 from PIL import Image
 from data.dataset_loader import MITIndoorDataset, get_transforms
-from models.cnn_baseline import CNNBaseline
 
 
 # ------------------------------------------------------------

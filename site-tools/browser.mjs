@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
+import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
 import { crc32 } from "../site/js/core/export.mjs";
 import { start } from "./serve.mjs";
@@ -12,7 +13,8 @@ const FLOOR_GB = 0.4;
 
 export async function open({ viewport = { width: 1200, height: 900 } } = {}) {
   os.setPriority(os.constants.priority.PRIORITY_LOW);
-  const { server, port } = await start();
+  const live = process.env.SITE_URL?.replace(/\/$/, "");      // set it to test a deployed site
+  const { server, port } = live ? {} : await start();
   // CI installs Playwright's own Chromium; locally the installed Chrome is used.
   const browser = await chromium.launch({ channel: process.env.CI ? undefined : "chrome", args: ["--disable-gpu"] });
   const context = await browser.newContext({ viewport, acceptDownloads: true });
@@ -22,9 +24,9 @@ export async function open({ viewport = { width: 1200, height: 900 } } = {}) {
   page.on("pageerror", (e) => errors.push(String(e)));
   context.on("request", (r) => requests.push(r.url()));
   const guard = setInterval(() => { if (os.freemem() / 2 ** 30 < FLOOR_GB) { console.error("STOPPED: low RAM"); browser.close(); process.exitCode = 3; } }, 1000);
-  const base = `http://localhost:${port}`;
-  const url = (p) => base + p + (process.env.MODEL_DIR ? "?models=local" : "");
-  const close = async () => { clearInterval(guard); await browser.close(); server.close(); };
+  const base = live ?? `http://localhost:${port}`;
+  const url = (p) => base + p + (process.env.MODEL_DIR && !live ? "?models=local" : "");
+  const close = async () => { clearInterval(guard); await browser.close(); server?.close(); };
   return { page, context, errors, requests, url, close };
 }
 
@@ -49,4 +51,28 @@ export function photos(n, w = 640, h = 480) {
     fs.writeFileSync(f, png(w, h, (x, y) => [(x * (i + 1)) & 255, (y * (i + 3)) & 255, (((x >> 5) ^ (y >> 5)) * 40 * (i + 1)) & 255]));
     return f;
   });
+}
+
+const axe = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+/** Problems with the page as it is now: too wide, controls under 44 px, axe findings in light and dark. */
+export async function audit(page, widths = [375, 1200]) {
+  const found = [], size = page.viewportSize();
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    const r = await page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - innerWidth,
+      // Links inside a sentence are exempt (WCAG 2.5.8); everything else is 44 px.
+      small: [...document.querySelectorAll("button, select, input:not([type=checkbox]), textarea, .button, nav a, .brand, .tick")].filter((e) => { const b = e.getBoundingClientRect(); return b.height && b.height < 43.5; }).map((e) => `${e.id || e.textContent.trim().slice(0, 20)} ${e.getBoundingClientRect().height}`),
+    }));
+    if (r.over > 0) found.push(`at ${width}: ${r.over} px too wide`);
+    if (r.small.length) found.push(`at ${width}: under 44 px: ${r.small}`);
+  }
+  await page.setViewportSize(size);
+  await page.evaluate(axe);
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme });
+    found.push(...(await page.evaluate(() => axe.run().then((r) => r.violations.map((x) => `${x.impact}: ${x.id} (${x.nodes.slice(0, 3).map((n) => n.target)})`)))).map((x) => `${colorScheme}: ${x}`));
+  }
+  await page.emulateMedia({ colorScheme: null });
+  return found;
 }

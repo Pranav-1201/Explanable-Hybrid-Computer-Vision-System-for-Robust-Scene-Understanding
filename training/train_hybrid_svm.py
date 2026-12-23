@@ -220,7 +220,7 @@ def evaluate(pipeline, X_test, y_test, class_names):
     acc   = accuracy_score(y_test, preds)
 
     print(f"\n  ✓ Test Accuracy : {acc * 100:.2f}%")
-    print(f"  (Previous MLP   : 16.04%  ← this should be much higher)")
+    print("  (Previous MLP   : 16.04%  ← this should be much higher)")
 
     return acc, preds
 

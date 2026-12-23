@@ -23,7 +23,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 import joblib
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
-from sklearn.svm import SVC, LinearSVC
+from sklearn.svm import LinearSVC
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, classification_report
 
@@ -83,7 +83,7 @@ def train():
     # LinearSVC scales to large feature dims much faster than
     # RBF SVM. With 500+ PCA components, RBF SVM is very slow.
     # LinearSVC + good C is competitive and trains in seconds.
-    print(f"\n[STEP 3] Training LinearSVC...")
+    print("\n[STEP 3] Training LinearSVC...")
     print("  (trying C = 0.01, 0.1, 1.0, 10.0)")
 
     best_acc, best_C, best_model = 0, None, None

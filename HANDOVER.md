@@ -6,12 +6,29 @@ where things stood at the end of the last session, not what is true now.
 
 **Last updated:** 2026-12-23, session 1d1271a8, Claude Opus 5.6 (`claude-opus-5-6`). Older sections below keep their own dates.
 
+## Roadmap Phases 2 to 7, the browser app (2026-12-23)
+
+- **State:** `site/` is a working photo sorter, not deployed. Decisions D16 to D20, trace `docs/traces/2026-12-23-static-photo-sorter.md`.
+- **Branches, stacked, local only unless `git branch -r` shows otherwise:** `phase-1/browser-model-spike` (PR #19) <- `phase-2/static-site` <- `phase-4-5/trust-and-output` <- `phase-6-7/site-and-deploy`.
+
+| Phase | State |
+|---|---|
+| 2 Structure, 3 Product core | acceptance met on the laptop |
+| 4 Trust layer | "Check my labels", explanation view and evaluation page done. **Not met:** agreement review in the Rooms set (measured, D19) and ML7, 300 labelled photos |
+| 5 Output | done: ZIP, folder copy, move scripts, CSV, contact sheet, look-alikes |
+| 6 Design and site | done except DC1 (what to do with AI-session documents in the public repo): Pranav decides |
+| 7 Deploy | prepared only. `docs/LAUNCH.md` lists the steps and owners |
+| 8 Self-host track | not started, optional |
+
+- **Needs Pranav:** the phone test, the product name, DC1, precision or recall for Rooms, Cloudflare and Hugging Face accounts, more labelled photos.
+- **Watch for:** `site/vendor/` is not committed; run `npm run vendor` in `site-tools/`. `presets.bin`, `calibration.mjs` and `config.mjs` belong to one model and change together.
+
 ## Roadmap Phase 1, browser spike (2026-12-23)
 
 - **Result: conditional go with SigLIP base int8 (D15).** Real Chrome labelled 65 of 68 field photos; the gate is 61. LAION CLIP failed after quantisation (56).
 - The spike is in `D:\EHCV-spike` (outside the repo; `PROTOCOL.md` has the rules and run log). Report: `Roadmap 2026-11\Phase_1_Go_No-Go_2026-12-23.docx` next to the field photos. Trace: `docs/traces/2026-12-23-browser-model-spike.md`.
-- **Left in Phase 1:** the phone run (steps in the report, needs Pranav), then Pranav's review. Phase 2 does not start before that.
-- Branch `phase-1/browser-model-spike` has documentation edits only, uncommitted at the time of writing. No product code changed and `pytest` was not run this session.
+- **Left in Phase 1:** the phone run (steps in the report, needs Pranav). Pranav asked for the later phases to go ahead before it.
+- Branch `phase-1/browser-model-spike` has documentation edits only; pushed as PR #19.
 - PR #13 (Python 3.12, D14) merged 2026-11-18; `ci` and `docker-smoke` green on `main` at `3551751`.
 - Dependabot: 9 open. #15 (Python 3.13) fails because `torchvision==0.20.1+cpu` has no 3.13 build. #2, #9, #11 are red only because their last runs (2026-11-18) used Python 3.10 and the new versions need 3.11 or later; `main` is on 3.12 now, so they need a rebase and a fresh run. #6, #8, #10, #14 are green. #5 (torch) is green but needs `evaluation/field_eval.py --check` first.
 - **Watch for:** low RAM. Alienware Command Center processes swung by about 5 GB every 25 s, and `claude-flow hooks statusline` processes had piled up to about 100 (Pranav turned the status bar off). The NVIDIA driver reset at 09:51. Run one heavy job at a time, with the GPU off, until Pranav says the screen is stable.

@@ -68,5 +68,8 @@ package-lock.json
 dist/
 # Static site (site/): libraries are copied in by site-tools/vendor.mjs and checked by hash
 site/vendor/
+.deploy/
+.models/
 node_modules/
 !site-tools/package-lock.json
+!site-tools/deploy/package-lock.json
