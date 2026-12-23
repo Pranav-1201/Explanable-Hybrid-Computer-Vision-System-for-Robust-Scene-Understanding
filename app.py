@@ -7,6 +7,7 @@ import os
 import sys
 import io
 import json
+import math
 import base64
 import time
 import warnings
@@ -34,17 +35,25 @@ from pytorch_grad_cam.utils.image import show_cam_on_image
 
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from werkzeug.exceptions import HTTPException
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from data.dataset_loader import get_transforms
 from serving.artifacts import ArtifactError, ensure_weights, load_classes, load_manifest
-from serving.config import cors_origins, env_flag, env_opt_float, predict_rate_limit
+from serving.config import cors_origins, env_flag, env_opt_float, predict_rate_limit, trusted_proxies
 from serving.metrics import Metrics
 from serving.routing import RoutingPolicy, review_reason
 from serving.scope import HOME_CLASS_LABELS
 from serving.uploads import (MAX_REQUEST_BYTES, UploadError, load_validated_image)
 
 app = Flask(__name__)
-CORS(app, origins=cors_origins())
+# No CORS headers unless CORS_ORIGINS names a site: the bundled page is same-origin (BK3).
+if cors_origins():
+    CORS(app, origins=cors_origins())
+# Behind a proxy every visitor shares its socket address, and so one rate limit bucket.
+# Read the visitor's address from the headers only for a declared number of proxies (BK4).
+if trusted_proxies():
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=trusted_proxies(), x_proto=trusted_proxies())
 
 # In-memory storage: fine for the single waitress process this serves today
 # (B4). Move to a shared backend (e.g. Redis) before running multiple
@@ -180,6 +189,23 @@ def pretty_label(cls: str) -> str:
     return HOME_CLASS_LABELS.get(cls, cls.replace("_", " ").title())
 
 
+def classify(probs, policy: RoutingPolicy) -> dict:
+    """One photo's answer. Both endpoints use it, so they cannot disagree (BK5)."""
+    idx = int(np.argmax(probs))
+    cls = classes[idx]
+    reason = review_reason(probs, cls in HOME_CLASS_LABELS, policy)
+    return {
+        "prediction":    cls,
+        "label":         pretty_label(cls),
+        "confidence":    float(probs[idx]),
+        "in_scope":      reason is None,
+        "review":        reason is not None,
+        "review_reason": reason,
+        "top5": [{"class": classes[i], "label": pretty_label(classes[i]), "prob": float(probs[i])}
+                 for i in np.argsort(probs)[::-1][:5]],
+    }
+
+
 def load_models(strict: bool = False):
     global baseline_model, classes, baseline_target_layer
 
@@ -257,6 +283,22 @@ def handle_too_large(_err):
     """Flask aborts oversized bodies before the view runs; keep that JSON."""
     return jsonify({"error": f"Request exceeds the {MAX_REQUEST_BYTES // (1024 * 1024)} MB "
                              f"limit; send fewer photos per request."}), 413
+
+
+@app.errorhandler(HTTPException)
+def handle_http_error(err):
+    """Every error is JSON (BK1): Flask's own 404, 405 and 429 pages are HTML."""
+    if err.code is None or err.code < 400:
+        return err                                 # a redirect is not an error
+    response = err.get_response()                  # keeps headers such as Allow
+    body = {"error": err.description or err.name}
+    if err.code == 429:
+        limit = limiter.current_limit
+        wait = max(1, math.ceil(limit.reset_at - time.time())) if limit else 60
+        body = {"error": f"Too many requests. Try again in {wait} seconds.", "retry_after": wait}
+    response.data = json.dumps(body)
+    response.content_type = "application/json"
+    return response
 
 
 # ── Utilities ──────────────────────────────────────────────────
@@ -348,7 +390,7 @@ def predict():
     try:
         image_rgb = pil_to_rgb224(pil_img)
         image_f   = image_rgb.astype(np.float32) / 255.0
-        result    = {"model": model_type, "classes": classes}
+        result    = {"model": model_type}
 
         # ── BASELINE CNN path ──────────────────────────────────
         if model_type == "baseline":
@@ -379,16 +421,7 @@ def predict():
                 result["temperature"] = temperature_scaler.T if temperature_scaler else 1.0
 
                 pred_idx = int(np.argmax(probs))
-                top5_idx = np.argsort(probs)[::-1][:5]
-
-                result.update({
-                    "prediction": classes[pred_idx],
-                    "confidence": float(probs[pred_idx]),
-                    "top5": [
-                        {"class": classes[i], "prob": float(probs[i])}
-                        for i in top5_idx
-                    ],
-                })
+                result.update(classify(probs, routing_policy()))
 
                 try:
                     result["gradcam"] = run_gradcam(
@@ -399,21 +432,13 @@ def predict():
                 except Exception:
                     result["gradcam_error"] = _soft_failure("Grad-CAM")
 
-        # ── Confidence-based rejection ──────────────────────
-        if result.get("confidence", 1.0) < CONFIDENCE_THRESHOLD:
-            result["original_prediction"] = result["prediction"]
-            result["prediction"] = "Unknown / Out of Scope"
-            result["out_of_scope"] = True
-        else:
-            result["out_of_scope"] = False
-
         latency_ms = (time.monotonic() - t0) * 1000
         metrics.record_latency("predict", latency_ms)
-        metrics.record_outcome(in_scope=not result["out_of_scope"])
+        metrics.record_outcome(in_scope=result["in_scope"])
         log_request("predict", latency_ms=round(latency_ms, 1),
                     prediction=result.get("prediction"),
                     confidence=result.get("confidence"),
-                    out_of_scope=result["out_of_scope"])
+                    review_reason=result["review_reason"])
 
         return jsonify(result)
 
@@ -493,30 +518,11 @@ def predict_batch():
 
             policy = routing_policy()
             for (slot, name, _), probs in zip(valid, all_probs):
-                idx = int(np.argmax(probs))
-                cls = classes[idx]
-                top5_idx = np.argsort(probs)[::-1][:5]
-
-                reason = review_reason(probs, cls in HOME_CLASS_LABELS, policy)
-                in_scope = reason is None
-                tagged += int(in_scope)
-                review += int(not in_scope)
-                metrics.record_outcome(in_scope=in_scope)
-
-                results[slot] = {
-                    "filename":      name,
-                    "prediction":    cls,
-                    "label":         pretty_label(cls),
-                    "confidence":    float(probs[idx]),
-                    "in_scope":      in_scope,
-                    "review":        not in_scope,
-                    "review_reason": reason,
-                    "top5": [
-                        {"class": classes[i], "label": pretty_label(classes[i]),
-                         "prob": float(probs[i])}
-                        for i in top5_idx
-                    ],
-                }
+                row = classify(probs, policy)
+                tagged += int(row["in_scope"])
+                review += int(row["review"])
+                metrics.record_outcome(in_scope=row["in_scope"])
+                results[slot] = {"filename": name, **row}
 
         latency_ms = (time.monotonic() - t0) * 1000
         metrics.record_latency("predict_batch", latency_ms)

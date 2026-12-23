@@ -66,6 +66,9 @@ package-lock.json
 
 # Serving artifacts built by scripts/export_serving_artifacts.py
 dist/
+# Retired model, 31.9 MB; made by training/train_hybrid_svm.py (D21)
+models/hybrid_svm.pkl
+
 # Static site (site/): libraries are copied in by site-tools/vendor.mjs and checked by hash
 site/vendor/
 .deploy/

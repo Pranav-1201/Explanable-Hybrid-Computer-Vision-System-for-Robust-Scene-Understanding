@@ -9,7 +9,7 @@ where things stood at the end of the last session, not what is true now.
 ## Roadmap Phases 2 to 7, the browser app (2026-12-23)
 
 - **State:** `site/` is a working photo sorter, not deployed. Decisions D16 to D20, trace `docs/traces/2026-12-23-static-photo-sorter.md`.
-- **Branches, stacked, local only unless `git branch -r` shows otherwise:** `phase-1/browser-model-spike` (PR #19) <- `phase-2/static-site` <- `phase-4-5/trust-and-output` <- `phase-6-7/site-and-deploy`.
+- **Stacked branches, merge in this order:** `phase-1/browser-model-spike` (#19), `phase-2/static-site` (#20), `phase-4-5/trust-and-output` (#21), `phase-6-7/site-and-deploy` (#22), `phase-8/self-host` (check `git branch -r`; no pull request at the time of writing).
 
 | Phase | State |
 |---|---|
@@ -18,7 +18,7 @@ where things stood at the end of the last session, not what is true now.
 | 5 Output | done: ZIP, folder copy, move scripts, CSV, contact sheet, look-alikes |
 | 6 Design and site | done except DC1 (what to do with AI-session documents in the public repo): Pranav decides |
 | 7 Deploy | prepared only. `docs/LAUNCH.md` lists the steps and owners |
-| 8 Self-host track | not started, optional |
+| 8 Self-host track | BK1, BK3, BK4, BK5 and DC4 done (D21), branch `phase-8/self-host`. BK6 (torch) needs a yes; BK7 and DC5 not done |
 
 - **Needs Pranav:** the phone test, the product name, DC1, precision or recall for Rooms, Cloudflare and Hugging Face accounts, more labelled photos.
 - **Watch for:** `site/vendor/` is not committed; run `npm run vendor` in `site-tools/`. `presets.bin`, `calibration.mjs` and `config.mjs` belong to one model and change together.

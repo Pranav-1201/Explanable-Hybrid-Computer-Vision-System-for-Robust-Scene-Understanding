@@ -44,10 +44,8 @@ the optional rules.
 ## `POST /predict` (single image, with explanation)
 
 Same validation and per-image TTA (`tta_predict`; batching applies to `/predict_batch` only), then Grad-CAM (`run_gradcam`, still under the lock)
-and a simpler rule: confidence below the threshold becomes
-`"Unknown / Out of Scope"`. It does **not** use `serving/routing.py` and has no
-home-class scoping; that is a difference to know about, not an oversight to
-"fix" silently.
+and the same review rules: both endpoints build their answer in `app.py:classify`
+(D21).
 
 ## Review queue (frontend only)
 

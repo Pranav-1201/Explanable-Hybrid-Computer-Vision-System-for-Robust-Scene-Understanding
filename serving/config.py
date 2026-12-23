@@ -36,11 +36,22 @@ def env_opt_float(name: str, environ=os.environ):
 
 
 def cors_origins(environ=os.environ):
-    """'*' (today's behaviour) unless CORS_ORIGINS lists comma-separated origins."""
-    raw = environ.get("CORS_ORIGINS", "*").strip()
-    if raw in ("", "*"):
+    """Which other sites may read the API. None by default: the bundled page is
+    same-origin and needs no CORS (BK3). '*' must be asked for by name."""
+    raw = environ.get("CORS_ORIGINS", "").strip()
+    if raw == "*":
         return "*"
     return [o.strip() for o in raw.split(",") if o.strip()]
+
+
+def trusted_proxies(environ=os.environ) -> int:
+    """How many reverse proxies in front of the app set X-Forwarded-For (BK4).
+    0 ignores the header. Too high a number lets a client pick its own address
+    and dodge the rate limit, so it is never guessed."""
+    n = env_int("TRUSTED_PROXIES", 0, environ)
+    if not 0 <= n <= 10:
+        raise ValueError(f"TRUSTED_PROXIES={n} must be between 0 and 10")
+    return n
 
 
 def predict_rate_limit(environ=os.environ):

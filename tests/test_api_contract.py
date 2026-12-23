@@ -319,3 +319,50 @@ def test_batch_uses_tta_by_default_and_single_crop_when_disabled(client, app_mod
         body = client.post("/predict_batch", data=files, content_type="multipart/form-data",
                            query_string=query).get_json()
         assert used[-1] == expected and body["tta_used"] is (expected == "tta")
+
+
+# ── Phase 8: one error shape, same origin, one routing rule ───────
+
+def test_every_error_is_json(client):
+    for resp, code in ((client.get("/nope"), 404), (client.get("/predict"), 405)):
+        assert resp.status_code == code
+        assert resp.is_json and resp.get_json()["error"]
+    assert "POST" in client.get("/predict").headers["Allow"]
+
+
+def test_rate_limit_answer_is_json_with_a_wait_time(client, app_module):
+    app_module.limiter.reset()
+    try:
+        codes = [client.post("/predict").status_code for _ in range(30)]
+        assert set(codes) == {400}                 # no file sent, so the model never runs
+        resp = client.post("/predict")
+        assert resp.status_code == 429
+        body = resp.get_json()
+        # 61: the limits library rounds the end of the one-minute window up a second.
+        assert 1 <= body["retry_after"] <= 61 and str(body["retry_after"]) in body["error"]
+    finally:
+        app_module.limiter.reset()                 # leave the other tests their quota
+
+
+def test_other_sites_get_no_cors_headers_by_default(client):
+    resp = client.get("/health", headers={"Origin": "https://evil.example"})
+    assert "Access-Control-Allow-Origin" not in resp.headers
+
+
+@pytest.mark.parametrize("cls,conf,reason", [("kitchen", 0.9, None), ("casino", 0.9, "out_of_scope"),
+                                             ("kitchen", 0.2, "low_confidence")])
+def test_both_endpoints_give_the_same_answer(client, app_module, monkeypatch, cls, conf, reason):
+    import torch
+    n = len(app_module.classes)
+    probs = torch.full((n,), (1 - conf) / (n - 1))
+    probs[app_module.classes.index(cls)] = conf
+    monkeypatch.setattr("inference.tta.single_predict", lambda *a, **k: probs)
+    monkeypatch.setattr("inference.tta.single_predict_batch", lambda m, ims, *a, **k: probs.repeat(len(ims), 1))
+    one = client.post("/predict?tta=0", data={"image": (io.BytesIO(_image_bytes()), "x.jpg")},
+                      content_type="multipart/form-data").get_json()
+    row = client.post("/predict_batch?tta=0", data={"images": (io.BytesIO(_image_bytes()), "x.jpg")},
+                      content_type="multipart/form-data").get_json()["results"][0]
+    row.pop("filename")
+    assert {k: one[k] for k in row} == row
+    assert one["prediction"] == cls and one["review_reason"] == reason
+    assert "classes" not in one

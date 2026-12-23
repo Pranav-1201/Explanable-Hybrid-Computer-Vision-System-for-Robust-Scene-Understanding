@@ -6,7 +6,7 @@ means the step needs his account or his decision.
 | # | Step | Owner | Evidence |
 |---|---|---|---|
 | 1 | Phone test: 68 photos, no crash, 3 s or less per photo | Pranav | open |
-| 2 | Confirm the licence of the ONNX model files. The `Xenova/siglip-base-patch16-224` repo states none; Google's original is Apache 2.0. Otherwise convert our own copy | Pranav, session | open |
+| 2 | Confirm the licence of the ONNX model files. Looked up 2026-12-23: Google's original is Apache 2.0; the `Xenova/siglip-base-patch16-224` conversion names it as its base but states no licence of its own. Safest: convert Google's files ourselves and host them, then repeat the field gate. `onnx-community/siglip2-base-patch16-224-ONNX` is marked Apache 2.0, but it is a different model and would need the whole Phase 1 test | Pranav, session | open |
 | 3 | Confirm the product name and that nobody else uses it for a similar tool | Pranav | open |
 | 4 | Create two Cloudflare Pages projects (live and preview, direct upload) and an API token limited to Pages | Pranav | open |
 | 5 | Create the GitHub environments `production` (main only) and `preview`, both with a required reviewer, and put the secrets and variables there, as `.github/workflows/deploy.yml` describes | Pranav | open |

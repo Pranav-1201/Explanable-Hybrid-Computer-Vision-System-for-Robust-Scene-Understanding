@@ -68,7 +68,8 @@ python serve.py            # waitress on http://localhost:5000
 | `MODEL_PATH` | `models/phase2_ema.pth` (`/models/phase2_ema.pth` in Docker) | where the weights live / are downloaded to |
 | `MODEL_URL` | release `model-v1` asset | alternative download source (checksum still enforced) |
 | `STRICT_STARTUP` | off (`1` in Docker) | exit on missing/unverifiable artifacts instead of serving 503s |
-| `CORS_ORIGINS` | `*` | comma-separated allowed origins |
+| `CORS_ORIGINS` | none (same origin only) | comma-separated sites that may read the API; `*` allows all |
+| `TRUSTED_PROXIES` | `0` | number of reverse proxies in front of the app |
 | `HOST` / `PORT` / `THREADS` | `0.0.0.0` / `5000` (`7860` in Docker) / `4` | waitress binding |
 
 Accepted uploads: JPEG, PNG, WEBP, BMP, AVIF, HEIC — up to 10 MB each, 50 per batch.

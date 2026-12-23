@@ -8,7 +8,7 @@ and session made it, because behaviour differs between model versions and
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
 Phase A to D memory notes; the earlier sessions did not record which model
 reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D20**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D21**.
 
 ---
 
@@ -155,4 +155,12 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D20**.
 - **Decision:** each page carries its own copy of the header and footer, and `test/pages.test.mjs` fails if they differ. `stamp.mjs` writes canonical links, sharing tags, sitemap and robots into a copy, so `site/` holds no guessed address. The name "Second Look" is the roadmap's recommendation; Pranav has not confirmed it.
 - **Deploy:** manual workflow only. Cloudflare secrets live in GitHub environments (`production` limited to `main`), and the upload tool is installed from a lockfile, because it runs with a deploy token. The workflow has never run.
 - **Rejected:** a page generator (a build step, against D16); MIT Indoor images as samples (licence not checked), so six CC0 photos from Wikimedia Commons are used.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D21 - Self-host server: one error shape, same origin, declared proxies, one routing rule (BK1, BK3, BK4, BK5, DC4)
+- **Decision:** every error is JSON, and a 429 says how long to wait. No CORS headers unless `CORS_ORIGINS` names a site. `X-Forwarded-For` counts only when `TRUSTED_PROXIES` says how many proxies are in front. `/predict` and `/predict_batch` share `classify()`.
+- **Breaking:** `/predict` no longer returns `classes`, `out_of_scope` or `original_prediction`, and `prediction` is never replaced by "Unknown / Out of Scope". The bundled page reads only `gradcam` from it. Other sites that called the API from a browser must now be listed.
+- **Guard:** waitress strips forwarded headers by default, so the proxy test runs a real waitress server. CORS stops other sites reading answers; it does not stop them sending requests.
+- **DC4:** `models/hybrid_svm.pkl` (31.9 MB, a retired model) is no longer tracked. It stays in the git history; removing it there means a force-push and is Pranav's call. `training/train_hybrid_svm.py` recreates it.
+- **Not done:** BK6 (torch upgrade, "ask first"), BK7 (split `app.py`) and DC5 (move the research folders): the last two move code without changing what anyone gets. Test-time augmentation is still on by default in this server (ML6 is met in the browser app only), because changing it moves the recorded field baseline.
 - **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
