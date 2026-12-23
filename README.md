@@ -24,7 +24,7 @@ It is not deployed yet. [docs/LAUNCH.md](docs/LAUNCH.md) lists what is left.
 | 82 documents from Wikimedia Commons | 52 | 52.6% to 73.0% | none, all go to review | |
 | 1,340 MIT Indoor test photos, in Python | 1,129 | 82.2% to 86.1% | 902 | 867 |
 
-The documents set is weak, so the page asks you to check every document. Labels you type yourself are unmeasured, and no phone has been tested. The model may have seen MIT photos in training.
+The documents set is weak, so the page asks you to check every document. The Commons photos were labelled by an AI assistant and no person has checked them yet. Labels you type yourself are unmeasured, and no phone has been tested. The model may have seen MIT photos in training.
 
 ## Run it
 

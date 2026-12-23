@@ -2,8 +2,9 @@
 
     venv\\Scripts\\python.exe evaluation/label_sets.py --emb D:/EHCV-spike/field2/emb.npz [--probe weights.npz]
 
-evaluation/commons_photos.csv lists each photo (page, licence, set, label). One person
-gave the labels by looking, before any prediction was run. The photos are not in the
+evaluation/commons_photos.csv lists each photo (page, licence, set, label). An AI
+assistant gave the labels by looking, before any prediction was run; no person has
+checked them yet. The photos are not in the
 repository; --emb holds their image vectors from the browser model, in the same order.
 Nothing is tuned here. Writes reports/label_sets.json.
 """

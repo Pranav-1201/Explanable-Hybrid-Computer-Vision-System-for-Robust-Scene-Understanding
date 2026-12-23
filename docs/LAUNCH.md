@@ -22,7 +22,7 @@ means the step needs his account or his decision.
 ## Accepted risks
 
 - Three field photos get confident wrong labels (D17). The site says so.
-- Accuracy is measured for rooms, products and documents, on photos one person labelled (D27). "Keep or discard" and typed labels are not measured. The site says so.
+- Accuracy is measured for rooms, products and documents, the last two only on Commons photos labelled by an AI assistant and not yet checked by a person (D27). "Keep or discard" and typed labels are not measured. The site says so.
 - MIT Indoor 67 images are "for research purposes only" (web.mit.edu/torralba/www/indoor.html). The website ships nothing trained on them; its confidence scale and cut-off, two numbers, were fitted on 536 of them. The self-host model in release `model-v1` **was** trained on them, so it is for research and demonstration, not for sale. Its Places365 starting weights are CC BY and need credit.
 - The model files are on a third party's Hugging Face repo. They are pinned by revision and hash, so a change breaks new visits rather than altering results. Moving them to our own repo removes the dependency.
 - HEIC photos do not open in most browsers.
