@@ -22,7 +22,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from torch.utils.data   import DataLoader, random_split
+from torch.utils.data   import DataLoader
 from torchvision        import models
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -270,7 +270,7 @@ def train(model, train_loader, val_loader, device):
     final_avg_time = sum(epoch_times) / len(epoch_times)
 
     print(f"\n{'='*52}")
-    print(f"  Training complete")
+    print("  Training complete")
     print(f"  Best Val Accuracy : {best_val_acc:.2f}%")
     print(f"  Total Time        : {total_time:.1f}s  ({total_time/60:.1f} min)")
     print(f"  Avg Epoch Time    : {final_avg_time:.2f}s")

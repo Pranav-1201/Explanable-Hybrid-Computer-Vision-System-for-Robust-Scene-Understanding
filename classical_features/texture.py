@@ -3,8 +3,6 @@ import numpy as np
 from skimage.feature import hog
 
 
-import cv2
-from skimage.feature import hog
 
 def hog_features(image):
     """

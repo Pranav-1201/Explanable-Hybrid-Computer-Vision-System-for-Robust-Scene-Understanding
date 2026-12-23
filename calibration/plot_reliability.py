@@ -2,13 +2,12 @@
 Generate reliability diagram (calibration curve) comparing raw vs calibrated model.
 Saves: results/reliability_diagram.png
 """
-import sys, os, json
+import sys, os
 sys.path.insert(0, '.')
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')   # non-interactive backend — safe for servers
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 from calibration.ece_metric import compute_ece
 
 def plot_reliability_diagram(
@@ -32,10 +31,9 @@ def plot_reliability_diagram(
         mid   = [(b['lo'] + b['hi']) / 2 for b in bins if b['n'] > 0]
         acc   = [b['acc']  for b in bins if b['n'] > 0]
         conf  = [b['conf'] for b in bins if b['n'] > 0]
-        count = [b['n']    for b in bins if b['n'] > 0]
 
         ax.plot([0, 1], [0, 1], 'k--', lw=1.5, label='Perfect calibration', alpha=0.6)
-        bars = ax.bar(mid, acc, width=1/n_bins*0.85, alpha=0.7,
+        ax.bar(mid, acc, width=1/n_bins*0.85, alpha=0.7,
                       color='steelblue', label='Actual accuracy', align='center')
         ax.step([b['lo'] for b in bins if b['n'] > 0],
                 conf, where='post', color='tomato', lw=2, label='Mean confidence')

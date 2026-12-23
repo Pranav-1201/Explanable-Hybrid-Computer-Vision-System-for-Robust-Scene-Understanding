@@ -108,7 +108,7 @@ if __name__ == '__main__':
     rejection_threshold = float(np.percentile(conf_cal[correct_msk], REJECT_PCTL))
     print(f"\nRejection threshold (calibrated {REJECT_PCTL}th pctl of correct preds): "
           f"{rejection_threshold:.4f}")
-    print(f"  vs old hardcoded 0.30 against uncalibrated confidence")
+    print("  vs old hardcoded 0.30 against uncalibrated confidence")
 
     # Save
     scaler.save('models/temperature_cnn.json')
@@ -120,7 +120,7 @@ if __name__ == '__main__':
             'ece_before':          ece_raw_final,
             'ece_after':           ece_cal_final,
         }, f, indent=2)
-    print(f"[SAVED] Calibration config -> models/calibration_config.json")
+    print("[SAVED] Calibration config -> models/calibration_config.json")
 
     report = {
         'model':      CHECKPOINT,
@@ -134,8 +134,8 @@ if __name__ == '__main__':
     os.makedirs('results', exist_ok=True)
     with open('results/calibration_report.json', 'w') as f:
         json.dump(report, f, indent=2)
-    print(f"\n[SAVED] Calibration report -> results/calibration_report.json")
-    print(f"[SAVED] Temperature scalar -> models/temperature_cnn.json")
+    print("\n[SAVED] Calibration report -> results/calibration_report.json")
+    print("[SAVED] Temperature scalar -> models/temperature_cnn.json")
 
     from calibration.plot_reliability import plot_reliability_diagram
     plot_reliability_diagram(

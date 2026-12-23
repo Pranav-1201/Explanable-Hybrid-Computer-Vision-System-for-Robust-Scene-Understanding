@@ -13,7 +13,7 @@ test  = np.load("data/hog_features_test.npz")
 X_tr, y_tr = train["features"].astype(np.float32), train["labels"]
 X_te, y_te = test["features"].astype(np.float32),  test["labels"]
 
-print(f"\n[DATA]")
+print("\n[DATA]")
 print(f"  Train shape       : {X_tr.shape}")
 print(f"  Test  shape       : {X_te.shape}")
 print(f"  Train label range : {y_tr.min()} - {y_tr.max()}")
@@ -26,7 +26,7 @@ in_test_not_train = set(np.unique(y_te)) - set(np.unique(y_tr))
 print(f"  In train NOT test : {in_train_not_test}")
 print(f"  In test  NOT train: {in_test_not_train}")
 
-print(f"\n[FEATURE SANITY]")
+print("\n[FEATURE SANITY]")
 print(f"  NaN count     : {np.isnan(X_tr).sum()}")
 print(f"  Inf count     : {np.isinf(X_tr).sum()}")
 print(f"  All-zero rows : {(X_tr == 0).all(axis=1).sum()}")
@@ -45,7 +45,7 @@ var_exp = pca.explained_variance_ratio_.sum()
 print(f"\n[PCA] 200 components explain {var_exp*100:.1f}% variance")
 
 # Logistic Regression — fast, good baseline
-print(f"\n[LOGISTIC REGRESSION]")
+print("\n[LOGISTIC REGRESSION]")
 lr = LogisticRegression(C=1.0, max_iter=1000,
                         solver="saga", n_jobs=-1, random_state=42)
 lr.fit(X_tr_pca, y_tr)
@@ -56,7 +56,7 @@ print(f"  Test  acc : {lr_test*100:.2f}%")
 print(f"  Overfit gap: {(lr_train-lr_test)*100:.2f}%")
 
 # Per-class breakdown
-print(f"\n[PER-CLASS TEST ACCURACY]")
+print("\n[PER-CLASS TEST ACCURACY]")
 y_pred = lr.predict(X_te_pca)
 for cls in range(int(y_te.max()) + 1):
     mask = y_te == cls

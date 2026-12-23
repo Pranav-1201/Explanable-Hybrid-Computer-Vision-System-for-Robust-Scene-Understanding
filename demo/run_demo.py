@@ -8,7 +8,6 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import torch
 import cv2
-import numpy as np
 import matplotlib.pyplot as plt
 
 from pytorch_grad_cam import GradCAM

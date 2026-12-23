@@ -8,7 +8,7 @@ Each file contains: embeddings (N, 2048), labels (N,)
 import sys, os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-import torch, numpy as np, argparse
+import torch, numpy as np
 from tqdm import tqdm
 from torch.utils.data import DataLoader
 from data.dataset_loader import MITIndoorDataset, get_transforms

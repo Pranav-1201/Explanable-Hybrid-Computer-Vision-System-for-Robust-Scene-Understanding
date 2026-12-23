@@ -55,7 +55,7 @@ if __name__ == '__main__':
     y_pred = pipeline.predict(X_test)
     acc    = accuracy_score(y_test, y_pred)
     print(f"\n  ✓ Test Accuracy : {acc*100:.2f}%")
-    print(f"  (HOG SVM baseline: 10.75%  ← this should be dramatically higher)")
+    print("  (HOG SVM baseline: 10.75%  ← this should be dramatically higher)")
 
     # Load class names
     ds = MITIndoorDataset('data/MIT_Indoor/test', transform=None)

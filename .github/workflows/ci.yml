@@ -22,13 +22,8 @@ jobs:
           pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu torchvision==0.20.1+cpu
           pip install -r requirements-test.txt
 
-      - name: Lint (pyflakes rules only, scoped to the served/tested path)
-        run: >
-          ruff check app.py serve.py serving/ inference/ models/*.py utils/
-          tests/ scripts/smoke_test.py scripts/field_rerun.py
-          scripts/export_serving_artifacts.py evaluation/field_metrics.py
-          evaluation/field_eval.py evaluation/collect_probs.py
-          evaluation/calibrate_zero_shot.py evaluation/rooms_agreement.py --select F
+      - name: Lint the whole tree (rules in ruff.toml)
+        run: ruff check .
 
       - name: Unit tests
         run: python -m pytest tests/ -q -p no:cacheprovider

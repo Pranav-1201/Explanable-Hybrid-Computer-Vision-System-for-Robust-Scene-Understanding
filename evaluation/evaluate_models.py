@@ -244,7 +244,6 @@ def evaluate_phase2():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    from models.cnn_baseline import CNNBaseline
     from inference.tta import tta_predict, single_predict
     from data.dataset_loader import MITIndoorDataset
     from utils.checkpoint import load_checkpoint

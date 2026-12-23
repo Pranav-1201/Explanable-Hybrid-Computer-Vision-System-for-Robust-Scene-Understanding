@@ -56,7 +56,7 @@ class TemperatureScaler:
 
         nll_before = nll([1.0])
         nll_after  = nll([self.T])
-        print(f"Temperature scaling complete:")
+        print("Temperature scaling complete:")
         print(f"  Optimal T   : {self.T:.4f}")
         print(f"  NLL before  : {nll_before:.4f}")
         print(f"  NLL after   : {nll_after:.4f}")

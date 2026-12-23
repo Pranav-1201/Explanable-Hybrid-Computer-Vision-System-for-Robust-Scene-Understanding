@@ -11,7 +11,7 @@ import joblib
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+from sklearn.metrics import accuracy_score, classification_report
 from data.dataset_loader import MITIndoorDataset
 
 
@@ -38,7 +38,6 @@ def evaluate_hybrid_svm():
     test_preds = pipeline.predict(X_test)
 
     acc = accuracy_score(y_test, test_preds)
-    cm  = confusion_matrix(y_test, test_preds, labels=valid_labels)
 
     print("\n================ HYBRID SVM MODEL =================")
     print(f"Accuracy: {acc * 100:.2f}%")

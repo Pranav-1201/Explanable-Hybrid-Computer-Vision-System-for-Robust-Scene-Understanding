@@ -16,7 +16,6 @@ import os
 import sys
 import warnings
 import time
-import numpy as np
 
 warnings.filterwarnings("ignore")
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -198,7 +197,7 @@ def train():
     print(f"\n{'='*50}")
     print(f"Best Val Accuracy : {best_val_acc:.2f}% (epoch {best_epoch})")
     print(f"Total Train Time  : {total_time:.1f}s")
-    print(f"Saved: models/hybrid.pth")
+    print("Saved: models/hybrid.pth")
     print(f"{'='*50}")
 
 

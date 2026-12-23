@@ -10,7 +10,6 @@
 import os
 from PIL import Image
 from torch.utils.data import Dataset, DataLoader
-from torchvision import transforms
 
 # ------------------------------------------------------------
 # Image Transform Pipelines
@@ -99,7 +98,6 @@ class MITIndoorDataset(Dataset):
 # ------------------------------------------------------------
 # DataLoader Helpers
 # ------------------------------------------------------------
-from torch.utils.data import DataLoader
 
 
 def get_train_loader(batch_size=32, num_workers=4):
