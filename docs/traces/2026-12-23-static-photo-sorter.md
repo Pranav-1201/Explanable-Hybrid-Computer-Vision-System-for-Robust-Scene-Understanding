@@ -23,6 +23,6 @@ Commits `5e755a5` (phases 2, 3), `d6f0644` (4, 5), `df531e1` (6, 7 preparation),
 - `field_gate.mjs`: 65 of 68, once with local model files and once with the model downloaded from Hugging Face.
 
 ## Left open
-- No phone, Firefox or Safari has run it. The `site` CI job and the `deploy` workflow have never run.
+- No phone, Firefox or Safari has run it. The `site` CI job first passed on #20; the `deploy` workflow has never run.
 - ML5 in the page, ML7 (300 labelled photos), and everything in docs/LAUNCH.md.
 - Early `pytest` runs had 26 import errors: Windows Application Control blocked `pillow_heif`. The next run passed with no change on our side.

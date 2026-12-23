@@ -9,7 +9,13 @@ import os
 
 from waitress import serve
 
-from serving.config import env_int
+from serving.config import env_int, trusted_proxies
+
+
+def proxy_options(hops: int) -> dict:
+    """waitress strips X-Forwarded-* by default, which would leave app.py's ProxyFix
+    nothing to read. Let the headers through only when a proxy is declared."""
+    return {"clear_untrusted_proxy_headers": hops == 0}
 
 
 def main() -> None:
@@ -19,7 +25,7 @@ def main() -> None:
     port = env_int("PORT", 5000)
     threads = env_int("THREADS", 4)
     print(f"[INFO] waitress serving on http://{host}:{port} with {threads} threads")
-    serve(app, host=host, port=port, threads=threads)
+    serve(app, host=host, port=port, threads=threads, **proxy_options(trusted_proxies()))
 
 
 if __name__ == "__main__":

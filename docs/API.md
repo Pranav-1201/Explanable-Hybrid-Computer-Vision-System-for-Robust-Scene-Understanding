@@ -51,19 +51,22 @@ Response (trimmed — `gradcam` is a base64 PNG, shortened here; the upload is n
   "calibrated": true,
   "temperature": 0.5142,
   "tta_used": true,
-  "top5": [{"class": "kitchen", "prob": 0.91}, "..."],
-  "out_of_scope": false,
+  "label": "Kitchen",
+  "in_scope": true,
+  "review": false,
+  "review_reason": null,
+  "top5": [{"class": "kitchen", "label": "Kitchen", "prob": 0.91}, "..."],
   "gradcam": "<base64 PNG>"
 }
 ```
 
 If test-time augmentation or Grad-CAM fails, the request still returns `200` without that part, and `tta_error` or `gradcam_error` holds a generic message ending in `error_id=<12 hex>`; the traceback is in the server log under the same id. The exception text itself is never returned.
 
-If `confidence` falls below the rejection threshold, `prediction` is overwritten to `"Unknown / Out of Scope"`, `out_of_scope` becomes `true`, and the real call is preserved in `original_prediction`. The threshold is loaded from `models/calibration_config.json`'s `rejection_threshold` at startup (**0.478**, temperature-calibrated — see README); `0.30` is only the fallback used if that file is missing.
+`prediction` is always the model's best class. `review` and `review_reason` follow the same rules as `/predict_batch` (changed 2026-12-23, D21: `out_of_scope`, `original_prediction`, `classes` and the text "Unknown / Out of Scope" are gone; read the class list from `/classes`). The threshold is loaded from `models/calibration_config.json`'s `rejection_threshold` at startup (**0.478**, temperature-calibrated — see README); `0.30` is only the fallback used if that file is missing.
 
 Errors: `400` no file / unsupported format / bad request; `413` file or request too large; `429` rate limit exceeded (see below); `503` model or classes not loaded; `500` unhandled (returns only an `error_id` — never a traceback — logged server-side).
 
-**Rate limit.** `/predict` and `/predict_batch` allow `30 per minute` per client address by default (`PREDICT_RATE_LIMIT`). `/health`, `/classes` and `/metrics` are not limited. The limiter keys on the socket address, so behind a reverse proxy every visitor shares one bucket (audit X13, not yet fixed). A `429` currently comes back as an HTML page, not JSON (audit X11, not yet fixed).
+**Rate limit.** `/predict` and `/predict_batch` allow `30 per minute` per client address by default (`PREDICT_RATE_LIMIT`). `/health`, `/classes` and `/metrics` are not limited. A `429` is JSON with the wait in seconds: `{"error": "Too many requests. Try again in 42 seconds.", "retry_after": 42}`. The limiter keys on the socket address. Behind a reverse proxy set `TRUSTED_PROXIES`, or every visitor shares one bucket.
 
 ## `POST /predict_batch`
 
@@ -123,7 +126,8 @@ A latency series appears only after its endpoint has been called once; `review_r
 | `MODEL_PATH` | `models/phase2_ema.pth` (`/models/phase2_ema.pth` in Docker) | where the weights live or are downloaded to |
 | `MODEL_URL` | release `model-v1` asset | alternative download source (checksum still enforced) |
 | `STRICT_STARTUP` | off (`1` in Docker) | exit on missing or unverifiable artifacts instead of serving 503s |
-| `CORS_ORIGINS` | `*` | comma-separated allowed origins |
+| `CORS_ORIGINS` | none (same origin only) | comma-separated sites that may read the API; `*` allows all |
+| `TRUSTED_PROXIES` | `0` | number of reverse proxies in front that set `X-Forwarded-For`. Set it only when the app cannot be reached around them |
 | `HOST` / `PORT` / `THREADS` | `0.0.0.0` / `5000` (`7860` in Docker) / `4` | waitress binding |
 | `PREDICT_RATE_LIMIT` | `30 per minute` | limit on `/predict` and `/predict_batch` |
 | `REVIEW_MARGIN_MIN` | unset (rule off) | send a photo to review when top-1 minus top-2 probability is below this |
@@ -136,4 +140,4 @@ Serves `frontend/index.html` (the drag-drop UI), same origin as the API.
 
 ## Errors
 
-Every error response is `{"error": "<message>"}`, optionally with `"error_id"` for 500s. No stack traces are ever returned to the client (audit finding N14).
+Every error response, including 404, 405, 413 and 429, is `{"error": "<message>"}`, optionally with `"error_id"` for 500s. No stack traces are ever returned to the client (audit finding N14).

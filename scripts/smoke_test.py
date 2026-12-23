@@ -83,7 +83,7 @@ def main() -> int:
         body, ctype = multipart([("image", f"probe.{fmt.lower()}", image_bytes(fmt, 1))])
         t0 = time.monotonic()
         status, data = post(args.base + "/predict", body, ctype, args.request_timeout)
-        label = data.get("original_prediction") or data.get("prediction")
+        label = data.get("prediction")
         ok = status == 200 and label in classes
         print(f"/predict {fmt}: status={status} label={label} {time.monotonic() - t0:.1f}s {'OK' if ok else 'FAIL'}")
         if not ok:
