@@ -26,9 +26,9 @@ app.predict_batch                      rate limit: PREDICT_RATE_LIMIT (30/min de
   |                                             {"review_reason": "invalid"} in that file's slot
   |  phase 2, once for all valid files:
   |-- INFERENCE_LOCK
-  |     inference/tta.py:tta_predict_batch      3 views x N images stacked into ONE forward pass,
-  |                                             each view temperature-scaled, views averaged
-  |     (or single_predict_batch when ?tta=0)   an all-invalid batch never reaches the model
+  |     inference/tta.py:single_predict_batch   one view per image, one forward pass
+  |     (?tta=1: tta_predict_batch, 3 views x N images, temperature-scaled then averaged)
+  |                                             an all-invalid batch never reaches the model
   |  phase 3, per valid file, results written back into their upload slots:
   |-- serving/routing.py:review_reason          probs + (class in HOME_CLASS_LABELS) + policy
   |       low_confidence -> out_of_scope -> low_margin* -> high_entropy*   (* opt-in)
@@ -43,7 +43,7 @@ the optional rules.
 
 ## `POST /predict` (single image, with explanation)
 
-Same validation and per-image TTA (`tta_predict`; batching applies to `/predict_batch` only), then Grad-CAM (`run_gradcam`, still under the lock)
+Same validation, one view (`?tta=1` averages seven), then Grad-CAM (`run_gradcam`, still under the lock)
 and the same review rules: both endpoints build their answer in `serving/predictor.py:classify`
 (D21).
 

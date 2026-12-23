@@ -4,7 +4,7 @@ Why, not just what. One entry per decision that changed the code, newest last.
 Every entry names its evidence (a commit or a measurement).
 
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D25**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D26**.
 
 ---
 
@@ -180,3 +180,8 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D25**.
 ### D25 - Research code sits under `research/` (DC5)
 - **Decision:** `training`, `preprocessing`, `classical_features`, `experiments`, `explainability` and `demo` moved into one folder with a README. Imports are `research.<folder>`; scripts still run from the repository root.
 - **Kept in place:** `models/`, `data/`, `calibration/`, `inference/`, `utils/` (the server imports them) and `evaluation/` (the active checks). Older decisions and traces keep the old paths.
+
+### D26 - The self-host server uses one view per photo by default (ML6)
+- **Decision:** test-time augmentation is off unless a request sends `tta=1`. The field check now measures one view, which is what is served.
+- **Why:** averaging gained 9 of 1,340 test photos (83.21% to 83.88%), inside the noise. On the 72 field photos one view gave 22 right and 3 wrong tags against 21 and 3, in 5 s instead of 20 s. The confidence scale and threshold were fitted on single views.
+- **Guard:** `reports/field_eval_baseline.json` is unchanged, and one view passes it.

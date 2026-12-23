@@ -90,7 +90,7 @@ def test_predict_does_not_leak_exception_text(client, app_module, monkeypatch):
     monkeypatch.setattr("inference.tta.tta_predict", _boom)
     monkeypatch.setattr("serving.predictor.run_gradcam", _boom)
     data = {"image": (io.BytesIO(_image_bytes()), "x.jpg")}
-    resp = client.post("/predict", data=data, content_type="multipart/form-data")
+    resp = client.post("/predict?tta=1", data=data, content_type="multipart/form-data")
     assert resp.status_code == 200
     assert secret not in resp.get_data(as_text=True)
     body = resp.get_json()
@@ -305,7 +305,7 @@ def test_batch_of_only_invalid_files_never_touches_the_model(client, app_module,
     assert resp.get_json()["summary"] == {"n": 2, "tagged": 0, "review": 2}
 
 
-def test_batch_uses_tta_by_default_and_single_crop_when_disabled(client, app_module, monkeypatch):
+def test_batch_uses_one_view_by_default_and_tta_when_asked(client, app_module, monkeypatch):
     used = []
 
     def _recorder(tag):
@@ -317,7 +317,7 @@ def test_batch_uses_tta_by_default_and_single_crop_when_disabled(client, app_mod
 
     monkeypatch.setattr("inference.tta.tta_predict_batch", _recorder("tta"))
     monkeypatch.setattr("inference.tta.single_predict_batch", _recorder("single"))
-    for query, expected in (({}, "tta"), ({"tta": "0"}, "single")):
+    for query, expected in (({}, "single"), ({"tta": "0"}, "single"), ({"tta": "1"}, "tta")):
         files = {"images": [(io.BytesIO(_image_bytes()), "p.jpg")]}
         body = client.post("/predict_batch", data=files, content_type="multipart/form-data",
                            query_string=query).get_json()
