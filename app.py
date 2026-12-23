@@ -258,8 +258,7 @@ def load_models(strict: bool = False):
     # ── Hybrid HOG-SVM arm: RETIRED (B-8) ─────────────────────
     # The HOG->LinearSVC arm scored 10.75% top-1 (67-class, ~7x chance)
     # and is no longer served. Its invalid softmax-over-decision_function
-    # confidence (audit N9) is deleted rather than patched. Root cause and
-    # the principled replacement are logged in AUDIT_REPORT.md (B-8a).
+    # confidence (audit N9) is deleted rather than patched. See docs/RESEARCH.md.
 
     # ── Fusion Model (Architecture B): DISABLED from serving (B-8) ─────────
     # HybridFusion (CNN 2048 + HOG-PCA 512) is a real jointly-trained model, but

@@ -1,14 +1,10 @@
 # Decisions
 
 Why, not just what. One entry per decision that changed the code, newest last.
-Every entry names its evidence (a commit or a measurement) and which AI model
-and session made it, because behaviour differs between model versions and
-"the AI did this" is not a full answer later.
+Every entry names its evidence (a commit or a measurement).
 
-Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
-Phase A to D memory notes; the earlier sessions did not record which model
-reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D21**.
+Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D22**.
 
 ---
 
@@ -164,3 +160,8 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D21**.
 - **DC4:** `models/hybrid_svm.pkl` (31.9 MB, a retired model) is no longer tracked. It stays in the git history; removing it there means a force-push and is Pranav's call. `training/train_hybrid_svm.py` recreates it.
 - **Not done:** BK6 (torch upgrade, "ask first"), BK7 (split `app.py`) and DC5 (move the research folders): the last two move code without changing what anyone gets. Test-time augmentation is still on by default in this server (ML6 is met in the browser app only), because changing it moves the recorded field baseline.
 - **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D22 - Working notes live outside the public repo (DC1)
+- **Decision:** the handover, the session instructions, two audit documents and the old plans are kept privately. The repo keeps what a reader needs: architecture, API, flow, decisions, constraints, tests, rollback, launch, research and traces. Entries from here on no longer name a model or session.
+- **Why:** they describe how the work was organised, not how the software works, and they go stale in public.
+- **Limit:** older commits still show them. Rewriting published history needs a force-push and is a separate choice.

@@ -56,7 +56,7 @@ Two attempts to remove confidently-wrong tags both **failed to clear the bar**, 
 - **Margin / entropy routing (M2)** is implemented but off by default: about one point of precision for one point of recall, inside the noise, and it cannot flag the two known confident errors ([`reports/review_routing.md`](../reports/review_routing.md)).
 - **A scoped 24 + "other" retrain (M3)** raised test tag precision 0.898 to 0.913 but cut home recall 0.799 to 0.708, and still tags both target errors ([`reports/scoped_compare.md`](../reports/scoped_compare.md)). Not shipped (see [`docs/DECISIONS.md`](DECISIONS.md) D10).
 
-The 26-photo home subset is too small to support a "90% home-class accuracy" claim in either direction. Project documentation for contributors: [`HANDOVER.md`](../HANDOVER.md), [`docs/`]().
+The 26-photo home subset is too small to support a "90% home-class accuracy" claim in either direction. Project documentation for contributors: [`docs/`](./).
 
 ## Data
 

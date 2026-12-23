@@ -6,7 +6,7 @@ was tried, what worked, what did not, and how it was verified. Name them
 
 ```markdown
 # <bug|feature>: <title>
-- Status: open | done | abandoned      - Opened: <date>      - Model/session: <id>
+- Status: open | done | abandoned      - Opened: <date>
 
 ## Found / scoped
 How it surfaced; the exact symptom or the acceptance criterion.
