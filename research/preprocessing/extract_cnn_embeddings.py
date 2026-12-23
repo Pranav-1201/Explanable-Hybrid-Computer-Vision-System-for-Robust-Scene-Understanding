@@ -1,4 +1,4 @@
-# preprocessing/extract_cnn_embeddings.py
+# research/preprocessing/extract_cnn_embeddings.py
 """
 Extract penultimate-layer CNN embeddings from ResNet-50 for all train/test images.
 Used by both Architecture A (CNN-embedding SVM) and Architecture B (fusion MLP).
@@ -6,7 +6,7 @@ Saves: data/cnn_embeddings_train.npz, data/cnn_embeddings_test.npz
 Each file contains: embeddings (N, 2048), labels (N,)
 """
 import sys, os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import torch, numpy as np
 from tqdm import tqdm

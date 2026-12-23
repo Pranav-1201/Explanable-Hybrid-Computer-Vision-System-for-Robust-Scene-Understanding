@@ -5,7 +5,7 @@ every reported accuracy number (audit N6), so this locks the exact partition.
 import torch
 import pytest
 
-from training.train_fusion import split_train_val, SEED, VAL_SPLIT
+from research.training.train_fusion import split_train_val, SEED, VAL_SPLIT
 
 
 def _canonical(n, seed=42, val_frac=0.1):
@@ -39,7 +39,7 @@ def test_split_partitions_all_indices(n):
 def test_constants_consistent_across_trainers():
     """train_baseline / train_phase2 / train_fusion must agree on seed & split;
     if one drifts, the fusion val set stops matching the CNN val set."""
-    import training.train_phase2 as p2
-    import training.train_baseline as base
+    import research.training.train_phase2 as p2
+    import research.training.train_baseline as base
     assert VAL_SPLIT == p2.VAL_SPLIT == base.VAL_SPLIT == 0.1
     assert SEED == p2.SEED == 42

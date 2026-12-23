@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0, '.')
 import os; os.environ['DRY_RUN'] = '1'
-from training.train_phase2 import *
+from research.training.train_phase2 import *
 model = CNNBaseline(NUM_CLASSES, BACKBONE)
 opt   = get_optimizer(model, BASE_LR)
 print('✓ train_phase2.py imports and builds without error'.encode('utf-8').decode('cp1252', 'ignore'))

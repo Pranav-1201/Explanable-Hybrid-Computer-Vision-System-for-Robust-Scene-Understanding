@@ -4,7 +4,7 @@ Why, not just what. One entry per decision that changed the code, newest last.
 Every entry names its evidence (a commit or a measurement).
 
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D23**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D25**.
 
 ---
 
@@ -171,3 +171,12 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D23**.
 - **Why:** 2.5.1 has published advisories fixed as late as 2.13.0. The served model file was already read with `weights_only=True` and a checked hash.
 - **Guard:** `tests/test_reference_predictions.py` compares all 67 probabilities on the six sample photos with values recorded under 2.5.1. Dependabot #5 changed only one of the pins, so its green checks tested the old version.
 - **Not run:** `field_eval.py --check` on the new version. Windows Application Control blocks the new torch files on the development laptop, and it was not bypassed. The laptop's own environment stays on 2.5.1.
+
+### D24 - The server is a model class plus an application factory (BK7)
+- **Decision:** `serving/predictor.py` owns the model, its lock and the answer; `serving/web.py` has `create_app(predictor)` with three blueprints. `app.py` only joins them, so `serve.py` and `python app.py` work as before.
+- **Why:** one 560-line file mixed model loading, settings and routes through module globals, so nothing could be tested without the real model. The API does not change.
+- **Changed on the way:** every setting is read at startup, so a malformed one stops the server. The lock is taken once for the prediction and once for Grad-CAM instead of once for both.
+
+### D25 - Research code sits under `research/` (DC5)
+- **Decision:** `training`, `preprocessing`, `classical_features`, `experiments`, `explainability` and `demo` moved into one folder with a README. Imports are `research.<folder>`; scripts still run from the repository root.
+- **Kept in place:** `models/`, `data/`, `calibration/`, `inference/`, `utils/` (the server imports them) and `evaluation/` (the active checks). Older decisions and traces keep the old paths.

@@ -13,7 +13,7 @@ from serving.config import env_int, trusted_proxies
 
 
 def proxy_options(hops: int) -> dict:
-    """waitress strips X-Forwarded-* by default, which would leave app.py's ProxyFix
+    """waitress strips X-Forwarded-* by default, which would leave serving/web.py's ProxyFix
     nothing to read. Let the headers through only when a proxy is declared."""
     return {"clear_untrusted_proxy_headers": hops == 0}
 

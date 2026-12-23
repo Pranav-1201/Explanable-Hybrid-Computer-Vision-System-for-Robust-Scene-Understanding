@@ -21,14 +21,16 @@ def predictions():
     import torch
 
     import app
-    from inference.tta import tta_predict_batch
     names = sorted(f for f in os.listdir(SAMPLES) if f.endswith((".jpg", ".webp", ".png")))
     images = [Image.open(os.path.join(SAMPLES, f)).convert("RGB") for f in names]
-    model = app.baseline_model.to("cpu")
+    p = app.predictor
+    device, p.device = p.device, torch.device("cpu")   # the recorded values are from the CPU
+    p.model.to(p.device)
     try:
-        probs = tta_predict_batch(model, images, torch.device("cpu"), scaler=app.temperature_scaler).numpy()
+        probs = p.probabilities_batch(images)
     finally:
-        model.to(app.DEVICE)
+        p.device = device
+        p.model.to(device)
     return dict(zip(names, probs))
 
 

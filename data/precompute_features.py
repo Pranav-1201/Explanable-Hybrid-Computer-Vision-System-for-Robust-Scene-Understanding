@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 from tqdm import tqdm
 
-from classical_features.feature_stack import stack_features
+from research.classical_features.feature_stack import stack_features
 
 SETS = ["train", "test"]
 

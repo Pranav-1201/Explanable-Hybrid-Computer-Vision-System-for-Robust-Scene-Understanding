@@ -1,4 +1,4 @@
-# training/train_hybrid_final.py
+# research/training/train_hybrid_final.py
 # ============================================================
 # FINAL FIX: Correct PCA components + tuned SVM
 # ------------------------------------------------------------
@@ -18,7 +18,7 @@ import time
 import numpy as np
 
 warnings.filterwarnings("ignore")
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import joblib
 from sklearn.preprocessing import StandardScaler

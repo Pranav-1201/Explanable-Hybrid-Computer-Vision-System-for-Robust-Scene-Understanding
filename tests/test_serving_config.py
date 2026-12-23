@@ -85,4 +85,4 @@ def test_visitor_address_through_the_real_server(hops, sent, expected):
         with urllib.request.urlopen(req, timeout=10) as r:
             assert r.read().decode() == expected
     finally:
-        server.close()
+        server.trigger.pull_trigger(server.close)   # close inside its own loop, not under it

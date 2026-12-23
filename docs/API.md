@@ -29,7 +29,7 @@ Liveness + model status. Used by the Docker `HEALTHCHECK` and `scripts/smoke_tes
 
 `home_labels` maps each of the 24 in-scope class ids to its display name. It is the single source of truth for the frontend's correction dropdown (never copy the list client-side).
 
-The full 67-class MIT Indoor label set the model was trained on, in class-index order (index 0 = `airport_inside`, etc.). Only 24 of these are in-scope for the product (`HOME_CLASS_LABELS`, `app.py`); everything else routes to review as `out_of_scope`.
+The full 67-class MIT Indoor label set the model was trained on, in class-index order (index 0 = `airport_inside`, etc.). Only 24 of these are in-scope for the product (`HOME_CLASS_LABELS`, `serving/scope.py`); everything else routes to review as `out_of_scope`.
 
 ## `POST /predict`
 
