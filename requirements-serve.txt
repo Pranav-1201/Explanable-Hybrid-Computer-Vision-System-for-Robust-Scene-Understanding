@@ -1,5 +1,5 @@
-# Serving dependencies for the CPU container. torch==2.5.1 and
-# torchvision==0.20.1 are installed first from the PyTorch CPU index (Dockerfile).
+# Serving dependencies for the CPU container. torch==2.13.0 and
+# torchvision==0.28.0 are installed first from the PyTorch CPU index (Dockerfile).
 blinker==1.9.0
 click==8.4.2
 contourpy==1.3.2
