@@ -234,6 +234,7 @@ try {
   });
 } catch { /* already printed */ } finally {
   await close();
-  console.log(`${passed} of 20 steps passed`);
-  if (passed !== 19) process.exitCode ||= 1;
+  const expected = 20;   // a step that never ran must fail the run too
+  console.log(`${passed} of ${expected} steps passed`);
+  if (passed !== expected) process.exitCode ||= 1;
 }
