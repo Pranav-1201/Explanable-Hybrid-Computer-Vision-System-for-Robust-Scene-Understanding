@@ -62,13 +62,13 @@ async function loadPresets() {
 }
 function applyLabels(labels, set) {
   labelSet = set;
-  batch.setLabels(labels);
+  const p = presets.find((x) => x.id === set.id);
+  batch.setLabels(labels, { reviewAll: p?.reviewAll });
   view.label = null;
   setCheck(null);
   $("set").value = set.id;
   $("custom").hidden = set.id !== "custom";
   $("edit").hidden = set.id === "custom";
-  const p = presets.find((x) => x.id === set.id);
   $("set-note").textContent = p ? p.note : `${plural(labels.length, "label")} in use. Accuracy on your own labels is unknown until you check some photos.`;
   store.setMeta("labels", { set, labels: p ? null : labels }).catch(() => {});
   save([...batch.photos.keys()]);

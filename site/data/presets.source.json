@@ -4,7 +4,7 @@
    "id": "rooms",
    "name": "Rooms and interiors",
    "interior": true,
-   "note": "67 room types. Tested on 68 labelled photos.",
+   "note": "67 room types. Tested on 136 labelled photos.",
    "labels": [
     {
      "name": "Airport terminal",
@@ -346,7 +346,7 @@
   {
    "id": "products",
    "name": "Products",
-   "note": "Not tested on labelled photos yet.",
+   "note": "Right on 120 of 131 labelled photos.",
    "labels": [
     {
      "name": "Clothing"
@@ -392,7 +392,7 @@
   {
    "id": "documents",
    "name": "Documents and receipts",
-   "note": "Not tested on labelled photos yet.",
+   "note": "Right on only 52 of 82 labelled photos, so every document is set aside for you to check.", "reviewAll": true,
    "labels": [
     {
      "name": "Receipt",

@@ -7,7 +7,7 @@ means the step needs his account or his decision.
 |---|---|---|---|
 | 1 | Phone test: 68 photos, no crash, 3 s or less per photo | Pranav | open |
 | 2 | Confirm the licence of the ONNX model files. Looked up 2026-12-23: Google's original is Apache 2.0; the `Xenova/siglip-base-patch16-224` conversion names it as its base but states no licence of its own. Safest: convert Google's files ourselves and host them, then repeat the field gate. `onnx-community/siglip2-base-patch16-224-ONNX` is marked Apache 2.0, but it is a different model and would need the whole Phase 1 test | Pranav, session | open |
-| 3 | Confirm the product name and that nobody else uses it for a similar tool | Pranav | open |
+| 3 | Confirm the product name. A quick web search on 2026-12-24 found no photo tool called "Second Look"; trademark registers were not searched | Pranav | open |
 | 4 | Create two Cloudflare Pages projects (live and preview, direct upload) and an API token limited to Pages | Pranav | open |
 | 5 | Create the GitHub environments `production` (main only) and `preview`, both with a required reviewer, and put the secrets and variables there, as `.github/workflows/deploy.yml` describes | Pranav | open |
 | 6 | Run `deploy` on a branch and open the preview | session | open |
@@ -22,6 +22,7 @@ means the step needs his account or his decision.
 ## Accepted risks
 
 - Three field photos get confident wrong labels (D17). The site says so.
-- Accuracy is measured for room labels only. The site says so.
+- Accuracy is measured for rooms, products and documents, on photos one person labelled (D27). "Keep or discard" and typed labels are not measured. The site says so.
+- MIT Indoor 67 images are "for research purposes only" (web.mit.edu/torralba/www/indoor.html). The website ships nothing trained on them; its confidence scale and cut-off, two numbers, were fitted on 536 of them. The self-host model in release `model-v1` **was** trained on them, so it is for research and demonstration, not for sale. Its Places365 starting weights are CC BY and need credit.
 - The model files are on a third party's Hugging Face repo. They are pinned by revision and hash, so a change breaks new visits rather than altering results. Moving them to our own repo removes the dependency.
 - HEIC photos do not open in most browsers.

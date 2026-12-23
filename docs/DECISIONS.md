@@ -4,7 +4,7 @@ Why, not just what. One entry per decision that changed the code, newest last.
 Every entry names its evidence (a commit or a measurement).
 
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D26**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D28**.
 
 ---
 
@@ -185,3 +185,15 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D26**.
 - **Decision:** test-time augmentation is off unless a request sends `tta=1`. The field check now measures one view, which is what is served.
 - **Why:** averaging gained 9 of 1,340 test photos (83.21% to 83.88%), inside the noise. On the 72 field photos one view gave 22 right and 3 wrong tags against 21 and 3, in 5 s instead of 20 s. The confidence scale and threshold were fitted on single views.
 - **Guard:** `reports/field_eval_baseline.json` is unchanged, and one view passes it.
+
+### D27 - Every photo in the Documents set goes to review (ML7)
+- **Evidence:** 281 photos from Wikimedia Commons (`evaluation/commons_photos.csv`), labelled by one person looking at each one before any prediction. Products 120 of 131 right, 1 wrong of 109 over the cut-off. Rooms 57 of 68, 1 wrong of 41. Documents 52 of 82, **12 wrong of 48**. With the 68 field photos that makes 349 labelled photos.
+- **Decision:** `reviewAll` on the Documents set. The 82% cut-off was fitted on rooms and does not mean the same thing there.
+- **Rejected:** new wording for the document labels. Chosen on half of the photos, it cut confident mistakes on the other half from 4 to 0, but accuracy stayed at 25 of 39. The rule written beforehand asked for both. Worth another try with fresh photos, especially recent invoices and forms.
+- **Limit:** many of these documents are old scans, and nobody checked the labels a second time.
+
+### D28 - No second opinion for Rooms (closes ML5, replaces D19)
+- **Decision:** the Rooms set stays on SigLIP confidence alone, which already gives the precision asked for: 96.1% of sorted MIT test photos right, for 67.3% sorted. Precision over recall was the roadmap's recommendation.
+- **Tried:** a logistic regression on the SigLIP image vectors (`evaluation/rooms_probe.py`), about 100 KB, no second model download. On the MIT test set 1,081 sorted with 29 wrong, against 902 and 35. Elsewhere it was worse: 61 of 68 field photos right against 64, and 3 confident mistakes on the Commons rooms against 1. MIT training and test photos share a source, and it learned the source.
+- **Also:** MIT Indoor images are for research only, so nothing trained on them goes in the public page.
+- **Name:** "Second Look" is kept as the working name. A quick web search found no photo tool with it; trademark registers were not searched.
