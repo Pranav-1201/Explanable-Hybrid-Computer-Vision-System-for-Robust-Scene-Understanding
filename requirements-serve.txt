@@ -32,5 +32,5 @@ threadpoolctl==3.6.0
 tqdm==4.67.3
 ttach==0.0.3
 waitress==3.0.2
-werkzeug==3.1.7
+werkzeug==3.1.9
 wrapt==2.4.1
