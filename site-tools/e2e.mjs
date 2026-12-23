@@ -195,6 +195,15 @@ try {
     await page.waitForFunction(() => document.querySelectorAll('.card[data-state="review"], .card[data-state="sure"], .card[data-state="checked"]').length === 5, null, { timeout: 25000 });
     await context.setOffline(false);
   });
+  await step("documents: every unchecked photo needs a second look, kept after reload", async () => {
+    await $("#set").selectOption("documents");
+    const sure = () => $('.card[data-state="sure"]').count();
+    assert.equal(await sure(), 0);
+    assert.ok(await $('.card[data-state="review"]').count() > 0);
+    await page.reload(); await idle();
+    assert.equal(await $("#set").inputValue(), "documents");
+    assert.equal(await sure(), 0);
+  });
   await step("custom labels re-sort without running the photos again", async () => {
     await $("#set").selectOption("custom");
     await $("#custom-text").fill("only one"); await $("#use-custom").click();
@@ -225,6 +234,6 @@ try {
   });
 } catch { /* already printed */ } finally {
   await close();
-  console.log(`${passed} of 19 steps passed`);
+  console.log(`${passed} of 20 steps passed`);
   if (passed !== 19) process.exitCode ||= 1;
 }

@@ -1,0 +1,81 @@
+{
+ "training_images": 4739,
+ "near_copies_removed": 85,
+ "chosen_on_dev": {
+  "C": 100,
+  "rule": "probe",
+  "threshold": 0.82
+ },
+ "dev": {
+  "zero_shot_alone": {
+   "photos": 536,
+   "sorted": 359,
+   "right": 345,
+   "wrong": 14,
+   "precision": 0.961,
+   "interval": [
+    0.936,
+    0.977
+   ]
+  },
+  "second_opinion": {
+   "photos": 536,
+   "sorted": 430,
+   "right": 413,
+   "wrong": 17,
+   "precision": 0.9605,
+   "interval": [
+    0.938,
+    0.975
+   ]
+  }
+ },
+ "test": {
+  "zero_shot_alone": {
+   "photos": 1340,
+   "sorted": 902,
+   "right": 867,
+   "wrong": 35,
+   "precision": 0.9612,
+   "interval": [
+    0.947,
+    0.972
+   ]
+  },
+  "second_opinion": {
+   "photos": 1340,
+   "sorted": 1081,
+   "right": 1052,
+   "wrong": 29,
+   "precision": 0.9732,
+   "interval": [
+    0.962,
+    0.981
+   ]
+  }
+ },
+ "field": {
+  "zero_shot_alone": {
+   "photos": 68,
+   "sorted": 62,
+   "right": 59,
+   "wrong": 3,
+   "precision": 0.9516,
+   "interval": [
+    0.867,
+    0.983
+   ]
+  },
+  "second_opinion": {
+   "photos": 68,
+   "sorted": 57,
+   "right": 54,
+   "wrong": 3,
+   "precision": 0.9474,
+   "interval": [
+    0.856,
+    0.982
+   ]
+  }
+ }
+}

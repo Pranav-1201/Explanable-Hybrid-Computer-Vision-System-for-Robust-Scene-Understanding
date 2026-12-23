@@ -1,0 +1,298 @@
+{
+ "rooms": {
+  "by_confidence": {
+   "photos": 68,
+   "right": 57,
+   "accuracy": 0.838,
+   "interval": [
+    0.733,
+    0.907
+   ],
+   "sorted": 41,
+   "sorted_right": 40,
+   "sorted_wrong": 1,
+   "sorted_interval": [
+    0.874,
+    0.996
+   ]
+  },
+  "all_go_to_review": false,
+  "by_label": {
+   "Bakery": [
+    1,
+    1
+   ],
+   "Bathroom": [
+    4,
+    5
+   ],
+   "Bedroom": [
+    4,
+    5
+   ],
+   "Bowling alley": [
+    6,
+    6
+   ],
+   "Classroom": [
+    4,
+    5
+   ],
+   "Corridor": [
+    3,
+    4
+   ],
+   "Dining room": [
+    4,
+    4
+   ],
+   "Greenhouse": [
+    2,
+    2
+   ],
+   "Gym": [
+    5,
+    5
+   ],
+   "Kitchen": [
+    3,
+    3
+   ],
+   "Laundromat": [
+    1,
+    1
+   ],
+   "Living room": [
+    3,
+    3
+   ],
+   "Locker room": [
+    4,
+    4
+   ],
+   "Meeting room": [
+    3,
+    4
+   ],
+   "Museum": [
+    0,
+    1
+   ],
+   "Office": [
+    1,
+    4
+   ],
+   "Pantry": [
+    0,
+    1
+   ],
+   "Restaurant": [
+    1,
+    2
+   ],
+   "Restaurant kitchen": [
+    1,
+    1
+   ],
+   "Staircase": [
+    3,
+    3
+   ],
+   "Waiting room": [
+    1,
+    1
+   ],
+   "Wine cellar": [
+    3,
+    3
+   ]
+  },
+  "mistakes": [
+   "Office -> Computer room: 2",
+   "Bathroom -> Prison cell: 1",
+   "Bedroom -> Children's room: 1",
+   "Classroom -> Meeting room: 1",
+   "Corridor -> Lobby: 1",
+   "Meeting room -> Dining room: 1",
+   "Museum -> Church interior: 1",
+   "Office -> Dining room: 1",
+   "Pantry -> Prison cell: 1",
+   "Restaurant -> Dining room: 1"
+  ],
+  "second_opinion": {
+   "photos": 68,
+   "right": 55,
+   "accuracy": 0.809,
+   "interval": [
+    0.7,
+    0.885
+   ],
+   "sorted": 43,
+   "sorted_right": 40,
+   "sorted_wrong": 3,
+   "sorted_interval": [
+    0.814,
+    0.976
+   ]
+  }
+ },
+ "products": {
+  "by_confidence": {
+   "photos": 131,
+   "right": 120,
+   "accuracy": 0.916,
+   "interval": [
+    0.856,
+    0.952
+   ],
+   "sorted": 109,
+   "sorted_right": 108,
+   "sorted_wrong": 1,
+   "sorted_interval": [
+    0.95,
+    0.998
+   ]
+  },
+  "all_go_to_review": false,
+  "by_label": {
+   "Clothing": [
+    9,
+    9
+   ],
+   "Shoes": [
+    8,
+    8
+   ],
+   "Bags": [
+    12,
+    12
+   ],
+   "Jewellery": [
+    14,
+    14
+   ],
+   "Electronics": [
+    7,
+    9
+   ],
+   "Furniture": [
+    8,
+    8
+   ],
+   "Kitchenware": [
+    7,
+    8
+   ],
+   "Toys": [
+    6,
+    11
+   ],
+   "Books": [
+    5,
+    5
+   ],
+   "Cosmetics": [
+    12,
+    12
+   ],
+   "Food and drink": [
+    9,
+    12
+   ],
+   "Tools": [
+    10,
+    10
+   ],
+   "Sports equipment": [
+    13,
+    13
+   ]
+  },
+  "mistakes": [
+   "Food and drink -> Kitchenware: 2",
+   "Toys -> Electronics: 2",
+   "Electronics -> Furniture: 1",
+   "Electronics -> Books: 1",
+   "Food and drink -> Toys: 1",
+   "Kitchenware -> Bags: 1",
+   "Toys -> Bags: 1",
+   "Toys -> Clothing: 1",
+   "Toys -> Furniture: 1"
+  ]
+ },
+ "documents": {
+  "by_confidence": {
+   "photos": 82,
+   "right": 52,
+   "accuracy": 0.634,
+   "interval": [
+    0.526,
+    0.73
+   ],
+   "sorted": 48,
+   "sorted_right": 36,
+   "sorted_wrong": 12,
+   "sorted_interval": [
+    0.612,
+    0.851
+   ]
+  },
+  "all_go_to_review": true,
+  "by_label": {
+   "Receipt": [
+    6,
+    6
+   ],
+   "Invoice": [
+    1,
+    7
+   ],
+   "Letter": [
+    6,
+    8
+   ],
+   "Form": [
+    5,
+    9
+   ],
+   "ID card": [
+    5,
+    5
+   ],
+   "Handwritten note": [
+    5,
+    8
+   ],
+   "Business card": [
+    4,
+    8
+   ],
+   "Book page": [
+    7,
+    8
+   ],
+   "Screenshot": [
+    8,
+    14
+   ],
+   "Not a document": [
+    5,
+    9
+   ]
+  },
+  "mistakes": [
+   "Invoice -> Receipt: 6",
+   "Screenshot -> Form: 6",
+   "Form -> Receipt: 4",
+   "Business card -> ID card: 3",
+   "Handwritten note -> Letter: 2",
+   "Not a document -> Book page: 2",
+   "Book page -> Letter: 1",
+   "Business card -> Book page: 1",
+   "Handwritten note -> Receipt: 1",
+   "Letter -> Form: 1",
+   "Letter -> Handwritten note: 1",
+   "Not a document -> Letter: 1"
+  ]
+ }
+}

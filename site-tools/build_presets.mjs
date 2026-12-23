@@ -28,7 +28,7 @@ for (const set of sets) for (const l of set.labels) {
 }
 const bin = Buffer.concat(vectors.map((v) => Buffer.from(v.buffer, v.byteOffset, v.byteLength)));
 fs.writeFileSync(path.join(DATA, "presets.bin"), bin);
-const out = { sha256: createHash("sha256").update(bin).digest("hex"), sets: sets.map((s) => ({ id: s.id, name: s.name, note: s.note, labels: s.labels.map((l) => l.name) })) };
+const out = { sha256: createHash("sha256").update(bin).digest("hex"), sets: sets.map((s) => ({ id: s.id, name: s.name, note: s.note, reviewAll: s.reviewAll, labels: s.labels.map((l) => l.name) })) };
 fs.writeFileSync(path.join(DATA, "presets.json"), JSON.stringify(out, null, 1) + "\n");
 console.log(`${vectors.length} label vectors in ${sets.length} sets, ${bin.length} bytes`);
 process.exit(0);
