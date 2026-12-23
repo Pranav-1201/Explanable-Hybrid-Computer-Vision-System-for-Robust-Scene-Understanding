@@ -1,0 +1,141 @@
+{
+  "images": 1340,
+  "zero_shot_top1": 0.8425,
+  "resnet_top1": 0.8321,
+  "agree": 1043,
+  "right_when_agree": 0.953,
+  "rules": {
+    "all 67 rooms: zero-shot, confident": {
+      "sorted": 902,
+      "right": 867,
+      "wrong": 35,
+      "precision": 0.9612,
+      "ci95": [
+        0.947,
+        0.972
+      ],
+      "recall": 0.647
+    },
+    "all 67 rooms: zero-shot, both agree": {
+      "sorted": 1043,
+      "right": 994,
+      "wrong": 49,
+      "precision": 0.953,
+      "ci95": [
+        0.938,
+        0.964
+      ],
+      "recall": 0.7418
+    },
+    "all 67 rooms: zero-shot, confident and both agree": {
+      "sorted": 813,
+      "right": 800,
+      "wrong": 13,
+      "precision": 0.984,
+      "ci95": [
+        0.973,
+        0.991
+      ],
+      "recall": 0.597
+    },
+    "all 67 rooms: zero-shot, confident or both agree": {
+      "sorted": 1132,
+      "right": 1061,
+      "wrong": 71,
+      "precision": 0.9373,
+      "ci95": [
+        0.922,
+        0.95
+      ],
+      "recall": 0.7918
+    },
+    "all 67 rooms: ResNet, served threshold": {
+      "sorted": 1192,
+      "right": 1045,
+      "wrong": 147,
+      "precision": 0.8767,
+      "ci95": [
+        0.857,
+        0.894
+      ],
+      "recall": 0.7799
+    },
+    "all 67 rooms: ResNet, served threshold and both agree": {
+      "sorted": 988,
+      "right": 944,
+      "wrong": 44,
+      "precision": 0.9555,
+      "ci95": [
+        0.941,
+        0.967
+      ],
+      "recall": 0.7045
+    },
+    "24 home rooms: zero-shot, confident": {
+      "sorted": 343,
+      "right": 329,
+      "wrong": 14,
+      "precision": 0.9592,
+      "ci95": [
+        0.933,
+        0.976
+      ],
+      "recall": 0.697
+    },
+    "24 home rooms: zero-shot, both agree": {
+      "sorted": 379,
+      "right": 365,
+      "wrong": 14,
+      "precision": 0.9631,
+      "ci95": [
+        0.939,
+        0.978
+      ],
+      "recall": 0.7733
+    },
+    "24 home rooms: zero-shot, confident and both agree": {
+      "sorted": 306,
+      "right": 302,
+      "wrong": 4,
+      "precision": 0.9869,
+      "ci95": [
+        0.967,
+        0.995
+      ],
+      "recall": 0.6398
+    },
+    "24 home rooms: zero-shot, confident or both agree": {
+      "sorted": 416,
+      "right": 392,
+      "wrong": 24,
+      "precision": 0.9423,
+      "ci95": [
+        0.916,
+        0.961
+      ],
+      "recall": 0.8305
+    },
+    "24 home rooms: ResNet, served threshold": {
+      "sorted": 421,
+      "right": 374,
+      "wrong": 47,
+      "precision": 0.8884,
+      "ci95": [
+        0.855,
+        0.915
+      ],
+      "recall": 0.7924
+    },
+    "24 home rooms: ResNet, served threshold and both agree": {
+      "sorted": 362,
+      "right": 349,
+      "wrong": 13,
+      "precision": 0.9641,
+      "ci95": [
+        0.94,
+        0.979
+      ],
+      "recall": 0.7394
+    }
+  }
+}

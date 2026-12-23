@@ -5,7 +5,7 @@ import * as ort from "/vendor/ort.wasm.min.mjs";
 import { Tokenizer } from "/vendor/tokenizers.min.mjs";
 import { GENERAL_TEMPLATES, IMAGE_SIZE as S, LIMITS, MODEL_FILES, TEMPLATES } from "./core/config.mjs";
 import { embedPhrase } from "./core/text.mjs";
-import { unit } from "./core/score.mjs";
+import { dot, unit } from "./core/score.mjs";
 
 const CACHE = "model-files-v1";
 const THUMB = 480;
@@ -100,6 +100,28 @@ const ops = {
       const thumb = await thumbnail(bitmap), input = toTensor(bitmap);
       const { pooler_output } = await (await use("vision")).run({ pixel_values: input });
       return { vector: unit(pooler_output.data), thumb, width, height };
+    } finally { bitmap.close(); }
+  },
+  /**
+   * Which parts of the photo mattered for choosing `label` over `rival`? Cover one
+   * tile at a time and measure how far the lead drops (ML8, DECISIONS D18).
+   */
+  async explain({ file, label, rival, grid }) {
+    const bitmap = await decode(file);
+    try {
+      const session = await use("vision"), lead = async (input) => {
+        const v = unit((await session.run({ pixel_values: input })).pooler_output.data);
+        return dot(v, label) - dot(v, rival);
+      };
+      const whole = toTensor(bitmap), base = await lead(whole), drops = [], tile = S / grid;
+      for (let row = 0; row < grid; row++) for (let col = 0; col < grid; col++) {
+        const covered = Float32Array.from(whole.data);
+        for (let c = 0; c < 3; c++) for (let y = Math.round(row * tile); y < Math.round((row + 1) * tile); y++)
+          covered.fill(0, (c * S + y) * S + Math.round(col * tile), (c * S + y) * S + Math.round((col + 1) * tile));   // 0 is mid grey
+        drops.push(base - await lead(new ort.Tensor("float32", covered, whole.dims)));
+        postMessage({ progress: { kind: "explain", loaded: drops.length, total: grid * grid } });
+      }
+      return drops;
     } finally { bitmap.close(); }
   },
   async labels({ labels, interior }) {

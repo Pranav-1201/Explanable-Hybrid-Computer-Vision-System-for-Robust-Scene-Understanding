@@ -3,10 +3,18 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { open, photos } from "./browser.mjs";
 
 const { page, context, errors, requests, url, close } = await open();
 const $ = (s) => page.locator(s);
+/** Click an export button, opening the export dialog when needed, and catch the file. */
+const grab = async (button, dialog = true) => {
+  if (dialog) await $("#export").click();
+  const got = await Promise.all([page.waitForEvent("download"), $(button).click()]);
+  if (dialog) await $("#e-close").click();
+  return got;
+};
 const idle = () => page.waitForFunction(() => document.querySelector("#progress").hidden && document.documentElement.dataset.ready, null, { timeout: 300000 });
 const text = async (s) => (await $(s).textContent()).trim();
 let passed = 0;
@@ -71,9 +79,54 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement.className), "open");
   });
   await step("CSV lists every photo", async () => {
-    const [d] = await Promise.all([page.waitForEvent("download"), $("#csv").click()]);
+    const [d] = await grab("#csv");
     const lines = fs.readFileSync(await d.path(), "utf8").trim().split("\r\n");
     assert.equal(lines.length, 6); assert.match(lines[2], /^photo 2\.png,Library,.*checked/);
+  });
+  await step("ZIP: one folder per label, every photo once, counts match", async () => {
+    await $("#export").click();
+    assert.match(await text("#e-summary"), /^5 photos: /);
+    const [d] = await grab("#zip", false);
+    const py = "import sys,zipfile,json;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(json.dumps([[i.filename,i.file_size] for i in z.infolist()]))";
+    const got = JSON.parse(execFileSync(process.env.PYTHON ?? "python3", ["-c", py, await d.path()], { encoding: "utf8" }));
+    assert.equal(got.length, 5);
+    assert.deepEqual(got.map(([n]) => n.split("/")[1]).sort(), ["broken.png", "photo 1.png", "photo 2.png", "photo 3.png", "photo 4.png"]);
+    for (const [n, size] of got) assert.equal(size, fs.statSync(path.join(dir, n.split("/")[1])).size);
+    assert.ok(got.some(([n]) => n === "Library/photo 2.png") && got.some(([n]) => n === "Could not be opened/broken.png"));
+    assert.match(await text("#e-status"), /^5 photos in the ZIP/);
+    const [ps] = await grab("#ps1", false);
+    assert.match(fs.readFileSync(await ps.path(), "utf8"), /Move-Photo 'photo 2\.png' 'Library\\photo 2\.png'/);
+    await page.evaluate(() => { window.print = () => { window.printed = document.querySelectorAll("#print figure img").length; }; });
+    await $("#sheet").click();
+    await page.waitForFunction(() => window.printed === 4);
+  });
+  await step("check my labels: sample, wrong answer, estimate, kept after reload", async () => {
+    await $("#check").click();
+    await page.keyboard.press("y"); await page.keyboard.press("y");
+    await page.keyboard.press("n"); await $("#k-true").selectOption("Garage"); await $("#k-save").click();
+    await page.keyboard.press("y");
+    assert.equal(await text("#k-headline"), "3 of 4 right");
+    assert.match(await text("#k-meaning"), /That is the whole batch/);
+    await $("#k-done").click();
+    assert.equal(await $(".card select").evaluateAll((s) => s.filter((x) => x.value === "Garage").length), 1);
+    await page.reload(); await idle();
+    assert.match(await text("#estimate"), /^Checked 4 of 5: 3 of 4/);
+    // Put photo 2 back for the next step.
+    const two = $(".card").nth(1).locator("select"); await two.focus(); await two.selectOption("Library");
+  });
+  await step("show what mattered draws a map", async () => {
+    await $(".card .open").first().click(); await $("#d-why").click();
+    await page.waitForFunction(() => /mattered most|stood out/.test(document.querySelector("#d-why-text").textContent), null, { timeout: 60000 });
+    const said = await text("#d-why-text");
+    assert.equal(await $("#d-map").isVisible(), said.includes("mattered most"), said);
+    await $("#d-close").click();
+  });
+  await step("look-alikes view opens and closes", async () => {
+    await $('[data-filter="alike"]').click();
+    const n = await $(".card").count();
+    assert.equal(await $("#none").isVisible(), n === 0);
+    await $('[data-filter="all"]').click();
+    assert.equal(await $(".card").count(), 5);
   });
   await step("a reload keeps photos and corrections (X6)", async () => {
     await page.reload(); await idle();
@@ -119,6 +172,6 @@ try {
   });
 } catch { /* already printed */ } finally {
   await close();
-  console.log(`${passed} of 12 steps passed`);
-  if (passed !== 12) process.exitCode ||= 1;
+  console.log(`${passed} of 16 steps passed`);
+  if (passed !== 16) process.exitCode ||= 1;
 }

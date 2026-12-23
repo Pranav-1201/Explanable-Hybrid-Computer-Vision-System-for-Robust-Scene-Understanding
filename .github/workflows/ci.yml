@@ -28,7 +28,7 @@ jobs:
           tests/ scripts/smoke_test.py scripts/field_rerun.py
           scripts/export_serving_artifacts.py evaluation/field_metrics.py
           evaluation/field_eval.py evaluation/collect_probs.py
-          evaluation/calibrate_zero_shot.py --select F
+          evaluation/calibrate_zero_shot.py evaluation/rooms_agreement.py --select F
 
       - name: Unit tests
         run: python -m pytest tests/ -q -p no:cacheprovider

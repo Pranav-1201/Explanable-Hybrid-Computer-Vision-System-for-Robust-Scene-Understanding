@@ -62,15 +62,18 @@
       <div class="tabs" role="group" aria-label="Show">
         <button type="button" data-filter="all" aria-pressed="true">All <b id="n-all">0</b></button>
         <button type="button" data-filter="review" aria-pressed="false">Needs a second look <b id="n-review">0</b></button>
+        <button type="button" data-filter="alike" aria-pressed="false">Look-alikes</button>
       </div>
       <label class="sr" for="by-label">Show one label</label>
       <select id="by-label"></select>
       <button id="accept" type="button">Accept all shown</button>
       <button id="undo" type="button" disabled>Undo</button>
-      <button id="csv" type="button">Export CSV</button>
+      <button id="check" type="button">Check my labels</button>
+      <button id="export" type="button" class="primary">Export</button>
       <button id="clear" type="button" class="quiet">Start over</button>
     </div>
     <p class="hint keys">Keys: <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>a</kbd> accept, <kbd>c</kbd> change label, <kbd>u</kbd> undo, <kbd>Enter</kbd> open.</p>
+    <p id="estimate" class="hint" hidden></p>
     <ul id="grid" class="grid"></ul>
     <p id="none" class="hint" hidden>No photos here.</p>
     <p><a href="#main">Back to top</a></p>
@@ -80,7 +83,8 @@
 <dialog id="detail" aria-labelledby="d-name">
   <div class="d-head"><h2 id="d-name"></h2><button id="d-close" type="button" class="quiet">Close</button></div>
   <div class="d-body">
-    <img id="d-img" alt="">
+    <div><img id="d-img" alt=""><canvas id="d-map" role="img" hidden></canvas>
+      <button id="d-why" type="button">Show what mattered</button> <p id="d-why-text" class="hint" role="status"></p></div>
     <div>
       <h3>Best matches</h3>
       <ol id="d-top"></ol>
@@ -97,5 +101,40 @@
     <div class="row"><button value="no" autofocus>Keep the batch</button><button value="yes" class="danger">Clear everything</button></div>
   </form>
 </dialog>
+<dialog id="checker" aria-labelledby="k-title">
+  <div class="d-head"><h2 id="k-title">Check my labels</h2><button id="k-close" type="button" class="quiet">Close</button></div>
+  <div id="k-ask" class="d-body">
+    <img id="k-img" alt="Photo to check">
+    <div>
+      <p id="k-count" class="hint"></p>
+      <p>Suggested label</p>
+      <p id="k-label" class="big"></p>
+      <div class="row"><button id="k-right" type="button" class="primary">Right</button><button id="k-wrong" type="button">Wrong</button></div>
+      <div id="k-fix" hidden><label for="k-true">What should it be?</label><select id="k-true"></select><button id="k-save" type="button" class="primary">Save and go on</button></div>
+      <p class="hint keys">Keys: <kbd>y</kbd> right, <kbd>n</kbd> wrong.</p>
+    </div>
+  </div>
+  <div id="k-result" hidden>
+    <p id="k-headline" class="big" tabindex="-1"></p>
+    <p id="k-meaning"></p>
+    <table><caption>By suggested label</caption><thead><tr><th scope="col">Label</th><th scope="col">Right</th><th scope="col">Likely range</th></tr></thead><tbody id="k-rows"></tbody></table>
+    <div class="row"><button id="k-more" type="button">Check 20 more</button><button id="k-done" type="button" class="primary">Done</button></div>
+  </div>
+</dialog>
+<dialog id="exporter" aria-labelledby="e-title">
+  <div class="d-head"><h2 id="e-title">Export</h2><button id="e-close" type="button" class="quiet">Close</button></div>
+  <p id="e-summary"></p>
+  <label class="tick"><input type="checkbox" id="e-review" checked> Put photos that need a second look in their own folder</label>
+  <label class="tick"><input type="checkbox" id="e-rename"> Rename files by label, for example "Kitchen 001.jpg"</label>
+  <ul class="choices">
+    <li><button id="zip" type="button" class="primary">Download a ZIP</button> One folder per label, with copies of your photos.</li>
+    <li id="e-folder"><button id="folder-out" type="button">Copy into a folder</button> Writes the same folders straight to a place you choose.</li>
+    <li><button id="ps1" type="button">Move script for Windows</button> <button id="sh" type="button">Move script for Mac and Linux</button> Moves your originals. Run it in the folder that holds them.</li>
+    <li><button id="csv" type="button">Download a CSV</button> A list of files, labels and confidence.</li>
+    <li><button id="sheet" type="button">Print a contact sheet</button> Small pictures grouped by label. You can save it as a PDF.</li>
+  </ul>
+  <p id="e-status" role="status"></p>
+</dialog>
+<div id="print" aria-hidden="true"></div>
 </body>
 </html>
