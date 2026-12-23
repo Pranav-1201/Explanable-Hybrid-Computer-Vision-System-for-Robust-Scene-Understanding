@@ -51,7 +51,7 @@ def score(field_root, weights=None):
         paths.append(p)
         labels.append(cidx.get(r["true_class"], -1))
         names.append(r["filename"])
-    probs = probs_for(model, scaler, paths)
+    probs = probs_for(model, scaler, paths, tta=False)  # as served by default (D26)
     return probs, np.array(labels), names, classes
 
 
@@ -65,7 +65,7 @@ def render(m, policy):
     return "\n".join([
         "# Field evaluation",
         "",
-        f"Served model, TTA on, calibrated. Policy: confidence >= {policy.conf_min:.4f} and a home class.",
+        f"Served model, one view, calibrated. Policy: confidence >= {policy.conf_min:.4f} and a home class.",
         f"{m['n']} photos: {m['n_labelled']} labelled with one of the 67 classes, {m['n_ood']} matching none.",
         f"{m['n_true_home']} of them are home-class photos (the only ones that can score a room tag).",
         "",

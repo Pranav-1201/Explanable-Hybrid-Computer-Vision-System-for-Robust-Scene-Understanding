@@ -165,7 +165,7 @@ def predict():
         return jsonify({"error": e.message}), e.status
 
     try:
-        result = {"model": model_type, "tta_used": request.values.get("tta", "1") != "0"}
+        result = {"model": model_type, "tta_used": request.values.get("tta", "0") == "1"}
         try:
             probs = p.probabilities(image, tta=result["tta_used"])
         except Exception:
@@ -208,7 +208,7 @@ def predict_batch():
         return jsonify({"error": "No images provided (form field 'images')."}), 400
     if len(files) > MAX_BATCH_IMAGES:
         return jsonify({"error": f"Too many images ({len(files)}); max {MAX_BATCH_IMAGES} per batch."}), 400
-    use_tta = request.values.get("tta", "1") != "0"
+    use_tta = request.values.get("tta", "0") == "1"
 
     try:
         results, valid = [None] * len(files), []     # valid: (slot, filename, RGB image)

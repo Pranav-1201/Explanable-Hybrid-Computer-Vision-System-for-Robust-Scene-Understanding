@@ -39,7 +39,7 @@ Single image, multipart form field **`image`**. Returns the prediction plus a Gr
 |---|---|---|---|
 | `image` | file | required | JPEG, PNG, WEBP, BMP, AVIF or HEIC/HEIF, ≤ 10 MB |
 | `model` | form field | `baseline` | only `baseline` is served; fusion is a disabled research arm |
-| `tta` | query/form | `1` | `0` disables test-time augmentation (7 forward passes → 1, faster, ~0.67pt less accurate) |
+| `tta` | query/form | `0` | `1` averages several views (test-time augmentation): 0.67 points more on the test set, inside the noise, for about 4 times the time |
 
 Response (trimmed — `gradcam` is a base64 PNG, shortened here; the upload is not echoed back):
 
@@ -50,7 +50,7 @@ Response (trimmed — `gradcam` is a base64 PNG, shortened here; the upload is n
   "confidence": 0.91,
   "calibrated": true,
   "temperature": 0.5142,
-  "tta_used": true,
+  "tta_used": false,
   "label": "Kitchen",
   "in_scope": true,
   "review": false,
@@ -97,7 +97,7 @@ Multiple images, multipart field **`images`** (repeated). Built for the frontend
   ],
   "summary": {"n": 2, "tagged": 1, "review": 1},
   "threshold": 0.478,
-  "tta_used": true
+  "tta_used": false
 }
 ```
 
