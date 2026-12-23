@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: sort photos into your own labels</title>
+<meta name="description" content="Sort a pile of photos into your own labels, in your browser, and see how far to trust the result. Your photos stay on your device.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Second Look</a>
+  <nav aria-label="Main"><a href="/app">Sort photos</a> <a href="/how-it-works">How it works</a> <a href="/evaluation">Evaluation</a> <a href="/about">About</a></nav>
+</div></header>
+<main id="main" class="wrap read">
+<h1>Sort a pile of photos into your own labels, and see how far to trust the result</h1>
+<p class="lead">Type the labels you need and drop in your photos. The ones the model is unsure about are set aside for a second look.</p>
+<p class="row"><a class="button primary" href="/app">Sort photos</a> <a class="button" href="/app#samples">Try it with six sample photos</a></p>
+<p class="hint">The first run downloads the model, about 117 MB. After that it works offline.</p>
+<img class="shot" src="/img/app.jpg" width="1200" height="750" alt="The sorting page with six sample photos. Each one has a label and a confidence figure, and the unsure ones are marked for a second look.">
+<h2>What happens to your photos</h2>
+<p>Nothing is uploaded. The model runs inside your browser, on your device. A batch is saved in this browser so a reload does not lose it, and Start over removes it.</p>
+<h2>What you get back</h2>
+<ul>
+  <li>A ZIP with one folder per label, or the same folders written straight to a place you choose.</li>
+  <li>A script that moves your original files without overwriting any.</li>
+  <li>A CSV list, or a contact sheet to print.</li>
+</ul>
+<h2>How far to trust it</h2>
+<p>On 68 real photos of rooms, the page labelled 65 correctly. It was confident about 62 of them, and 3 of those were wrong. Your photos and your labels will behave differently, so the page can check itself: judge 20 random photos and it estimates how many of the labels are right.</p>
+<p><a href="/evaluation">See every measurement, including what did not work</a>.</p>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Second Look. Your photos stay on your device.</p>
+  <nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="https://github.com/Pranav-1201/Explanable-Hybrid-Computer-Vision-System-for-Robust-Scene-Understanding">Source code</a></nav>
+</div></footer>
+</body>
+</html>

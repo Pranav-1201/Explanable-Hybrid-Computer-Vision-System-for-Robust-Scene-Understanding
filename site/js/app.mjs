@@ -122,6 +122,16 @@ async function add(list) {
 const pick = (input) => { input.onchange = () => { add([...input.files]); input.value = ""; }; return () => input.click(); };
 $("pick").onclick = pick($("files"));
 $("pick-folder").onclick = pick($("folder"));
+const SAMPLES = ["reading-corner", "library", "staircase", "greenhouse", "old-bathroom", "kitchen-tools"];
+$("samples").onclick = async () => {
+  try {
+    add(await Promise.all(SAMPLES.map(async (n) => {
+      const r = await fetch(`/samples/${n}.jpg`);
+      if (!r.ok) throw new Error();
+      return new File([await r.blob()], `${n}.jpg`, { type: "image/jpeg", lastModified: 0 });
+    })));
+  } catch { problem("The sample photos could not be loaded. Check your connection."); }
+};
 let dragDepth = 0;
 const drag = (on) => $("drop").classList.toggle("over", on);
 addEventListener("dragenter", (e) => { e.preventDefault(); drag(++dragDepth > 0); });
@@ -233,7 +243,7 @@ function renderList() {
 function renderCounts() {
   const c = batch.counts();
   $("work").hidden = c.total === 0;
-  $("first-run").hidden = c.total > 0;
+  $("first-run").hidden = $("samples").hidden = c.total > 0;
   $("n-all").textContent = c.total;
   $("n-review").textContent = c.review;
   $("undo").disabled = !batch.history.length;
@@ -528,3 +538,4 @@ if (savedCheck && savedCheck.ids.every((id) => batch.photos.has(id))) setCheck(s
 if (old.length) say(`${plural(old.length, "photo")} restored.`);
 if (batch.counts().waiting) process();
 document.documentElement.dataset.ready = "yes";
+if (location.hash === "#samples" && !batch.photos.size) $("samples").click();

@@ -12,7 +12,8 @@ const FLOOR_GB = 0.4;
 
 export async function open({ viewport = { width: 1200, height: 900 } } = {}) {
   os.setPriority(os.constants.priority.PRIORITY_LOW);
-  const { server, port } = await start();
+  const live = process.env.SITE_URL?.replace(/\/$/, "");      // set it to test a deployed site
+  const { server, port } = live ? {} : await start();
   // CI installs Playwright's own Chromium; locally the installed Chrome is used.
   const browser = await chromium.launch({ channel: process.env.CI ? undefined : "chrome", args: ["--disable-gpu"] });
   const context = await browser.newContext({ viewport, acceptDownloads: true });
@@ -22,9 +23,9 @@ export async function open({ viewport = { width: 1200, height: 900 } } = {}) {
   page.on("pageerror", (e) => errors.push(String(e)));
   context.on("request", (r) => requests.push(r.url()));
   const guard = setInterval(() => { if (os.freemem() / 2 ** 30 < FLOOR_GB) { console.error("STOPPED: low RAM"); browser.close(); process.exitCode = 3; } }, 1000);
-  const base = `http://localhost:${port}`;
-  const url = (p) => base + p + (process.env.MODEL_DIR ? "?models=local" : "");
-  const close = async () => { clearInterval(guard); await browser.close(); server.close(); };
+  const base = live ?? `http://localhost:${port}`;
+  const url = (p) => base + p + (process.env.MODEL_DIR && !live ? "?models=local" : "");
+  const close = async () => { clearInterval(guard); await browser.close(); server?.close(); };
   return { page, context, errors, requests, url, close };
 }
 

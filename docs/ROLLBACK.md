@@ -16,6 +16,12 @@ back independently.
 Each roadmap phase landed as small commits with the item id in the subject
 (`B7`, `F2`, `T2`...), so a single feature reverts cleanly.
 
+## Static site
+
+- **Live site:** Cloudflare Pages, Deployments, pick the previous build, Rollback. No rebuild needed.
+- **Code:** `git revert`, then run the `deploy` workflow on `main`.
+- **Browser model:** revert the commit that changed `site/js/core/config.mjs`, together with `site/data/presets.*` and `calibration.mjs`. The three belong together: label vectors from one model are meaningless with another.
+
 ## Model weights
 
 The served weights are named by `models/serving_manifest.json` (filename, URL,

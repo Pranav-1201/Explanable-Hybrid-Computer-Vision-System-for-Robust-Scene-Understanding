@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The hybrid model that lost | Second Look</title>
+<meta name="description" content="Adding hand-made image features to a strong network made it worse. The numbers, and what they do and do not show.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Second Look</a>
+  <nav aria-label="Main"><a href="/app">Sort photos</a> <a href="/how-it-works">How it works</a> <a href="/evaluation">Evaluation</a> <a href="/about">About</a></nav>
+</div></header>
+<main id="main" class="wrap read">
+<h1>The hybrid model that lost</h1>
+<p>This project began as a hybrid. The plan was to join a neural network with hand-made image features, in this case histograms of edge directions, known as HOG. The joined model was expected to be better than either part.</p>
+<p>It was trained in two stages and looked good on the validation photos: 84.1% against 83.0% for the network alone. On the 1,340 test photos the order reversed.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Test results"><table>
+<caption>MIT Indoor 67, 1,340 test photos</caption>
+<thead><tr><th scope="col">Model</th><th scope="col">Right first time</th></tr></thead>
+<tbody>
+<tr><th scope="row">Network alone</th><td>83.2%</td></tr>
+<tr><th scope="row">Network joined with HOG</th><td>82.0%</td></tr>
+<tr><th scope="row">The joined model with HOG switched off</th><td>80.5%</td></tr>
+<tr><th scope="row">HOG alone</th><td>10.8%</td></tr>
+</tbody></table></div>
+<p>The third row matters. Switching HOG off costs the joined model 1.6 points, so it does use those features. They carry some signal, but joining them cost more than the signal was worth. By the end of training the joined model scored about 98.8% on its own training photos, a sign that it had memorised them.</p>
+<h2>What this does not show</h2>
+<p>A gap of 1.2 points on 1,340 photos is small and could partly be chance. Switching HOG off at test time is also not the same as training without it. The fair reading is narrow: there was no evidence that the extra parts helped, so they were removed.</p>
+<h2>What changed afterwards</h2>
+<p>The best single gain came from something plain, averaging the network's weights during training: 77.9% to 83.2%. That step had been broken by a bug, unnoticed, until the results were checked closely.</p>
+<p><a href="/evaluation">Back to all measurements</a></p>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Second Look. Your photos stay on your device.</p>
+  <nav aria-label="Footer"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="https://github.com/Pranav-1201/Explanable-Hybrid-Computer-Vision-System-for-Robust-Scene-Understanding">Source code</a></nav>
+</div></footer>
+</body>
+</html>

@@ -5,6 +5,12 @@
 # Dependabot PR as a prompt to review, never as something to merge unread.
 version: 2
 updates:
+  # A bump of onnxruntime-web, tokenizers or a font fails in CI until the hash in
+  # site-tools/vendor.mjs is updated by hand. That is intended (DECISIONS D16).
+  - package-ecosystem: npm
+    directory: /site-tools
+    schedule:
+      interval: weekly
   - package-ecosystem: pip
     directory: "/"
     schedule:

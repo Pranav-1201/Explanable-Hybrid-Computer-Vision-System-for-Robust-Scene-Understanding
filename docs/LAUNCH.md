@@ -1,0 +1,27 @@
+# Launch checklist
+
+Nothing here has been done yet unless the evidence column says so. Owner "Pranav"
+means the step needs his account or his decision.
+
+| # | Step | Owner | Evidence |
+|---|---|---|---|
+| 1 | Phone test: 68 photos, no crash, 3 s or less per photo | Pranav | open |
+| 2 | Confirm the licence of the ONNX model files. The `Xenova/siglip-base-patch16-224` repo states none; Google's original is Apache 2.0. Otherwise convert our own copy | Pranav, session | open |
+| 3 | Confirm the product name and that nobody else uses it for a similar tool | Pranav | open |
+| 4 | Create a Cloudflare Pages project (direct upload) and an API token limited to Pages | Pranav | open |
+| 5 | Add the two secrets and two variables named in `.github/workflows/deploy.yml` | Pranav | open |
+| 6 | Run `deploy` on a branch and open the preview | session | open |
+| 7 | `curl -sI <url>` shows the CSP, HSTS, COOP and COEP headers | session | open |
+| 8 | `SITE_URL=<url> FIELD_ROOT=<photos> node site-tools/field_gate.mjs` gives the same 65 of 68, with the model from Hugging Face | session | open |
+| 9 | Run `deploy` on `main` | Pranav says yes | open |
+| 10 | Uptime check on `/` and `/app`, alerts to Pranav | Pranav | open |
+| 11 | Rollback drill: Cloudflare Pages, Deployments, previous build, Rollback. Write both build ids here | Pranav, session | open |
+| 12 | Submit `sitemap.xml` in Search Console | Pranav | open |
+| 13 | If page counts are switched on, change the Privacy page first: it says there is no tracking | session | open |
+
+## Accepted risks
+
+- Three field photos get confident wrong labels (D17). The site says so.
+- Accuracy is measured for room labels only. The site says so.
+- The model files are on a third party's Hugging Face repo. They are pinned by revision and hash, so a change breaks new visits rather than altering results. Moving them to our own repo removes the dependency.
+- HEIC photos do not open in most browsers.

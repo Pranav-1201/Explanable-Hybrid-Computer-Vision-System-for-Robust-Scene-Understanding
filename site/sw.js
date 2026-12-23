@@ -1,7 +1,7 @@
 // Offline support. The site itself is cached on install; model files are cached by
 // the worker after their integrity check. Newest copy first, saved copy if offline.
 const CACHE = "site-v1";
-const SHELL = ["/app", "/icon.svg", "/css/site.css", "/js/app.mjs", "/js/engine.mjs", "/js/store.mjs", "/js/worker.mjs",
+const SHELL = ["/app", "/icon.svg", "/css/site.css", "/vendor/zilla-slab-600.woff2", "/vendor/public-sans.woff2", "/js/app.mjs", "/js/engine.mjs", "/js/store.mjs", "/js/worker.mjs",
   "/js/core/batch.mjs", "/js/core/calibration.mjs", "/js/core/config.mjs", "/js/core/export.mjs", "/js/core/labels.mjs",
   "/js/core/score.mjs", "/js/core/stats.mjs", "/js/core/text.mjs", "/data/presets.json", "/data/presets.bin",
   "/vendor/ort.wasm.min.mjs", "/vendor/ort-wasm-simd-threaded.mjs", "/vendor/ort-wasm-simd-threaded.wasm", "/vendor/tokenizers.min.mjs"];

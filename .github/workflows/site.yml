@@ -35,6 +35,8 @@ jobs:
         run: npm run models
       - name: Install Chromium
         run: npx playwright-core install --with-deps chromium
+      - name: Accessibility, layout and page weight
+        run: node a11y.mjs
       - name: Drive the page in a browser
         run: node e2e.mjs
       - name: Sort, correct and restore 200 photos

@@ -21,7 +21,7 @@ const { page, url, close } = await open();
 await page.goto(url("/app"));
 await page.waitForFunction(() => document.documentElement.dataset.ready);
 await page.locator("#files").setInputFiles(files);
-await page.waitForFunction(() => document.querySelectorAll('.card:not([data-state="waiting"])').length === 68, null, { timeout: 150000 });
+await page.waitForFunction(() => document.querySelectorAll('.card:not([data-state="waiting"])').length === 68, null, { timeout: 280000 });
 const got = await page.$$eval(".card", (c) => c.map((x) => [x.querySelector(".c-file").textContent, x.querySelector("select").value, x.dataset.state]));
 await close();
 

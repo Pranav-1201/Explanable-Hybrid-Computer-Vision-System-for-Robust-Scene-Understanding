@@ -11,10 +11,13 @@
     "presets": "node build_presets.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/public-sans": "5.3.1",
+    "@fontsource/zilla-slab": "5.3.1",
     "@huggingface/tokenizers": "0.2.0",
     "onnxruntime-web": "1.31.1"
   },
   "devDependencies": {
+    "axe-core": "4.14.1",
     "playwright-core": "1.66.1"
   }
 }
