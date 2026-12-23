@@ -4,7 +4,7 @@ Why, not just what. One entry per decision that changed the code, newest last.
 Every entry names its evidence (a commit or a measurement).
 
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D22**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D24**.
 
 ---
 
@@ -165,3 +165,9 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D22**.
 - **Decision:** the handover, the session instructions, two audit documents and the old plans are kept privately. The repo keeps what a reader needs: architecture, API, flow, decisions, constraints, tests, rollback, launch, research and traces. Entries from here on no longer name a model or session.
 - **Why:** they describe how the work was organised, not how the software works, and they go stale in public.
 - **Limit:** older commits still show them. Rewriting published history needs a force-push and is a separate choice.
+
+### D24 - The server is a model class plus an application factory (BK7)
+- **Decision:** `serving/predictor.py` owns the model, its lock and the answer; `serving/web.py` has `create_app(predictor)` with three blueprints. `app.py` only joins them, so `serve.py` and `python app.py` work as before.
+- **Why:** one 560-line file mixed model loading, settings and routes through module globals, so nothing could be tested without the real model. The API does not change.
+- **Changed on the way:** every setting is read at startup, so a malformed one stops the server. The lock is taken once for the prediction and once for Grad-CAM instead of once for both.
+- D23 is the torch upgrade, which sits on its own branch.

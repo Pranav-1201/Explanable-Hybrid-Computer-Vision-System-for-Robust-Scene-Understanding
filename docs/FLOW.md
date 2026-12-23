@@ -37,14 +37,14 @@ app.predict_batch                      rate limit: PREDICT_RATE_LIMIT (30/min de
 JSON: results[], summary, threshold, tta_used
 ```
 
-`routing_policy()` in `app.py` builds the policy on every call from the live
+`Predictor.policy()` in `serving/predictor.py` builds the policy on every call from the live
 `CONFIDENCE_THRESHOLD`; `REVIEW_MARGIN_MIN` and `REVIEW_ENTROPY_MAX` switch on
 the optional rules.
 
 ## `POST /predict` (single image, with explanation)
 
 Same validation and per-image TTA (`tta_predict`; batching applies to `/predict_batch` only), then Grad-CAM (`run_gradcam`, still under the lock)
-and the same review rules: both endpoints build their answer in `app.py:classify`
+and the same review rules: both endpoints build their answer in `serving/predictor.py:classify`
 (D21).
 
 ## Review queue (frontend only)

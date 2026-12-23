@@ -1,7 +1,7 @@
 """HTTP-level contract tests for the Flask API (T2, Phase C).
 
-Imports app.py directly, which loads the real model at import time (module-
-level `load_models()` call) -- paid once per test session via the session-
+Imports app.py directly, which loads the real model at import time (a module-
+level `Predictor()`) -- paid once per test session via the session-
 scoped `client` fixture, not once per test.
 """
 import io
@@ -9,6 +9,9 @@ import io
 import numpy as np
 import pytest
 from PIL import Image
+
+from serving.scope import HOME_CLASS_LABELS
+from serving.web import MAX_BATCH_IMAGES, create_app, limiter
 
 
 @pytest.fixture(scope="session")
@@ -85,7 +88,7 @@ def test_predict_does_not_leak_exception_text(client, app_module, monkeypatch):
         raise RuntimeError(secret)
 
     monkeypatch.setattr("inference.tta.tta_predict", _boom)
-    monkeypatch.setattr(app_module, "run_gradcam", _boom)
+    monkeypatch.setattr("serving.predictor.run_gradcam", _boom)
     data = {"image": (io.BytesIO(_image_bytes()), "x.jpg")}
     resp = client.post("/predict", data=data, content_type="multipart/form-data")
     assert resp.status_code == 200
@@ -100,17 +103,17 @@ def test_predict_does_not_leak_exception_text(client, app_module, monkeypatch):
 
 def test_predict_batch_too_many_files_is_400(client, app_module):
     files = {"images": [(io.BytesIO(_image_bytes()), f"{i}.jpg")
-                         for i in range(app_module.MAX_BATCH_IMAGES + 1)]}
+                         for i in range(MAX_BATCH_IMAGES + 1)]}
     resp = client.post("/predict_batch", data=files, content_type="multipart/form-data")
     assert resp.status_code == 400
 
 
 def test_predict_batch_exactly_max_files_is_accepted(client, app_module):
     files = {"images": [(io.BytesIO(_image_bytes()), f"{i}.jpg")
-                         for i in range(app_module.MAX_BATCH_IMAGES)]}
+                         for i in range(MAX_BATCH_IMAGES)]}
     resp = client.post("/predict_batch", data=files, content_type="multipart/form-data")
     assert resp.status_code == 200
-    assert len(resp.get_json()["results"]) == app_module.MAX_BATCH_IMAGES
+    assert len(resp.get_json()["results"]) == MAX_BATCH_IMAGES
 
 
 def test_predict_batch_isolates_per_file_errors(client):
@@ -128,11 +131,11 @@ def test_predict_batch_isolates_per_file_errors(client):
 # ── threshold boundary (mocked, deterministic) ──────────────────
 
 def _mock_batch_predict_factory(app_module, target_class, target_prob):
-    idx = app_module.classes.index(target_class)
+    idx = app_module.predictor.classes.index(target_class)
 
     def _fake(model, pil_images, device, scaler=None):
         import torch
-        probs = np.full((len(pil_images), len(app_module.classes)), 1e-6, dtype=np.float32)
+        probs = np.full((len(pil_images), len(app_module.predictor.classes)), 1e-6, dtype=np.float32)
         probs[:, idx] = target_prob
         return torch.from_numpy(probs)
     return _fake
@@ -140,7 +143,7 @@ def _mock_batch_predict_factory(app_module, target_class, target_prob):
 
 @pytest.mark.parametrize("epsilon,expect_in_scope", [(1e-4, True), (-1e-4, False)])
 def test_predict_batch_threshold_boundary(client, app_module, monkeypatch, epsilon, expect_in_scope):
-    threshold = app_module.CONFIDENCE_THRESHOLD
+    threshold = app_module.predictor.threshold
     fake = _mock_batch_predict_factory(app_module, "kitchen", threshold + epsilon)
     monkeypatch.setattr("inference.tta.single_predict_batch", fake)
 
@@ -211,18 +214,18 @@ def test_classes_includes_home_labels(client, app_module):
     resp = client.get("/classes")
     assert resp.status_code == 200
     body = resp.get_json()
-    assert body["home_labels"] == app_module.HOME_CLASS_LABELS
+    assert body["home_labels"] == HOME_CLASS_LABELS
     assert set(body["home_labels"]).issubset(set(body["classes"]))
 
 
 # ── M2: optional margin rule through the real endpoint ──────────
 
 def _near_tie_predict(app_module):
-    top, second = app_module.classes.index("kitchen"), app_module.classes.index("bedroom")
+    top, second = app_module.predictor.classes.index("kitchen"), app_module.predictor.classes.index("bedroom")
 
     def _fake(model, pil_images, device, scaler=None):
         import torch
-        probs = np.full((len(pil_images), len(app_module.classes)), 1e-6, dtype=np.float32)
+        probs = np.full((len(pil_images), len(app_module.predictor.classes)), 1e-6, dtype=np.float32)
         probs[:, top], probs[:, second] = 0.55, 0.44    # confident enough, margin 0.11
         return torch.from_numpy(probs)
     return _fake
@@ -253,7 +256,7 @@ def test_margin_rule_routes_a_near_tie_when_enabled(client, app_module, monkeypa
 def test_malformed_review_setting_fails_loudly(app_module, monkeypatch):
     monkeypatch.setenv("REVIEW_ENTROPY_MAX", "abc")
     with pytest.raises(ValueError):
-        app_module.routing_policy()
+        app_module.predictor.policy()
 
 
 def test_confident_non_home_prediction_is_out_of_scope(client, app_module, monkeypatch):
@@ -267,12 +270,12 @@ def test_confident_non_home_prediction_is_out_of_scope(client, app_module, monke
 
 def test_batch_runs_a_single_forward_pass_and_keeps_upload_order(client, app_module, monkeypatch):
     calls = []
-    order = [app_module.classes.index(c) for c in ("kitchen", "casino", "bedroom")]
+    order = [app_module.predictor.classes.index(c) for c in ("kitchen", "casino", "bedroom")]
 
     def _fake(model, pil_images, device, scaler=None):
         import torch
         calls.append(len(pil_images))
-        probs = np.full((len(pil_images), len(app_module.classes)), 1e-6, dtype=np.float32)
+        probs = np.full((len(pil_images), len(app_module.predictor.classes)), 1e-6, dtype=np.float32)
         for i in range(len(pil_images)):
             probs[i, order[i]] = 0.9                      # distinct class per position
         return torch.from_numpy(probs)
@@ -309,7 +312,7 @@ def test_batch_uses_tta_by_default_and_single_crop_when_disabled(client, app_mod
         def _fake(model, pil_images, device, scaler=None):
             import torch
             used.append(tag)
-            return torch.full((len(pil_images), len(app_module.classes)), 1.0 / len(app_module.classes))
+            return torch.full((len(pil_images), len(app_module.predictor.classes)), 1.0 / len(app_module.predictor.classes))
         return _fake
 
     monkeypatch.setattr("inference.tta.tta_predict_batch", _recorder("tta"))
@@ -331,7 +334,7 @@ def test_every_error_is_json(client):
 
 
 def test_rate_limit_answer_is_json_with_a_wait_time(client, app_module):
-    app_module.limiter.reset()
+    limiter.reset()
     try:
         codes = [client.post("/predict").status_code for _ in range(30)]
         assert set(codes) == {400}                 # no file sent, so the model never runs
@@ -341,7 +344,7 @@ def test_rate_limit_answer_is_json_with_a_wait_time(client, app_module):
         # 61: the limits library rounds the end of the one-minute window up a second.
         assert 1 <= body["retry_after"] <= 61 and str(body["retry_after"]) in body["error"]
     finally:
-        app_module.limiter.reset()                 # leave the other tests their quota
+        limiter.reset()                 # leave the other tests their quota
 
 
 def test_other_sites_get_no_cors_headers_by_default(client):
@@ -353,9 +356,9 @@ def test_other_sites_get_no_cors_headers_by_default(client):
                                              ("kitchen", 0.2, "low_confidence")])
 def test_both_endpoints_give_the_same_answer(client, app_module, monkeypatch, cls, conf, reason):
     import torch
-    n = len(app_module.classes)
+    n = len(app_module.predictor.classes)
     probs = torch.full((n,), (1 - conf) / (n - 1))
-    probs[app_module.classes.index(cls)] = conf
+    probs[app_module.predictor.classes.index(cls)] = conf
     monkeypatch.setattr("inference.tta.single_predict", lambda *a, **k: probs)
     monkeypatch.setattr("inference.tta.single_predict_batch", lambda m, ims, *a, **k: probs.repeat(len(ims), 1))
     one = client.post("/predict?tta=0", data={"image": (io.BytesIO(_image_bytes()), "x.jpg")},
@@ -366,3 +369,24 @@ def test_both_endpoints_give_the_same_answer(client, app_module, monkeypatch, cl
     assert {k: one[k] for k in row} == row
     assert one["prediction"] == cls and one["review_reason"] == reason
     assert "classes" not in one
+
+
+# ── BK7: the application factory ────────────────────────────────
+
+@pytest.mark.parametrize("name,value", [("REVIEW_MARGIN_MIN", "abc"), ("TRUSTED_PROXIES", "many")])
+def test_a_malformed_setting_stops_startup(app_module, monkeypatch, name, value):
+    monkeypatch.setenv(name, value)
+    with pytest.raises(ValueError):
+        create_app(app_module.predictor)
+
+
+def test_without_a_model_the_server_answers_503(app_module):
+    import copy
+    empty = copy.copy(app_module.predictor)
+    empty.model = None
+    with create_app(empty).test_client() as c:
+        assert c.get("/health").get_json()["baseline_loaded"] is False
+        for path, field in (("/predict", "image"), ("/predict_batch", "images")):
+            resp = c.post(path, data={field: (io.BytesIO(_image_bytes()), "x.jpg")},
+                          content_type="multipart/form-data")
+            assert resp.status_code == 503 and "error" in resp.get_json()

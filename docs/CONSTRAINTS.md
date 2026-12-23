@@ -13,7 +13,7 @@ can be found and removed rather than argued with.
 | 3 | Publish anything outward (GitHub release, Hugging Face repo or Space, registry push, tag) without asking first. Phase F needs Pranav's accounts. | Pranav, standing rule |
 | 4 | Loosen a guard test to make a change pass. If an approved change breaks one, the test is the finding: revert the change. | Pranav's operating constitution, R3 |
 | 5 | Tune a threshold on the data it is then scored on. Thresholds come from the validation split; the test set and the field set are for reporting. | R6; used for M2 (see DECISIONS D5) |
-| 6 | Return a traceback to a client. Log it server-side against an `error_id`. | Audit N14, `app.py` |
+| 6 | Return a traceback to a client. Log it server-side against an `error_id`. | Audit N14, `serving/web.py` |
 | 7 | Re-enable the HOG-SVM arm or serve the fusion arm. Fusion is a documented negative result (-1.2 pts vs CNN-only). | README, [RESEARCH.md](RESEARCH.md) |
 
 ## Always
@@ -21,10 +21,10 @@ can be found and removed rather than argued with.
 | # | Rule | Source |
 |---|---|---|
 | 8 | `git fetch` before trusting the local checkout; `git pull --ff-only` only on a clean tree. | Pranav, standing rule |
-| 9 | Change which rooms count as "home" in `serving/scope.py` only. The frontend reads it from `GET /classes`; never copy the list. | `app.py` comment (F2), this repo |
+| 9 | Change which rooms count as "home" in `serving/scope.py` only. The frontend reads it from `GET /classes`; never copy the list. | `serving/web.py` comment (F2), this repo |
 | 10 | Pin torch as `+cpu` builds and install with `--extra-index-url`, not `--index-url`. | DECISIONS D2 |
 | 11 | Check `requirements-*.txt` before importing a new package in shipped code, and diff the resolved package set after changing dependencies. | Pranav's constitution, R3 |
-| 12 | Self-host app (`frontend/index.html`): one file, no build step, no external scripts, styles, fonts or images (the CSP allows none). Static site (`site/`): many files are fine, still no build step and nothing loaded from another host except the hash-checked model files. | `app.py` CSP comment, README; DECISIONS D16 |
+| 12 | Self-host app (`frontend/index.html`): one file, no build step, no external scripts, styles, fonts or images (the CSP allows none). Static site (`site/`): many files are fine, still no build step and nothing loaded from another host except the hash-checked model files. | `serving/web.py` CSP comment, README; DECISIONS D16 |
 | 13 | Read the count, not just the exit code: a green run that collected zero tests proved nothing. | Constitution, R3 |
 | 14 | Run `git status --short` after every commit and delete stray zero-byte files before staging (explicit paths only). | Constitution, section 5 |
 
