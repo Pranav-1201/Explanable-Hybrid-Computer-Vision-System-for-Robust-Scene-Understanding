@@ -1,4 +1,4 @@
-# training/train_embedding_svm.py
+# research/training/train_embedding_svm.py
 """
 Architecture A: CNN Embedding (2048-d) → PCA(512) → LinearSVC
 This is the drop-in replacement for the broken HOG→SVM pipeline.
@@ -17,7 +17,7 @@ def load_embeddings(split):
     path = f'data/cnn_embeddings_{split}.npz'
     if not os.path.exists(path):
         raise FileNotFoundError(
-            f"{path} not found. Run: python preprocessing/extract_cnn_embeddings.py"
+            f"{path} not found. Run: python research/preprocessing/extract_cnn_embeddings.py"
         )
     data = np.load(path)
     return data['embeddings'], data['labels']

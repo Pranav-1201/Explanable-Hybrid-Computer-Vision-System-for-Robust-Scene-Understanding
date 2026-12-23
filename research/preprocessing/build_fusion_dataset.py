@@ -1,4 +1,4 @@
-# preprocessing/build_fusion_dataset.py
+# research/preprocessing/build_fusion_dataset.py
 """
 Merge CNN embeddings and PCA-HOG features into a single dataset file.
 Requires: data/cnn_embeddings_{train,test}.npz

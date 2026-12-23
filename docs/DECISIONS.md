@@ -4,7 +4,7 @@ Why, not just what. One entry per decision that changed the code, newest last.
 Every entry names its evidence (a commit or a measurement).
 
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and notes.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D24**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D25**.
 
 ---
 
@@ -171,3 +171,7 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D24**.
 - **Why:** one 560-line file mixed model loading, settings and routes through module globals, so nothing could be tested without the real model. The API does not change.
 - **Changed on the way:** every setting is read at startup, so a malformed one stops the server. The lock is taken once for the prediction and once for Grad-CAM instead of once for both.
 - D23 is the torch upgrade, which sits on its own branch.
+
+### D25 - Research code sits under `research/` (DC5)
+- **Decision:** `training`, `preprocessing`, `classical_features`, `experiments`, `explainability` and `demo` moved into one folder with a README. Imports are `research.<folder>`; scripts still run from the repository root.
+- **Kept in place:** `models/`, `data/`, `calibration/`, `inference/`, `utils/` (the server imports them) and `evaluation/` (the active checks). Older decisions and traces keep the old paths.

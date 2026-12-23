@@ -1,4 +1,4 @@
-# explainability/gradcam_explain.py
+# research/explainability/gradcam_explain.py
 # ============================================================
 # Grad-CAM Explainability (Baseline CNN Only)
 # ------------------------------------------------------------
@@ -13,7 +13,7 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 import cv2
 import torch
@@ -50,7 +50,7 @@ os.makedirs("results", exist_ok=True)
 # LOAD BASELINE MODEL
 # ------------------------------------------------------------
 # baseline.pth is the ResNet-18 from train_baseline.build_model (audit N3).
-from training.train_baseline import build_model
+from research.training.train_baseline import build_model
 from utils.checkpoint import load_checkpoint
 model = build_model(num_classes)
 model = load_checkpoint("models/baseline.pth", model, device=device)
