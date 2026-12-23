@@ -24,7 +24,7 @@ import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 
 from calibration.temperature_scaling import TemperatureScaler  # noqa: E402
-from inference.tta import tta_predict  # noqa: E402
+from inference.tta import single_predict, tta_predict  # noqa: E402
 from data.dataset_loader import MITIndoorDataset  # noqa: E402
 from models.cnn_baseline import CNNBaseline  # noqa: E402
 import serving.uploads  # noqa: E402,F401  (registers the HEIC/AVIF opener)
@@ -46,11 +46,12 @@ def load_served_model(weights=None):
     return model, scaler, classes
 
 
-def probs_for(model, scaler, paths):
+def probs_for(model, scaler, paths, tta=True):
+    predict = tta_predict if tta else single_predict
     out = []
     for i, p in enumerate(paths):
         with Image.open(p) as im:
-            out.append(tta_predict(model, im.convert("RGB"), DEVICE, scaler=scaler).numpy())
+            out.append(predict(model, im.convert("RGB"), DEVICE, scaler=scaler).numpy())
         if (i + 1) % 200 == 0:
             print(f"  {i + 1}/{len(paths)}", flush=True)
     return np.stack(out)

@@ -140,15 +140,15 @@ class Predictor:
                      for i in np.argsort(probs)[::-1][:5]],
         }
 
-    # Test-time augmentation is the served default: +0.67 points top-1 on the test
-    # set (83.21 to 83.88) for 7 forward passes instead of 1.
-    def probabilities(self, image, tta: bool = True):
+    # Averaging several views (tta) is opt-in: +0.67 points on 1,340 test photos is inside
+    # the noise, and it takes about four times as long (ML6, DECISIONS D26).
+    def probabilities(self, image, tta: bool = False):
         from inference import tta as views
         run = views.tta_predict if tta else views.single_predict
         with self._lock:
             return run(self.model, image, self.device, scaler=self.scaler).numpy()
 
-    def probabilities_batch(self, images, tta: bool = True):
+    def probabilities_batch(self, images, tta: bool = False):
         """One batched forward pass over every image (M10)."""
         from inference import tta as views
         run = views.tta_predict_batch if tta else views.single_predict_batch
