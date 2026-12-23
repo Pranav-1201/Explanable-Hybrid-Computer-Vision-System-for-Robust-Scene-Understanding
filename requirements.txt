@@ -9,7 +9,7 @@
 # On a CPU-only machine, drop the +cu121 suffixes (or install the CPU wheels)
 # and expect training to be very slow (see utils/require_venv.py).
 
-anyio==4.14.1
+anyio==4.14.2
 blinker==1.9.0
 certifi==2026.10.18
 click==8.4.2
