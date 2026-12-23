@@ -1,0 +1,124 @@
+// Drives the real page in Chrome under the real security headers.
+//   MODEL_DIR=<folder> node e2e.mjs      (without MODEL_DIR the model is downloaded)
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { open, photos } from "./browser.mjs";
+
+const { page, context, errors, requests, url, close } = await open();
+const $ = (s) => page.locator(s);
+const idle = () => page.waitForFunction(() => document.querySelector("#progress").hidden && document.documentElement.dataset.ready, null, { timeout: 300000 });
+const text = async (s) => (await $(s).textContent()).trim();
+let passed = 0;
+async function step(name, run) {
+  const t = Date.now();
+  try { await run(); passed++; console.log(`PASS ${name} (${((Date.now() - t) / 1000).toFixed(1)} s)`); }
+  catch (e) { console.log(`FAIL ${name}\n     ${String(e.message ?? e).split("\n").slice(0, 6).join("\n     ")}`); process.exitCode = 1;
+    console.log("     page says:", await page.evaluate(() => [document.querySelector("#problem").textContent, document.querySelector("#progress-text").textContent, ...[...document.querySelectorAll(".card")].map((c) => c.dataset.state)]).catch(String), errors.slice(-4));
+    throw e; }
+}
+
+try {
+  const files = photos(5);
+  const dir = path.dirname(files[0]), broken = path.join(dir, "broken.png"), note = path.join(dir, "note.txt");
+  fs.writeFileSync(broken, "this is not a picture"); fs.writeFileSync(note, "hello");
+
+  await step("page loads isolated, with every label set", async () => {
+    await page.goto(url("/app")); await idle();
+    assert.equal(await page.evaluate(() => crossOriginIsolated), true);
+    assert.equal(await $("#set option").count(), 5);
+  });
+  await step("photos are sorted while the page stays responsive", async () => {
+    await page.evaluate(() => { window.gap = 0; let last = performance.now(); (function f(t) { window.gap = Math.max(window.gap, t - last); last = t; requestAnimationFrame(f); })(last); });
+    await $("#files").setInputFiles([...files.slice(0, 4), broken, note]);
+    await $("#progress").waitFor({ state: "visible" }); await idle();
+    assert.equal(await text("#n-all"), "5");
+    assert.match(await text("#problem"), /1 file is not a photo/);
+    assert.match(await text('.card[data-state="error"] .c-state'), /cannot open this file/);
+    assert.equal(await $('.card[data-state="review"], .card[data-state="sure"]').count(), 4);
+    const gap = await page.evaluate(() => window.gap);
+    console.log(`     longest pause on the page: ${Math.round(gap)} ms`);
+    assert.ok(gap < 1000, `the page froze for ${gap} ms`);
+    assert.equal(requests.filter((u) => u.includes("text_model")).length, 0, "a built-in set must not download the text model");
+  });
+  await step("thumbnails are small copies, not the originals (X28)", async () => {
+    assert.equal(await $(".card img").first().evaluate(async (i) => { await i.decode(); return i.naturalWidth; }), 480);
+  });
+  await step("a correction keeps focus, resolves review and can be undone (X3, X4, X5)", async () => {
+    const select = $(".card").nth(1).locator("select");
+    await select.focus(); await select.selectOption("Kitchen");
+    assert.equal(await page.evaluate(() => document.activeElement.tagName), "SELECT");
+    assert.equal(await $(".card").nth(1).getAttribute("data-state"), "checked");
+    await $("#undo").click();
+    assert.notEqual(await $(".card").nth(1).getAttribute("data-state"), "checked");
+    await select.focus(); await select.selectOption("Kitchen");
+  });
+  await step("keyboard: next, accept, undo", async () => {
+    await $(".card .open").first().focus();
+    await page.keyboard.press("j"); await page.keyboard.press("j");
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll(".card")].indexOf(document.activeElement.closest(".card"))), 2);
+    await page.keyboard.press("a");
+    assert.equal(await $(".card").nth(2).getAttribute("data-state"), "checked");
+    assert.equal(await page.evaluate(() => [...document.querySelectorAll(".card")].indexOf(document.activeElement.closest(".card"))), 3);
+  });
+  await step("detail view: next, change label, close returns focus (X27)", async () => {
+    await $(".card .open").first().click();
+    await $("#d-next").click();
+    assert.equal(await text("#d-name"), "photo 2.png");
+    assert.equal(await $("#d-label").inputValue(), "Kitchen");
+    await $("#d-label").selectOption("Library"); await page.keyboard.press("Escape");
+    assert.equal(await $(".card").nth(1).locator("select").inputValue(), "Library");
+    assert.equal(await page.evaluate(() => document.activeElement.className), "open");
+  });
+  await step("CSV lists every photo", async () => {
+    const [d] = await Promise.all([page.waitForEvent("download"), $("#csv").click()]);
+    const lines = fs.readFileSync(await d.path(), "utf8").trim().split("\r\n");
+    assert.equal(lines.length, 6); assert.match(lines[2], /^photo 2\.png,Library,.*checked/);
+  });
+  await step("a reload keeps photos and corrections (X6)", async () => {
+    await page.reload(); await idle();
+    assert.equal(await text("#n-all"), "5");
+    assert.equal(await $(".card").nth(1).locator("select").inputValue(), "Library");
+    assert.equal(await $(".card").nth(1).getAttribute("data-state"), "checked");
+  });
+  await step("offline: the page opens and sorts a new photo", async () => {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await context.setOffline(true);
+    await page.reload(); await idle();
+    await $("#files").setInputFiles(files[4]);
+    await page.waitForFunction(() => document.querySelectorAll('.card[data-state="review"], .card[data-state="sure"], .card[data-state="checked"]').length === 5, null, { timeout: 25000 });
+    await context.setOffline(false);
+  });
+  await step("custom labels re-sort without running the photos again", async () => {
+    await $("#set").selectOption("custom");
+    await $("#custom-text").fill("only one"); await $("#use-custom").click();
+    assert.match(await text("#custom-problems"), /at least two/);
+    await $("#custom-text").fill("Noise\nPattern: a colourful abstract pattern\nBeach");
+    const before = requests.length;
+    await $("#use-custom").click();
+    await page.waitForFunction(() => document.querySelector("#set-note").textContent.startsWith("3 labels"), null, { timeout: 300000 });
+    assert.ok(requests.slice(before).some((u) => u.includes("text_model")));
+    assert.ok(!requests.slice(before).some((u) => u.includes("vision_model")));
+    const labels = await $(".card select:visible").evaluateAll((s) => s.map((x) => x.value));
+    assert.ok(labels.length === 5 && labels.every((l) => ["Noise", "Pattern", "Beach"].includes(l)), String(labels));
+    await page.reload(); await idle();
+    assert.match(await text("#set-note"), /^3 labels/);
+  });
+  await step("start over asks first, then clears (X6)", async () => {
+    await $("#clear").click(); await page.getByRole("button", { name: "Keep the batch" }).click();
+    assert.equal(await text("#n-all"), "6");
+    await $("#clear").click(); await page.getByRole("button", { name: "Clear everything" }).click();
+    await $("#work").waitFor({ state: "hidden" });
+    await page.reload(); await idle();
+    assert.equal(await $("#work").isHidden(), true);
+  });
+  await step("no console errors and no outside requests", async () => {
+    const outside = requests.filter((u) => !/^(http:\/\/localhost:|blob:)/.test(u) && !/^https:\/\/(huggingface\.co|[\w.-]+\.hf\.co)\//.test(u));
+    assert.deepEqual(outside, []);
+    assert.deepEqual(errors, []);
+  });
+} catch { /* already printed */ } finally {
+  await close();
+  console.log(`${passed} of 12 steps passed`);
+  if (passed !== 12) process.exitCode ||= 1;
+}

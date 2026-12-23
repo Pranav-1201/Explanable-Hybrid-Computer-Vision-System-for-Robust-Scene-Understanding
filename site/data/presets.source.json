@@ -1,0 +1,467 @@
+{
+ "sets": [
+  {
+   "id": "rooms",
+   "name": "Rooms and interiors",
+   "interior": true,
+   "note": "67 room types. Tested on 68 labelled photos.",
+   "labels": [
+    {
+     "name": "Airport terminal",
+     "phrase": "airport terminal",
+     "mit": "airport_inside"
+    },
+    {
+     "name": "Art studio",
+     "phrase": "art studio",
+     "mit": "artstudio"
+    },
+    {
+     "name": "Auditorium",
+     "phrase": "auditorium",
+     "mit": "auditorium"
+    },
+    {
+     "name": "Bakery",
+     "phrase": "bakery",
+     "mit": "bakery"
+    },
+    {
+     "name": "Bar",
+     "phrase": "bar",
+     "mit": "bar"
+    },
+    {
+     "name": "Bathroom",
+     "phrase": "bathroom",
+     "mit": "bathroom"
+    },
+    {
+     "name": "Bedroom",
+     "phrase": "bedroom",
+     "mit": "bedroom"
+    },
+    {
+     "name": "Bookstore",
+     "phrase": "bookstore",
+     "mit": "bookstore"
+    },
+    {
+     "name": "Bowling alley",
+     "phrase": "bowling alley",
+     "mit": "bowling"
+    },
+    {
+     "name": "Buffet",
+     "phrase": "buffet",
+     "mit": "buffet"
+    },
+    {
+     "name": "Casino",
+     "phrase": "casino",
+     "mit": "casino"
+    },
+    {
+     "name": "Children's room",
+     "phrase": "children's room",
+     "mit": "children_room"
+    },
+    {
+     "name": "Church interior",
+     "phrase": "church interior",
+     "mit": "church_inside"
+    },
+    {
+     "name": "Classroom",
+     "phrase": "classroom",
+     "mit": "classroom"
+    },
+    {
+     "name": "Cloister",
+     "phrase": "cloister",
+     "mit": "cloister"
+    },
+    {
+     "name": "Closet",
+     "phrase": "closet",
+     "mit": "closet"
+    },
+    {
+     "name": "Clothing store",
+     "phrase": "clothing store",
+     "mit": "clothingstore"
+    },
+    {
+     "name": "Computer room",
+     "phrase": "computer room",
+     "mit": "computerroom"
+    },
+    {
+     "name": "Concert hall",
+     "phrase": "concert hall",
+     "mit": "concert_hall"
+    },
+    {
+     "name": "Corridor",
+     "phrase": "corridor",
+     "mit": "corridor"
+    },
+    {
+     "name": "Deli",
+     "phrase": "deli",
+     "mit": "deli"
+    },
+    {
+     "name": "Dental office",
+     "phrase": "dental office",
+     "mit": "dentaloffice"
+    },
+    {
+     "name": "Dining room",
+     "phrase": "dining room",
+     "mit": "dining_room"
+    },
+    {
+     "name": "Elevator",
+     "phrase": "elevator",
+     "mit": "elevator"
+    },
+    {
+     "name": "Fast food restaurant",
+     "phrase": "fast food restaurant",
+     "mit": "fastfood_restaurant"
+    },
+    {
+     "name": "Florist shop",
+     "phrase": "florist shop",
+     "mit": "florist"
+    },
+    {
+     "name": "Game room",
+     "phrase": "game room",
+     "mit": "gameroom"
+    },
+    {
+     "name": "Garage",
+     "phrase": "garage",
+     "mit": "garage"
+    },
+    {
+     "name": "Greenhouse",
+     "phrase": "greenhouse",
+     "mit": "greenhouse"
+    },
+    {
+     "name": "Grocery store",
+     "phrase": "grocery store",
+     "mit": "grocerystore"
+    },
+    {
+     "name": "Gym",
+     "phrase": "gym",
+     "mit": "gym"
+    },
+    {
+     "name": "Hair salon",
+     "phrase": "hair salon",
+     "mit": "hairsalon"
+    },
+    {
+     "name": "Hospital room",
+     "phrase": "hospital room",
+     "mit": "hospitalroom"
+    },
+    {
+     "name": "Bus interior",
+     "phrase": "bus interior",
+     "mit": "inside_bus"
+    },
+    {
+     "name": "Subway car interior",
+     "phrase": "subway car interior",
+     "mit": "inside_subway"
+    },
+    {
+     "name": "Jewellery shop",
+     "phrase": "jewellery shop",
+     "mit": "jewelleryshop"
+    },
+    {
+     "name": "Kindergarten classroom",
+     "phrase": "kindergarten classroom",
+     "mit": "kindergarden"
+    },
+    {
+     "name": "Kitchen",
+     "phrase": "kitchen",
+     "mit": "kitchen"
+    },
+    {
+     "name": "Laboratory",
+     "phrase": "laboratory",
+     "mit": "laboratorywet"
+    },
+    {
+     "name": "Laundromat",
+     "phrase": "laundromat",
+     "mit": "laundromat"
+    },
+    {
+     "name": "Library",
+     "phrase": "library",
+     "mit": "library"
+    },
+    {
+     "name": "Living room",
+     "phrase": "living room",
+     "mit": "livingroom"
+    },
+    {
+     "name": "Lobby",
+     "phrase": "lobby",
+     "mit": "lobby"
+    },
+    {
+     "name": "Locker room",
+     "phrase": "locker room",
+     "mit": "locker_room"
+    },
+    {
+     "name": "Shopping mall",
+     "phrase": "shopping mall",
+     "mit": "mall"
+    },
+    {
+     "name": "Meeting room",
+     "phrase": "meeting room",
+     "mit": "meeting_room"
+    },
+    {
+     "name": "Movie theater",
+     "phrase": "movie theater",
+     "mit": "movietheater"
+    },
+    {
+     "name": "Museum",
+     "phrase": "museum",
+     "mit": "museum"
+    },
+    {
+     "name": "Baby nursery",
+     "phrase": "baby nursery",
+     "mit": "nursery"
+    },
+    {
+     "name": "Office",
+     "phrase": "office",
+     "mit": "office"
+    },
+    {
+     "name": "Operating room",
+     "phrase": "operating room",
+     "mit": "operating_room"
+    },
+    {
+     "name": "Pantry",
+     "phrase": "pantry",
+     "mit": "pantry"
+    },
+    {
+     "name": "Indoor swimming pool",
+     "phrase": "indoor swimming pool",
+     "mit": "poolinside"
+    },
+    {
+     "name": "Prison cell",
+     "phrase": "prison cell",
+     "mit": "prisoncell"
+    },
+    {
+     "name": "Restaurant",
+     "phrase": "restaurant",
+     "mit": "restaurant"
+    },
+    {
+     "name": "Restaurant kitchen",
+     "phrase": "restaurant kitchen",
+     "mit": "restaurant_kitchen"
+    },
+    {
+     "name": "Shoe shop",
+     "phrase": "shoe shop",
+     "mit": "shoeshop"
+    },
+    {
+     "name": "Staircase",
+     "phrase": "staircase",
+     "mit": "stairscase"
+    },
+    {
+     "name": "Music studio",
+     "phrase": "music studio",
+     "mit": "studiomusic"
+    },
+    {
+     "name": "Subway station",
+     "phrase": "subway station",
+     "mit": "subway"
+    },
+    {
+     "name": "Toy store",
+     "phrase": "toy store",
+     "mit": "toystore"
+    },
+    {
+     "name": "Train station",
+     "phrase": "train station",
+     "mit": "trainstation"
+    },
+    {
+     "name": "TV studio",
+     "phrase": "tv studio",
+     "mit": "tv_studio"
+    },
+    {
+     "name": "Video store",
+     "phrase": "video store",
+     "mit": "videostore"
+    },
+    {
+     "name": "Waiting room",
+     "phrase": "waiting room",
+     "mit": "waitingroom"
+    },
+    {
+     "name": "Warehouse",
+     "phrase": "warehouse",
+     "mit": "warehouse"
+    },
+    {
+     "name": "Wine cellar",
+     "phrase": "wine cellar",
+     "mit": "winecellar"
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "name": "Products",
+   "note": "Not tested on labelled photos yet.",
+   "labels": [
+    {
+     "name": "Clothing"
+    },
+    {
+     "name": "Shoes"
+    },
+    {
+     "name": "Bags"
+    },
+    {
+     "name": "Jewellery"
+    },
+    {
+     "name": "Electronics"
+    },
+    {
+     "name": "Furniture"
+    },
+    {
+     "name": "Kitchenware"
+    },
+    {
+     "name": "Toys"
+    },
+    {
+     "name": "Books"
+    },
+    {
+     "name": "Cosmetics"
+    },
+    {
+     "name": "Food and drink"
+    },
+    {
+     "name": "Tools"
+    },
+    {
+     "name": "Sports equipment"
+    }
+   ]
+  },
+  {
+   "id": "documents",
+   "name": "Documents and receipts",
+   "note": "Not tested on labelled photos yet.",
+   "labels": [
+    {
+     "name": "Receipt",
+     "description": "a photo of a paper shop receipt"
+    },
+    {
+     "name": "Invoice",
+     "description": "a scan of an invoice with a table of prices"
+    },
+    {
+     "name": "Letter",
+     "description": "a scan of a typed letter"
+    },
+    {
+     "name": "Form",
+     "description": "a scan of a form with boxes to fill in"
+    },
+    {
+     "name": "ID card",
+     "description": "a photo of an identity card"
+    },
+    {
+     "name": "Handwritten note",
+     "description": "a photo of handwritten notes on paper"
+    },
+    {
+     "name": "Business card",
+     "description": "a photo of a business card"
+    },
+    {
+     "name": "Book page",
+     "description": "a photo of a page of a printed book"
+    },
+    {
+     "name": "Screenshot",
+     "description": "a screenshot of a phone or computer screen"
+    },
+    {
+     "name": "Not a document",
+     "description": "a photo of a person place or object"
+    }
+   ]
+  },
+  {
+   "id": "keep",
+   "name": "Keep or discard",
+   "note": "Not tested on labelled photos yet.",
+   "labels": [
+    {
+     "name": "Good photo",
+     "description": "a sharp well lit photo"
+    },
+    {
+     "name": "Blurry",
+     "description": "a blurry out of focus photo"
+    },
+    {
+     "name": "Too dark",
+     "description": "a very dark underexposed photo"
+    },
+    {
+     "name": "Screenshot",
+     "description": "a screenshot of a phone or computer screen"
+    },
+    {
+     "name": "Accidental",
+     "description": "an accidental photo of the floor or a finger over the lens"
+    }
+   ]
+  }
+ ]
+}

@@ -8,7 +8,7 @@ and session made it, because behaviour differs between model versions and
 Entries D1 to D6 were reconstructed on 2026-09-29 from commit messages and the
 Phase A to D memory notes; the earlier sessions did not record which model
 reasoned through them, so that field says "not recorded" rather than guessing.
-Do not renumber; add the next `D<n>` at the bottom. Last used id: **D15**.
+Do not renumber; add the next `D<n>` at the bottom. Last used id: **D17**.
 
 ---
 
@@ -121,4 +121,19 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D15**.
 - **Guard:** prompts and models were compared on the dev set, never on the field photos (CONSTRAINTS #5). Score quantised files one image at a time: dynamic quantisation takes its scales from the whole batch.
 - **Cost:** 213 MB of model files plus the 14.8 MB CPU-only runtime, 0.3 to 0.5 s per photo and 0.4 to 0.9 s per label (2 threads, no GPU, loaded laptop), peak Chrome memory 943 MB (870 to 884 MB with only the image model loaded, so skipping the text model barely lowers it). Use `ort.wasm.min.mjs`: the full build (29.5 MB) gave the same answers and peaked at 1,225 MB. `disable_prepacking` did not help. Preset label vectors can be precomputed, so a preset-only first visit downloads about 114 MB instead of 228 MB, runtime included.
 - **Would change this:** a phone that crashes or is too slow, or poor accuracy on labels other than the 67 room types, which was not measured.
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D16 - The product is a static site in `site/`; the Flask app stays as the self-host track
+- **Decision:** `site/` holds plain HTML, CSS and ES modules with no build step. This lifts CONSTRAINTS #12 for that folder only. Inference runs in one Web Worker, one job at a time, and the image and text models are never loaded together. The CSP allows scripts from the site only, and downloads only from `huggingface.co` and `*.hf.co`.
+- **Why:** Pranav chose the split in the November roadmap (FE1). A server that holds the model needs more memory than free hosts give (roadmap section 12), and photos never leave the device this way.
+- **Supply chain:** two pinned npm packages (`onnxruntime-web` 1.31.1, `@huggingface/tokenizers` 0.2.0) are copied to `site/vendor/` by `site-tools/vendor.mjs`, which refuses a file whose hash changed. Model files are pinned by revision and SHA-256 and checked after download, before use or caching. `site/vendor/` is not committed, so a deploy must run `npm run vendor`.
+- **Guard:** `site-tools/e2e.mjs` runs the page under the real `_headers`, including offline after the first visit. The worker gets the model address from the page, not from its own URL: a service worker answer drops the query string, and the first version failed offline for that reason.
+- **Would change this:** a phone that cannot run the model (the Phase 1 phone test is still open).
+- **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
+
+### D17 - Confidence scale 111 and review threshold 0.82 for the browser model (ML4)
+- **Decision:** softmax over cosine similarity times 111; a photo under 0.82 goes to review. Written by `evaluation/calibrate_zero_shot.py` to `site/js/core/calibration.mjs`. Test-time augmentation is not used in the browser (ML6).
+- **Why:** fitted on 536 MIT training images: the scale by lowest log loss, the threshold as the lowest that keeps 95% precision from there upwards. Reported once on the 1,340 test images: calibration error 0.021, 902 sorted without review at 96.1% precision (95% interval 94.7 to 97.2). Field photos: 62 of 68 sorted, 59 right.
+- **Limit:** fitted on the 67 room labels. For any other label set the percentage is only a guide, and the page says so.
+- **Not fixed:** cloister, nursery2 and subway2 are still sorted with high confidence and wrong.
 - **By:** Claude Opus 5.6 (`claude-opus-5-6`), session 1d1271a8, 2026-12-23.
