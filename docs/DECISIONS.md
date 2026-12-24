@@ -166,11 +166,16 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D28**.
 - **Why:** they describe how the work was organised, not how the software works, and they go stale in public.
 - **Limit:** older commits still show them. Rewriting published history needs a force-push and is a separate choice.
 
+### D23 - torch 2.13.0 and torchvision 0.28.0 (BK6)
+- **Decision:** the container, CI and the full dependency list move together from 2.5.1 / 0.20.1. torchaudio is dropped because nothing imports it. The GPU build is `+cu126`; `sympy` moves to 1.14.0 because the new torch requires it.
+- **Why:** 2.5.1 has published advisories fixed as late as 2.13.0. The served model file was already read with `weights_only=True` and a checked hash.
+- **Guard:** `tests/test_reference_predictions.py` compares all 67 probabilities on the six sample photos with values recorded under 2.5.1. Dependabot #5 changed only one of the pins, so its green checks tested the old version.
+- **Not run:** `field_eval.py --check` on the new version. Windows Application Control blocks the new torch files on the development laptop, and it was not bypassed. The laptop's own environment stays on 2.5.1.
+
 ### D24 - The server is a model class plus an application factory (BK7)
 - **Decision:** `serving/predictor.py` owns the model, its lock and the answer; `serving/web.py` has `create_app(predictor)` with three blueprints. `app.py` only joins them, so `serve.py` and `python app.py` work as before.
 - **Why:** one 560-line file mixed model loading, settings and routes through module globals, so nothing could be tested without the real model. The API does not change.
 - **Changed on the way:** every setting is read at startup, so a malformed one stops the server. The lock is taken once for the prediction and once for Grad-CAM instead of once for both.
-- D23 is the torch upgrade, which sits on its own branch.
 
 ### D25 - Research code sits under `research/` (DC5)
 - **Decision:** `training`, `preprocessing`, `classical_features`, `experiments`, `explainability` and `demo` moved into one folder with a README. Imports are `research.<folder>`; scripts still run from the repository root.

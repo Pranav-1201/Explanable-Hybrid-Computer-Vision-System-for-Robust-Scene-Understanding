@@ -19,7 +19,7 @@ jobs:
 
       - name: Install CPU torch + serving + test dependencies
         run: |
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.5.1+cpu torchvision==0.20.1+cpu
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch==2.13.0+cpu torchvision==0.28.0+cpu
           pip install -r requirements-test.txt
 
       - name: Lint the whole tree (rules in ruff.toml)

@@ -60,6 +60,6 @@ def require_project_venv(require_cuda: bool = False) -> None:
         else:
             raise RuntimeError(
                 "CUDA required but not available on this interpreter.\n"
-                "Expected the CUDA-enabled venv (torch==2.5.1+cu121).\n"
+                "Expected the CUDA-enabled venv (torch==2.13.0+cu126).\n"
                 "Set ALLOW_CPU=1 to train on CPU anyway (very slow)."
             )
