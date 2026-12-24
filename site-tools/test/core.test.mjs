@@ -64,6 +64,16 @@ test("review queue holds unsure photos, least certain first", () => {
   const c = b.counts();
   assert.deepEqual([c.total, c.waiting, c.error, c.review, c.sorted], [5, 1, 1, 2, 1]);
 });
+test("a set that cannot be trusted sends every photo to review until someone looks", () => {
+  const b = batch(), labels = b.labels;
+  b.setLabels(labels, { reviewAll: true });
+  assert.deepEqual(b.list({ filter: "review" }).map((p) => p.id), ["less", "unsure", "sure"]);
+  assert.equal(b.exportPlan().find((x) => x.id === "sure").folder, "Needs a second look");
+  b.accept(["sure"]);
+  assert.equal(b.needsReview(b.photos.get("sure")), false);
+  b.setLabels(labels);
+  assert.deepEqual(b.list({ filter: "review" }).map((p) => p.id), ["less", "unsure"]);
+});
 test("a confident photo can be corrected, and a correction resolves review (X3, X4)", () => {
   const b = batch();
   b.correct("sure", "B");

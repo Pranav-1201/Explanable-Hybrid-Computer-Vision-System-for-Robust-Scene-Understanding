@@ -9,7 +9,7 @@ Python lacks the dependencies and fails at collection.
 
 | # | Command | Expect |
 |---|---|---|
-| 1 | `venv\Scripts\python.exe -m pytest tests/ -q -p no:cacheprovider` | `N passed`, no failures, no errors. **Read N**: it must not fall from the last recorded count (143 on 2026-12-24). 0 collected means the run proved nothing. |
+| 1 | `venv\Scripts\python.exe -m pytest tests/ -q -p no:cacheprovider` | `N passed`, no failures, no errors. **Read N**: it must not fall from the last recorded count (146 on 2026-12-24). 0 collected means the run proved nothing. |
 | 2 | `venv\Scripts\python.exe -m ruff check .` | `All checks passed!` (CI's exact lint step; rules in `ruff.toml`) |
 | 3 | `git status --short` | only the files you meant to change; delete stray zero-byte files (names taken from `->` in text) |
 
@@ -36,7 +36,7 @@ Run from `site-tools/`. First time: `npm ci --ignore-scripts`, `npm run vendor`,
 | # | Command | Expect |
 |---|---|---|
 | 8 | `npm test` | all pass; read the count. Set `PYTHON` if `python3` is not on the path |
-| 9 | `MODEL_DIR=<folder> node e2e.mjs` | `19 of 19 steps passed` |
+| 9 | `MODEL_DIR=<folder> node e2e.mjs` | `20 of 20 steps passed` |
 | 9b | `node a11y.mjs` | `PASS 11 pages` |
 | 10 | `MODEL_DIR=<folder> node batch200.mjs` | `PASS`, 200 photos sorted, corrected and restored |
 | 11 | `FIELD_ROOT="<photo root>" MODEL_DIR=<folder> node field_gate.mjs` | `PASS (gate 61)`; 65 of 68 on 2026-12-23. Local only: the photos are private |

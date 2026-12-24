@@ -58,6 +58,9 @@ Two attempts to remove confidently-wrong tags both **failed to clear the bar**, 
 
 The 26-photo home subset is too small to support a "90% home-class accuracy" claim in either direction. Project documentation for contributors: [`docs/`](./).
 
+### The browser model on other label sets (ML5, ML7)
+SigLIP was measured in Python on 281 Wikimedia Commons photos: products 120 of 131 right, rooms 57 of 68, documents 52 of 82. An AI assistant made the labels and no person has checked them, so these are first estimates. Documents were confidently wrong 12 times in 48, so all of them go to review (D27). A classifier trained on MIT Indoor image vectors beat SigLIP's own confidence on the MIT test set and lost to it on photos from elsewhere, so it is not used (D28). Figures: `reports/label_sets.json`, `reports/rooms_probe.json`.
+
 ## Data
 
 MIT Indoor Scene Recognition (67 classes). The images and extracted features are

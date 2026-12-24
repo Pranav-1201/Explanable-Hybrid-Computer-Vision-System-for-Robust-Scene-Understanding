@@ -8,13 +8,19 @@ export class Batch {
     this.scale = scale;
     this.threshold = threshold;
     this.labels = [];      // [{ name, vector }]
+    this.reviewAll = false;
     this.photos = new Map();
     this.history = [];
   }
 
-  /** Swap the label set. Image vectors are kept, so nothing is re-run. */
-  setLabels(labels) {
+  /**
+   * Swap the label set. Image vectors are kept, so nothing is re-run. `reviewAll` is for a
+   * set whose confidence was measured and cannot be trusted: no photo counts as sorted
+   * until a person has looked at it.
+   */
+  setLabels(labels, { reviewAll = false } = {}) {
     this.labels = labels;
+    this.reviewAll = reviewAll;
     this.history = [];
     for (const p of this.photos.values()) {
       // A correction survives only if its label still exists.
@@ -68,7 +74,7 @@ export class Batch {
 
   labelOf(p) { return p.status === "done" ? (p.final ?? p.top[0]?.name ?? null) : null; }
   confidenceOf(p) { return p.top[0]?.p ?? 0; }
-  needsReview(p) { return p.status === "done" && !p.reviewed && this.confidenceOf(p) < this.threshold; }
+  needsReview(p) { return p.status === "done" && !p.reviewed && (this.reviewAll || this.confidenceOf(p) < this.threshold); }
 
   list({ filter = "all", label = null } = {}) {
     let out = [...this.photos.values()];

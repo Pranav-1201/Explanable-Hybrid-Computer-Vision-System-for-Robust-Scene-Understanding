@@ -25,6 +25,17 @@
 <tr><th scope="row">1,340 MIT Indoor test photos, in Python</th><td>1,129 (84.3%)</td><td>82.2% to 86.1%</td><td>902</td><td>867 (96.1%)</td></tr>
 </tbody></table></div>
 <p>The 68 photos come from outside the MIT collection. They were not used to write the label descriptions or to set the confidence scale or the cut-off, but they were the pass or fail test for picking this model, so expect the true figure to be a little lower. The MIT photos are public, so the model may have seen some of them in training, which would flatter that row. The confidence scale and the 82% cut-off were fitted on 536 other photos. On the test photos, confidence and accuracy differ by 2.1 points on average.</p>
+<h2>The other label sets</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Results for each label set"><table>
+<caption>281 photos from Wikimedia Commons, measured in Python with the same model files</caption>
+<thead><tr><th scope="col">Label set</th><th scope="col">Right</th><th scope="col">Likely range</th><th scope="col">Over the 82% cut-off</th><th scope="col">Of those, right</th></tr></thead>
+<tbody>
+<tr><th scope="row">Products, 13 labels</th><td>120 of 131 (91.6%)</td><td>85.6% to 95.2%</td><td>109</td><td>108</td></tr>
+<tr><th scope="row">Rooms, 67 labels</th><td>57 of 68 (83.8%)</td><td>73.3% to 90.7%</td><td>41</td><td>40</td></tr>
+<tr><th scope="row">Documents, 10 labels</th><td>52 of 82 (63.4%)</td><td>52.6% to 73.0%</td><td>48</td><td>36</td></tr>
+</tbody></table></div>
+<p>An AI assistant labelled these by looking at each photo before the sorting model saw it, and left out photos that fit no label or more than one. No person has checked those labels yet, so treat the figures as a first estimate. Many of the documents are old scans, which are harder than a photo of a new bill. Invoices were called receipts six times out of seven, and screenshots were often called forms.</p>
+<p>For documents, being confident did not mean being right, so the page sets every document aside for you to check. New wording for those labels looked better on half of the photos but was no more accurate on the other half, so it was not used.</p>
 <h2>What it still gets wrong</h2>
 <p>A cloister was labelled a bathroom, a nursery a greenhouse, and a subway station the inside of a subway car. It was confident all three times, so none was set aside for review. That is why the page lets you change any label and offers a random check.</p>
 <h2>What did not work</h2>
@@ -37,14 +48,14 @@
 <tr><th scope="row">Send close calls to review by margin or entropy</th><td>About one point of precision for one point of recall, inside the noise</td></tr>
 <tr><th scope="row">A CLIP model trained on LAION, made smaller</th><td>64 of 68 real photos at full size, 56 after shrinking it for download</td></tr>
 </tbody></table></div>
-<h2>A second opinion that does work</h2>
-<p>Asking a second model, trained only on rooms, to agree would cut confident mistakes on the test photos from 35 to 13, and would sort 813 photos instead of 902. It is not in the page yet, because it would add another download.</p>
+<h2>A second opinion that did not carry over</h2>
+<p>A small extra model trained on the MIT room photos looked like a clear win on the 1,340 MIT test photos: 1,081 sorted instead of 902, with 29 mistakes instead of 35. On photos from elsewhere it was worse. It got 61 of the 68 real photos right instead of 64 (both measured in Python), and on the 68 Commons rooms it made 3 confident mistakes instead of 1. The MIT photos are also shared for research only, so it is not in the page.</p>
 <h2>Model card</h2>
 <dl>
 <dt>Model</dt><dd>SigLIP base, patch 16, 224 pixels, from Google, in 8-bit form. The files are fixed to one version and checked before use.</dd>
 <dt>Meant for</dt><dd>Sorting your own photos into labels you can see, with a person checking the result.</dd>
 <dt>Not meant for</dt><dd>Identifying people, medical, legal or safety decisions, or anything where nobody checks the labels.</dd>
-<dt>Not measured</dt><dd>Label sets other than rooms, languages other than English, phones, and differences between countries or cultures.</dd>
+<dt>Not measured</dt><dd>The "Keep or discard" label set, labels you type yourself, languages other than English, phones, and differences between countries or cultures.</dd>
 </dl>
 <h2>Notes</h2>
 <ul>
