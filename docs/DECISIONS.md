@@ -182,7 +182,7 @@ Do not renumber; add the next `D<n>` at the bottom. Last used id: **D28**.
 - **Guard:** `reports/field_eval_baseline.json` is unchanged, and one view passes it.
 
 ### D27 - Every photo in the Documents set goes to review (ML7)
-- **Evidence:** 281 photos from Wikimedia Commons (`evaluation/commons_photos.csv`), labelled by an AI assistant looking at each one before any prediction. Products 120 of 131 right, 1 wrong of 109 over the cut-off. Rooms 57 of 68, 1 wrong of 41. Documents 52 of 82, **12 wrong of 48**. With the 68 field photos that makes 349 labelled photos.
+- **Evidence:** 281 photos from Wikimedia Commons (`evaluation/commons_photos.csv`), labelled by an AI assistant looking at each one before any prediction. Measured in Python with the browser's model files, not in Chrome. Products 120 of 131 right, 1 wrong of 109 over the cut-off. Rooms 57 of 68, 1 wrong of 41. Documents 52 of 82, **12 wrong of 48**. With the 68 field photos that makes 349 labelled photos.
 - **Decision:** `reviewAll` on the Documents set. The 82% cut-off was fitted on rooms and does not mean the same thing there.
 - **Rejected:** new wording for the document labels. Chosen on half of the photos, it cut confident mistakes on the other half from 4 to 0, but accuracy stayed at 25 of 39. The rule written beforehand asked for both. Worth another try with fresh photos, especially recent invoices and forms.
 - **Limit:** many of these documents are old scans, and no person has checked the labels yet.
